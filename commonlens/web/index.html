@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CommonLens — Broader perspectives</title>
+    <meta
+      name="description"
+      content="A local playground for transparent, perspective-aware recommendation."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CommonLens home"
+        ><span class="brand-mark" aria-hidden="true"><i></i><i></i></span
+        >CommonLens<span class="version">LAB / 0.1</span></a
+      >
+      <nav aria-label="Main navigation">
+        <button
+          class="nav-button active"
+          data-tab="explore"
+          aria-current="page"
+        >
+          Explore feeds
+        </button>
+        <button class="nav-button" data-tab="benchmark">Experiments</button>
+        <button class="nav-button" data-tab="method">How it works</button>
+      </nav>
+      <span class="local-status"
+        ><span aria-hidden="true">●</span> Runs on your computer</span
+      >
+    </header>
+    <button
+      id="settings-toggle"
+      class="mobile-settings"
+      aria-controls="settings-panel"
+      aria-expanded="false"
+    >
+      Adjust feed settings <span aria-hidden="true">+</span>
+    </button>
+    <div class="layout">
+      <aside
+        id="settings-panel"
+        class="sidebar"
+        aria-label="Experiment settings"
+      >
+        <div class="eyebrow">YOUR POINT OF VIEW</div>
+        <h2>Make room for more.</h2>
+        <p class="subtle">
+          Choose what matters to you. See what changes when the feed has a
+          different goal.
+        </p>
+        <label for="profile">Starting interests</label
+        ><select id="profile"></select>
+        <p class="control-note">
+          Explicit interest presets. No inferred political profile.
+        </p>
+        <label for="query">What are you curious about?</label>
+        <textarea
+          id="query"
+          rows="3"
+          maxlength="1000"
+          placeholder="Try: work, evidence, training…"
+        ></textarea>
+        <fieldset class="topic-fieldset">
+          <legend>Topics to include</legend>
+          <div id="topics" class="topic-options"></div>
+        </fieldset>
+        <div class="divider"></div>
+        <div class="label-row">
+          <label for="exploration">Room for discovery</label
+          ><output id="exploration-value" for="exploration">35%</output>
+        </div>
+        <input
+          id="exploration"
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.35"
+        />
+        <div class="range-labels">
+          <span>Familiar</span><span>Exploratory</span>
+        </div>
+        <p class="control-note">
+          Changes the MMR and CommonLens rankings. Higher settings can reduce
+          relevance.
+        </p>
+        <details class="advanced">
+          <summary>Fine-tune the experiment</summary>
+          <div class="advanced-content">
+            <div class="label-row">
+              <label for="evidence_weight">Evidence weight</label
+              ><output id="evidence_weight-value" for="evidence_weight"
+                >15%</output
+              >
+            </div>
+            <input
+              id="evidence_weight"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.15"
+            />
+            <div class="label-row">
+              <label for="hostility_penalty">Hostility penalty</label
+              ><output id="hostility_penalty-value" for="hostility_penalty"
+                >25%</output
+              >
+            </div>
+            <input
+              id="hostility_penalty"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.25"
+            />
+            <div class="label-row">
+              <label for="bridge_weight">Cross-audience approval</label
+              ><output id="bridge_weight-value" for="bridge_weight">10%</output>
+            </div>
+            <input
+              id="bridge_weight"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.10"
+            />
+            <div class="label-row">
+              <label for="relevance_floor">Minimum relevance</label
+              ><output id="relevance_floor-value" for="relevance_floor"
+                >5%</output
+              >
+            </div>
+            <input
+              id="relevance_floor"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.05"
+            />
+            <label for="source_cap">CommonLens source limit</label
+            ><input
+              id="source_cap"
+              type="number"
+              min="0"
+              max="100"
+              step="1"
+              value="3"
+            />
+            <p class="control-note">
+              Maximum posts per source. 0 removes the cap. A strict cap may
+              shorten the feed.
+            </p>
+          </div>
+        </details>
+        <label for="feed-size">Posts per feed</label
+        ><select id="feed-size">
+          <option value="6">6 posts</option>
+          <option value="12" selected>12 posts</option>
+          <option value="20">20 posts</option>
+        </select>
+        <button id="run" class="button primary full">
+          Refresh comparison <span aria-hidden="true">↗</span>
+        </button>
+        <button id="reset-settings" class="text-button full">
+          Reset settings
+        </button>
+        <div class="dataset-card">
+          <div class="eyebrow">THE RESEARCH SANDBOX</div>
+          <strong id="dataset-title">Loading dataset…</strong>
+          <p id="dataset-meta" class="subtle"></p>
+          <label class="button secondary full upload-label" for="import-file"
+            >Import JSON or CSV</label
+          ><input
+            id="import-file"
+            type="file"
+            accept=".json,.csv,application/json,text/csv"
+            class="file-input"
+          />
+          <button id="download-data" class="text-button full">
+            Download current dataset</button
+          ><button id="reset-data" class="text-button full" hidden>
+            Restore demo dataset
+          </button>
+        </div>
+      </aside>
+      <main id="main" tabindex="-1">
+        <div id="error" class="error-banner" role="alert" hidden></div>
+        <section id="explore" class="page-panel">
+          <div class="page-intro">
+            <div>
+              <div class="eyebrow">
+                BROADER PERSPECTIVES. SHARED UNDERSTANDING.
+              </div>
+              <h1>A little more perspective.</h1>
+              <p>
+                Same content. Different priorities. Explore the choices behind
+                your feed.
+              </p>
+            </div>
+            <span class="edition">EXPERIMENT<br /><strong>001</strong></span>
+          </div>
+          <div class="notice">
+            <span class="notice-symbol" aria-hidden="true">i</span>
+            <p id="data-notice">Loading the research sandbox…</p>
+          </div>
+          <div class="comparison-toolbar">
+            <div class="feed-picker">
+              <label for="left-policy">Compare</label
+              ><select id="left-policy"></select>
+            </div>
+            <span class="versus">with</span>
+            <div class="feed-picker">
+              <label for="right-policy">Against</label
+              ><select id="right-policy"></select>
+            </div>
+            <button id="export-results" class="button secondary">
+              Export results ↓
+            </button>
+          </div>
+          <div
+            id="comparison-summary"
+            class="comparison-summary"
+            aria-live="polite"
+          ></div>
+          <div class="feed-grid">
+            <section id="left-feed" aria-label="First feed"></section>
+            <section id="right-feed" aria-label="Second feed"></section>
+          </div>
+          <div id="warnings" class="footnote"></div>
+          <div class="session-end">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+            <h2>That’s this session.</h2>
+            <p>
+              A useful feed can have an ending. Try another setting when you’re
+              ready.
+            </p>
+          </div>
+        </section>
+        <section id="benchmark" class="page-panel" hidden>
+          <div class="eyebrow">MEASURE THE TRADE-OFFS</div>
+          <h1>Let the results speak.</h1>
+          <p class="intro-text">
+            All five methods see the same eligible content. These are exposure
+            measurements, not evidence of changed beliefs.
+          </p>
+          <div class="panel">
+            <div class="section-heading">
+              <h2>One dataset, five priorities</h2>
+              <button id="export-benchmark" class="button secondary">
+                Export JSON ↓
+              </button>
+            </div>
+            <div id="metric-table" class="table-scroll"></div>
+          </div>
+          <div class="chart-grid">
+            <div class="panel">
+              <h2>Source concentration</h2>
+              <p class="subtle">
+                HHI: 1 means every post comes from one source. Lower means
+                exposure is more distributed.
+              </p>
+              <div id="hhi-chart"></div>
+            </div>
+            <div class="panel">
+              <h2>Relevance proxy</h2>
+              <p class="subtle">
+                Mean score from declared interests and text similarity. This is
+                not measured satisfaction.
+              </p>
+              <div id="relevance-chart"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="section-heading">
+              <div>
+                <h2>How much discovery?</h2>
+                <p class="subtle">
+                  Sweep the CommonLens exploration weight from 0 to 1 using the
+                  current filters and settings.
+                </p>
+              </div>
+              <button id="run-sweep" class="button primary">
+                Run sweep ↗
+              </button>
+            </div>
+            <div id="sweep-output" class="table-scroll">
+              <p class="empty-note">
+                Run a sweep to inspect the relevance–diversity trade-off.
+              </p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="section-heading">
+              <div>
+                <h2>Your usefulness ratings</h2>
+                <p class="subtle">
+                  Saved only in this browser. Ratings do not change rankings in
+                  version 0.1 and are not a controlled study.
+                </p>
+              </div>
+            </div>
+            <p id="feedback-count"></p>
+            <div class="button-group">
+              <button id="export-feedback" class="button secondary">
+                Export ratings ↓</button
+              ><button id="clear-feedback" class="text-button">
+                Clear my ratings
+              </button>
+            </div>
+          </div>
+        </section>
+        <section id="method" class="page-panel" hidden>
+          <div class="eyebrow">OPEN THE BLACK BOX</div>
+          <h1>A feed you can inspect.</h1>
+          <p class="intro-text">
+            CommonLens is an experimental lab for recommendations that balance
+            relevance, perspective diversity, and user agency.
+          </p>
+          <div class="method-grid">
+            <article class="panel">
+              <span class="step">01 / CANDIDATES</span>
+              <h2>Start with your interests</h2>
+              <p>
+                Every policy uses the same topic filter and minimum relevance
+                threshold. Relevance is 65% declared topic interest and 35%
+                TF-IDF similarity to your query. No behavior is secretly
+                interpreted as a political preference.
+              </p>
+            </article>
+            <article class="panel">
+              <span class="step">02 / PRIORITIES</span>
+              <h2>Make the objective explicit</h2>
+              <p>
+                Chronological uses time. Engagement proxy uses supplied scores.
+                Relevance uses the interest score. MMR adds text novelty.
+                CommonLens also considers new sources, topic-specific
+                perspectives, supplied evidence annotations and cross-audience
+                approval.
+              </p>
+            </article>
+            <article class="panel">
+              <span class="step">03 / EXPLANATIONS</span>
+              <h2>Show the contribution</h2>
+              <p>
+                Open “Why this post?” to see the terms that produced its
+                selection score. CommonLens selects one item at a time; novelty
+                is measured against the items already chosen. Scores from
+                different methods are not directly comparable.
+              </p>
+            </article>
+            <article class="panel">
+              <span class="step">04 / EVIDENCE</span>
+              <h2>Leave room for uncertainty</h2>
+              <p>
+                Annotations are inputs, not verified facts. Missing evidence and
+                hostility labels add zero to their score terms; missing data
+                does not establish credibility or harmlessness. The dashboard
+                reports annotation coverage.
+              </p>
+            </article>
+          </div>
+          <article class="panel formula-panel">
+            <div class="eyebrow">THE COMMONLENS SELECTION SCORE</div>
+            <p class="formula">
+              Relevance + discovery + evidence + cross-audience approval −
+              hostility
+            </p>
+            <p>
+              Discovery mixes text novelty (50%), a new source (25%), and a new
+              topic–perspective pair (25%). The exploration slider trades
+              relevance weight for discovery weight. Evidence, audience
+              approval, and hostility have separate weights. The source cap is a
+              hard constraint.
+            </p>
+            <p>
+              Cross-audience approval is the lowest mean among supported
+              audience panels, multiplied by panel coverage. At least two panels
+              with five ratings each are required by default. This is an
+              illustrative proxy, not the Community Notes algorithm.
+            </p>
+          </article>
+          <article class="panel">
+            <h2>What this experiment can tell you</h2>
+            <p>
+              It can show how ranking changes exposure and where constraints
+              reduce relevance or coverage. It cannot establish whether a reader
+              learned more, became less polarized, or changed their beliefs.
+              That requires a separately designed study with real participants.
+            </p>
+            <p>
+              Perspective labels apply to individual posts on specific topics.
+              They are not global ideological labels. Disagreement and justified
+              anger are distinct from hostility; the demo includes constructive
+              arguments and hostile posts in every supplied perspective.
+            </p>
+            <p>
+              The bundled corpus is original fiction. Real-world use needs
+              documented provenance, annotation review and evaluation beyond
+              this illustrative fixture.
+            </p>
+          </article>
+        </section>
+        <footer>
+          <span
+            >CommonLens <span class="footer-dot">·</span> A small window onto a
+            wider world.</span
+          ><span>Open source / MIT</span>
+        </footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>

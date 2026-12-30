@@ -1,0 +1,12 @@
+{
+  "name": "commonlens-ui-checks",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional DOM integration checks; the app has no Node runtime dependency.",
+  "scripts": {
+    "test": "node --test tests/test_ui.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

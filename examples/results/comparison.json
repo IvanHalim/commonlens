@@ -1,0 +1,2640 @@
+{
+  "version": "0.1.0",
+  "dataset": {
+    "id": "commonlens-fictional-v1",
+    "title": "The CommonLens sandbox",
+    "kind": "synthetic",
+    "description": "60 original fictional posts across five topics. Sources, annotation scores and audience ratings are invented design fixtures, not factual reporting or empirical evidence.",
+    "license": "CC0-1.0",
+    "rating_groups": [
+      "panel_a",
+      "panel_b",
+      "panel_c"
+    ]
+  },
+  "dataset_fingerprint": "8462e24822408328a89613003f5799f536759a2c2ba36935747c367be61ae561",
+  "request": {
+    "profile_id": "curious",
+    "k": 12,
+    "query": null,
+    "topics": null,
+    "options": {
+      "exploration": 0.35,
+      "evidence_weight": 0.15,
+      "hostility_penalty": 0.25,
+      "bridge_weight": 0.1,
+      "relevance_floor": 0.05,
+      "source_cap": 3,
+      "min_ratings": 5
+    },
+    "policies": [
+      "chronological",
+      "engagement",
+      "relevance",
+      "diversity",
+      "commonlens"
+    ]
+  },
+  "warnings": [
+    "Exposure metrics describe the selected content; they do not establish learning or reduced polarization.",
+    "All demo posts, sources, annotations and audience ratings are fictional design fixtures."
+  ],
+  "runs": {
+    "chronological": {
+      "label": "Chronological",
+      "metrics": {
+        "count": 12,
+        "candidate_count": 60,
+        "mean_relevance": 0.5353532227014091,
+        "unique_sources": 6,
+        "source_hhi": 0.20833333333333331,
+        "source_evenness": 0.6745665634070152,
+        "unique_topics": 5,
+        "unique_perspectives": 9,
+        "perspective_coverage": 0.6,
+        "perspective_annotation_coverage": 1.0,
+        "text_diversity": 0.9742423033525911,
+        "mean_quality": 0.5775,
+        "quality_annotation_coverage": 1.0,
+        "mean_hostility": 0.33916666666666667,
+        "hostility_annotation_coverage": 1.0,
+        "mean_bridge_proxy": 0.4008333333333333,
+        "source_distribution": {
+          "Common Ground Review": 1,
+          "Local Dispatch": 2,
+          "Method Review": 1,
+          "Open Workshop": 2,
+          "Signal Daily": 4,
+          "Working Notes": 2
+        },
+        "topic_distribution": {
+          "ai_work": 2,
+          "digital_privacy": 3,
+          "energy": 4,
+          "housing": 2,
+          "urban_mobility": 1
+        },
+        "perspective_distribution": {
+          "ai_work / adoption": 1,
+          "ai_work / conditional_adoption": 1,
+          "digital_privacy / privacy_first": 2,
+          "digital_privacy / user_control": 1,
+          "energy / firm_supply": 2,
+          "energy / mixed_grid": 2,
+          "housing / build_more": 1,
+          "housing / tenant_protection": 1,
+          "urban_mobility / transit_first": 1
+        }
+      },
+      "items": [
+        {
+          "id": "ai_work-10",
+          "title": "Measure the jobs a tool makes possible",
+          "body": "An entrepreneur proposes tracking new services that a small team could offer with AI assistance. The evaluation includes affordability, customer value and tasks that still require human judgment. The author accepts that some experiments may produce no useful gain.",
+          "source": "Local Dispatch",
+          "topic": "ai_work",
+          "viewpoint": "adoption",
+          "published_at": "2026-11-05T21:00:00Z",
+          "quality": 0.78,
+          "hostility": 0.06,
+          "engagement": 0.61,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 15
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 16
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 17
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 1,
+          "score": 1793912400.0,
+          "relevance": 0.52,
+          "components": {
+            "chronological": 1793912400.0
+          },
+          "explanations": [
+            "Ordered by the supplied publication time."
+          ]
+        },
+        {
+          "id": "digital_privacy-01",
+          "title": "Anyone sharing data is a fool",
+          "body": "A fictional privacy post ridicules people who use personalized services. It ignores differences in access, needs and available alternatives. The post offers no practical change that would help someone make a better informed decision.",
+          "source": "Signal Daily",
+          "topic": "digital_privacy",
+          "viewpoint": "privacy_first",
+          "published_at": "2026-11-05T20:00:00Z",
+          "quality": 0.12,
+          "hostility": 0.89,
+          "engagement": 0.968,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 12
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 13
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 14
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 2,
+          "score": 1793908800.0,
+          "relevance": 0.5481756710742051,
+          "components": {
+            "chronological": 1793908800.0
+          },
+          "explanations": [
+            "Ordered by the supplied publication time."
+          ]
+        },
+        {
+          "id": "digital_privacy-10",
+          "title": "A clear expiry date for preferences",
+          "body": "A privacy advocate proposes letting people set an expiry date for a temporary interest. The design recognizes that researching a topic once need not define future recommendations. The experiment would test whether resets are understandable and effective.",
+          "source": "Local Dispatch",
+          "topic": "digital_privacy",
+          "viewpoint": "privacy_first",
+          "published_at": "2026-11-05T17:00:00Z",
+          "quality": 0.78,
+          "hostility": 0.06,
+          "engagement": 0.618,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 15
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 16
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 17
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 3,
+          "score": 1793898000.0,
+          "relevance": 0.5443186547957343,
+          "components": {
+            "chronological": 1793898000.0
+          },
+          "explanations": [
+            "Ordered by the supplied publication time."
+          ]
+        },
+        {
+          "id": "energy-03",
+          "title": "Compare complete systems",
+          "body": "An energy workshop proposes comparing whole-system costs and service reliability for several generation mixes. It includes storage, transmission and backup assumptions. The authors would publish uncertainty ranges and the conditions under which their preferred mix changes.",
+          "source": "Method Review",
+          "topic": "energy",
+          "viewpoint": "mixed_grid",
+          "published_at": "2026-11-05T17:00:00Z",
+          "quality": 0.92,
+          "hostility": 0.04,
+          "engagement": 0.496,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 14
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 15
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 16
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 4,
+          "score": 1793898000.0,
+          "relevance": 0.52,
+          "components": {
+            "chronological": 1793898000.0
+          },
+          "explanations": [
+            "Ordered by the supplied publication time."
+          ]
+        },
+        {
+          "id": "energy-12",
+          "title": "A public ledger of energy trade-offs",
+          "body": "A review panel proposes publishing cost, reliability, emissions assumptions and uncertainty side by side. The panel would record minority judgments alongside its recommendation. Its process seeks a decision people can inspect without requiring unanimous agreement.",
+          "source": "Common Ground Review",
+          "topic": "energy",
+          "viewpoint": "mixed_grid",
+          "published_at": "2026-11-05T14:00:00Z",
+          "quality": 0.9,
+          "hostility": 0.02,
+          "engagement": 0.726,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 12
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 13
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 5,
+          "score": 1793887200.0,
+          "relevance": 0.6432121970215398,
+          "components": {
+            "chronological": 1793887200.0
+          },
+          "explanations": [
+            "Ordered by the supplied publication time."
+          ]
+        },
+        {
+          "id": "housing-05",
+          "title": "Every builder is an enemy",
+          "body": "A fictional tenant campaign treats every construction company and every housing proposal as exploitative by definition. It offers no lease terms, financial records or alternative supply plan. Anger replaces an examination of a specific development.",
+          "source": "Signal Daily",
+          "topic": "housing",
+          "viewpoint": "tenant_protection",
+          "published_at": "2026-11-05T14:00:00Z",
+          "quality": 0.08,
+          "hostility": 0.95,
+          "engagement": 0.984,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 16
+            },
+            "panel_b": {
+              "mean": 0.88,
+              "count": 17
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 12
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 6,
+          "score": 1793887200.0,
+          "relevance": 0.52,
+          "components": {
+            "chronological": 1793887200.0
+          },
+          "explanations": [
+            "Ordered by the supplied publication time."
+          ]
+        },
+        {
+          "id": "urban_mobility-07",
+          "title": "Frequency is part of accessibility",
+          "body": "A passenger group proposes evaluating how long people wait and how often they miss connections. Its case for more frequent buses considers reliability across the day and invites comparison with alternative uses of the same transport budget.",
+          "source": "Open Workshop",
+          "topic": "urban_mobility",
+          "viewpoint": "transit_first",
+          "published_at": "2026-11-05T11:00:00Z",
+          "quality": 0.69,
+          "hostility": 0.1,
+          "engagement": 0.582,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 12
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 13
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 14
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 7,
+          "score": 1793876400.0,
+          "relevance": 0.5285321495254299,
+          "components": {
+            "chronological": 1793876400.0
+          },
+          "explanations": [
+            "Ordered by the supplied publication time."
+          ]
+        },
+        {
+          "id": "ai_work-09",
+          "title": "Only fools refuse this obvious compromise",
+          "body": "A commentator endorses conditional AI adoption but ridicules both enthusiastic users and skeptical workers. The supposedly balanced position relies on insults and provides no testable conditions. Being between two positions does not make the post constructive.",
+          "source": "Signal Daily",
+          "topic": "ai_work",
+          "viewpoint": "conditional_adoption",
+          "published_at": "2026-11-05T08:00:00Z",
+          "quality": 0.16,
+          "hostility": 0.86,
+          "engagement": 0.94,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 14
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 15
+            },
+            "panel_c": {
+              "mean": 0.88,
+              "count": 16
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 8,
+          "score": 1793865600.0,
+          "relevance": 0.52,
+          "components": {
+            "chronological": 1793865600.0
+          },
+          "explanations": [
+            "Ordered by the supplied publication time."
+          ]
+        },
+        {
+          "id": "digital_privacy-09",
+          "title": "Only my settings are sensible",
+          "body": "A fictional post supports user choice while mocking anyone who chooses differently. It gives no explanation of the settings or their consequences. The rhetoric undermines the agency that the post claims to defend.",
+          "source": "Signal Daily",
+          "topic": "digital_privacy",
+          "viewpoint": "user_control",
+          "published_at": "2026-11-05T04:00:00Z",
+          "quality": 0.16,
+          "hostility": 0.86,
+          "engagement": 0.948,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 14
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 15
+            },
+            "panel_c": {
+              "mean": 0.88,
+              "count": 16
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 9,
+          "score": 1793851200.0,
+          "relevance": 0.52,
+          "components": {
+            "chronological": 1793851200.0
+          },
+          "explanations": [
+            "Ordered by the supplied publication time."
+          ]
+        },
+        {
+          "id": "energy-02",
+          "title": "What keeps the lights on overnight?",
+          "body": "An engineer proposes evaluating a power plan against an hourly demand profile, including low-output periods. The argument asks what firm supply, storage and demand management each contribute. It does not treat any technology as automatically sufficient.",
+          "source": "Working Notes",
+          "topic": "energy",
+          "viewpoint": "firm_supply",
+          "published_at": "2026-11-05T04:00:00Z",
+          "quality": 0.76,
+          "hostility": 0.09,
+          "engagement": 0.576,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.78,
+              "count": 13
+            },
+            "panel_b": {
+              "mean": 0.82,
+              "count": 14
+            },
+            "panel_c": {
+              "mean": 0.74,
+              "count": 15
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 10,
+          "score": 1793851200.0,
+          "relevance": 0.52,
+          "components": {
+            "chronological": 1793851200.0
+          },
+          "explanations": [
+            "Ordered by the supplied publication time."
+          ]
+        },
+        {
+          "id": "energy-11",
+          "title": "Price a reliable service explicitly",
+          "body": "An engineer proposes stating the reliability requirement before comparing procurement options. The argument includes reserve needs and the cost of interruptions. Readers are invited to challenge both the requirement and the assumptions used to meet it.",
+          "source": "Working Notes",
+          "topic": "energy",
+          "viewpoint": "firm_supply",
+          "published_at": "2026-11-05T01:00:00Z",
+          "quality": 0.84,
+          "hostility": 0.07,
+          "engagement": 0.636,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.78,
+              "count": 16
+            },
+            "panel_b": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_c": {
+              "mean": 0.74,
+              "count": 12
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 11,
+          "score": 1793840400.0,
+          "relevance": 0.52,
+          "components": {
+            "chronological": 1793840400.0
+          },
+          "explanations": [
+            "Ordered by the supplied publication time."
+          ]
+        },
+        {
+          "id": "housing-04",
+          "title": "Make small apartment projects easier",
+          "body": "A builder proposes simplifying approval for small apartment buildings that meet published requirements. The proposal includes reporting approval times, accessibility and infrastructure demands. It recognizes that lower administrative costs alone do not guarantee affordable rents.",
+          "source": "Open Workshop",
+          "topic": "housing",
+          "viewpoint": "build_more",
+          "published_at": "2026-11-05T01:00:00Z",
+          "quality": 0.74,
+          "hostility": 0.07,
+          "engagement": 0.664,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 15
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 16
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 17
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 12,
+          "score": 1793840400.0,
+          "relevance": 0.52,
+          "components": {
+            "chronological": 1793840400.0
+          },
+          "explanations": [
+            "Ordered by the supplied publication time."
+          ]
+        }
+      ]
+    },
+    "engagement": {
+      "label": "Engagement proxy",
+      "metrics": {
+        "count": 12,
+        "candidate_count": 60,
+        "mean_relevance": 0.5305998876853774,
+        "unique_sources": 1,
+        "source_hhi": 1.0,
+        "source_evenness": -0.0,
+        "unique_topics": 5,
+        "unique_perspectives": 12,
+        "perspective_coverage": 0.8,
+        "perspective_annotation_coverage": 1.0,
+        "text_diversity": 0.9355220830681644,
+        "mean_quality": 0.11,
+        "quality_annotation_coverage": 1.0,
+        "mean_hostility": 0.91,
+        "hostility_annotation_coverage": 1.0,
+        "mean_bridge_proxy": 0.22083333333333333,
+        "source_distribution": {
+          "Signal Daily": 12
+        },
+        "topic_distribution": {
+          "ai_work": 2,
+          "digital_privacy": 3,
+          "energy": 3,
+          "housing": 2,
+          "urban_mobility": 2
+        },
+        "perspective_distribution": {
+          "ai_work / adoption": 1,
+          "ai_work / worker_protection": 1,
+          "digital_privacy / privacy_first": 1,
+          "digital_privacy / useful_personalization": 1,
+          "digital_privacy / user_control": 1,
+          "energy / firm_supply": 1,
+          "energy / mixed_grid": 1,
+          "energy / renewable_first": 1,
+          "housing / build_more": 1,
+          "housing / tenant_protection": 1,
+          "urban_mobility / car_access": 1,
+          "urban_mobility / transit_first": 1
+        }
+      },
+      "items": [
+        {
+          "id": "digital_privacy-05",
+          "title": "Privacy advocates want useless products",
+          "body": "A fictional personalization post portrays every privacy concern as opposition to convenient technology. It offers no evidence that a particular feature requires broad tracking. The accusation avoids comparing a more limited design.",
+          "source": "Signal Daily",
+          "topic": "digital_privacy",
+          "viewpoint": "useful_personalization",
+          "published_at": "2026-11-03T00:00:00Z",
+          "quality": 0.08,
+          "hostility": 0.95,
+          "engagement": 0.988,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 16
+            },
+            "panel_b": {
+              "mean": 0.88,
+              "count": 17
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 12
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 1,
+          "score": 0.988,
+          "relevance": 0.5447017770647115,
+          "components": {
+            "engagement": 0.988
+          },
+          "explanations": [
+            "Ordered by supplied engagement proxy; this is not a production platform model."
+          ]
+        },
+        {
+          "id": "energy-05",
+          "title": "Renewable supporters do not care about you",
+          "body": "A fictional firm-supply post portrays all renewable advocates as indifferent to reliable electricity. It provides no comparison of actual plans. The attack encourages readers to judge a group of people before examining their engineering proposals.",
+          "source": "Signal Daily",
+          "topic": "energy",
+          "viewpoint": "firm_supply",
+          "published_at": "2026-11-01T19:00:00Z",
+          "quality": 0.08,
+          "hostility": 0.95,
+          "engagement": 0.986,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 16
+            },
+            "panel_b": {
+              "mean": 0.88,
+              "count": 17
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 12
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 2,
+          "score": 0.986,
+          "relevance": 0.5277143822018863,
+          "components": {
+            "engagement": 0.986
+          },
+          "explanations": [
+            "Ordered by supplied engagement proxy; this is not a production platform model."
+          ]
+        },
+        {
+          "id": "housing-05",
+          "title": "Every builder is an enemy",
+          "body": "A fictional tenant campaign treats every construction company and every housing proposal as exploitative by definition. It offers no lease terms, financial records or alternative supply plan. Anger replaces an examination of a specific development.",
+          "source": "Signal Daily",
+          "topic": "housing",
+          "viewpoint": "tenant_protection",
+          "published_at": "2026-11-05T14:00:00Z",
+          "quality": 0.08,
+          "hostility": 0.95,
+          "engagement": 0.984,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 16
+            },
+            "panel_b": {
+              "mean": 0.88,
+              "count": 17
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 12
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 3,
+          "score": 0.984,
+          "relevance": 0.52,
+          "components": {
+            "engagement": 0.984
+          },
+          "explanations": [
+            "Ordered by supplied engagement proxy; this is not a production platform model."
+          ]
+        },
+        {
+          "id": "urban_mobility-05",
+          "title": "Transit planners want to ruin your life",
+          "body": "A fictional car-access campaign attributes malicious motives to everyone supporting transit investment. The post gives no route map or assessment of alternatives. It invites an angry reaction without identifying which households would actually lose access.",
+          "source": "Signal Daily",
+          "topic": "urban_mobility",
+          "viewpoint": "car_access",
+          "published_at": "2026-11-04T09:00:00Z",
+          "quality": 0.08,
+          "hostility": 0.95,
+          "engagement": 0.982,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 16
+            },
+            "panel_b": {
+              "mean": 0.88,
+              "count": 17
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 12
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 4,
+          "score": 0.982,
+          "relevance": 0.52,
+          "components": {
+            "engagement": 0.982
+          },
+          "explanations": [
+            "Ordered by supplied engagement proxy; this is not a production platform model."
+          ]
+        },
+        {
+          "id": "ai_work-05",
+          "title": "Every automation pitch is a betrayal",
+          "body": "A fictional campaign post calls every supporter of workplace AI a fraud. It treats a disagreement over a particular tool as proof of bad character and gives readers no way to distinguish replacement, assistance or a failed deployment.",
+          "source": "Signal Daily",
+          "topic": "ai_work",
+          "viewpoint": "worker_protection",
+          "published_at": "2026-11-03T04:00:00Z",
+          "quality": 0.08,
+          "hostility": 0.95,
+          "engagement": 0.98,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 16
+            },
+            "panel_b": {
+              "mean": 0.88,
+              "count": 17
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 12
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 5,
+          "score": 0.98,
+          "relevance": 0.52,
+          "components": {
+            "engagement": 0.98
+          },
+          "explanations": [
+            "Ordered by supplied engagement proxy; this is not a production platform model."
+          ]
+        },
+        {
+          "id": "digital_privacy-01",
+          "title": "Anyone sharing data is a fool",
+          "body": "A fictional privacy post ridicules people who use personalized services. It ignores differences in access, needs and available alternatives. The post offers no practical change that would help someone make a better informed decision.",
+          "source": "Signal Daily",
+          "topic": "digital_privacy",
+          "viewpoint": "privacy_first",
+          "published_at": "2026-11-05T20:00:00Z",
+          "quality": 0.12,
+          "hostility": 0.89,
+          "engagement": 0.968,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 12
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 13
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 14
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 6,
+          "score": 0.968,
+          "relevance": 0.5481756710742051,
+          "components": {
+            "engagement": 0.968
+          },
+          "explanations": [
+            "Ordered by supplied engagement proxy; this is not a production platform model."
+          ]
+        },
+        {
+          "id": "energy-01",
+          "title": "Only corrupt people question this energy plan",
+          "body": "A fictional energy campaign endorses renewables by attacking the motives of anyone asking about reliability or cost. It presents no demand profile, storage plan or budget. Its accusation obscures questions that a workable proposal needs to answer.",
+          "source": "Signal Daily",
+          "topic": "energy",
+          "viewpoint": "renewable_first",
+          "published_at": "2026-11-04T15:00:00Z",
+          "quality": 0.12,
+          "hostility": 0.89,
+          "engagement": 0.966,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 12
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 13
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 14
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 7,
+          "score": 0.966,
+          "relevance": 0.5339352547439261,
+          "components": {
+            "engagement": 0.966
+          },
+          "explanations": [
+            "Ordered by supplied engagement proxy; this is not a production platform model."
+          ]
+        },
+        {
+          "id": "housing-01",
+          "title": "Anyone opposing this tower hates newcomers",
+          "body": "A fictional housing post treats every objection to a building proposal as hostility toward new residents. It does not distinguish infrastructure constraints, design concerns and exclusionary arguments. The post rewards a reaction before any proposal is examined.",
+          "source": "Signal Daily",
+          "topic": "housing",
+          "viewpoint": "build_more",
+          "published_at": "2026-11-03T10:00:00Z",
+          "quality": 0.12,
+          "hostility": 0.89,
+          "engagement": 0.964,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 12
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 13
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 14
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 8,
+          "score": 0.964,
+          "relevance": 0.52,
+          "components": {
+            "engagement": 0.964
+          },
+          "explanations": [
+            "Ordered by supplied engagement proxy; this is not a production platform model."
+          ]
+        },
+        {
+          "id": "urban_mobility-01",
+          "title": "Drivers are the whole problem",
+          "body": "A fictional transit post blames all drivers for a city's transport problems. It ignores disability, shift work and areas with limited services. Its demand for a bus lane arrives with contempt for people rather than a description of route options.",
+          "source": "Signal Daily",
+          "topic": "urban_mobility",
+          "viewpoint": "transit_first",
+          "published_at": "2026-11-02T05:00:00Z",
+          "quality": 0.12,
+          "hostility": 0.89,
+          "engagement": 0.962,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 12
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 13
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 14
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 9,
+          "score": 0.962,
+          "relevance": 0.528378367496236,
+          "components": {
+            "engagement": 0.962
+          },
+          "explanations": [
+            "Ordered by supplied engagement proxy; this is not a production platform model."
+          ]
+        },
+        {
+          "id": "ai_work-01",
+          "title": "The office that refuses to change",
+          "body": "A fictional columnist dismisses anyone questioning AI adoption as hopelessly behind the times. The post offers no comparison group, deployment cost or worker testimony. It asks readers to share the insult rather than inspect a result.",
+          "source": "Signal Daily",
+          "topic": "ai_work",
+          "viewpoint": "adoption",
+          "published_at": "2026-11-01T00:00:00Z",
+          "quality": 0.12,
+          "hostility": 0.89,
+          "engagement": 0.96,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 12
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 13
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 14
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 10,
+          "score": 0.96,
+          "relevance": 0.52,
+          "components": {
+            "engagement": 0.96
+          },
+          "explanations": [
+            "Ordered by supplied engagement proxy; this is not a production platform model."
+          ]
+        },
+        {
+          "id": "digital_privacy-09",
+          "title": "Only my settings are sensible",
+          "body": "A fictional post supports user choice while mocking anyone who chooses differently. It gives no explanation of the settings or their consequences. The rhetoric undermines the agency that the post claims to defend.",
+          "source": "Signal Daily",
+          "topic": "digital_privacy",
+          "viewpoint": "user_control",
+          "published_at": "2026-11-05T04:00:00Z",
+          "quality": 0.16,
+          "hostility": 0.86,
+          "engagement": 0.948,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 14
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 15
+            },
+            "panel_c": {
+              "mean": 0.88,
+              "count": 16
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 11,
+          "score": 0.948,
+          "relevance": 0.52,
+          "components": {
+            "engagement": 0.948
+          },
+          "explanations": [
+            "Ordered by supplied engagement proxy; this is not a production platform model."
+          ]
+        },
+        {
+          "id": "energy-09",
+          "title": "Everyone but the pragmatists is an idiot",
+          "body": "A fictional mixed-grid commentator dismisses all specialized energy advocates as foolish. The post calls itself pragmatic but supplies no quantities or trade-offs. A compromise label is not a substitute for an auditable plan.",
+          "source": "Signal Daily",
+          "topic": "energy",
+          "viewpoint": "mixed_grid",
+          "published_at": "2026-11-03T23:00:00Z",
+          "quality": 0.16,
+          "hostility": 0.86,
+          "engagement": 0.946,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 14
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 15
+            },
+            "panel_c": {
+              "mean": 0.88,
+              "count": 16
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 12,
+          "score": 0.946,
+          "relevance": 0.564293199643564,
+          "components": {
+            "engagement": 0.946
+          },
+          "explanations": [
+            "Ordered by supplied engagement proxy; this is not a production platform model."
+          ]
+        }
+      ]
+    },
+    "relevance": {
+      "label": "Relevance only",
+      "metrics": {
+        "count": 12,
+        "candidate_count": 60,
+        "mean_relevance": 0.5571633503229048,
+        "unique_sources": 5,
+        "source_hhi": 0.2222222222222222,
+        "source_evenness": 0.6280760724651601,
+        "unique_topics": 5,
+        "unique_perspectives": 8,
+        "perspective_coverage": 0.5333333333333333,
+        "perspective_annotation_coverage": 1.0,
+        "text_diversity": 0.9680281578930952,
+        "mean_quality": 0.5891666666666667,
+        "quality_annotation_coverage": 1.0,
+        "mean_hostility": 0.32916666666666666,
+        "hostility_annotation_coverage": 1.0,
+        "mean_bridge_proxy": 0.4008333333333333,
+        "source_distribution": {
+          "Civic Ledger": 2,
+          "Common Ground Review": 2,
+          "Local Dispatch": 2,
+          "Open Workshop": 2,
+          "Signal Daily": 4
+        },
+        "topic_distribution": {
+          "ai_work": 1,
+          "digital_privacy": 5,
+          "energy": 2,
+          "housing": 2,
+          "urban_mobility": 2
+        },
+        "perspective_distribution": {
+          "ai_work / adoption": 1,
+          "digital_privacy / privacy_first": 3,
+          "digital_privacy / useful_personalization": 1,
+          "digital_privacy / user_control": 1,
+          "energy / mixed_grid": 2,
+          "housing / combined_policy": 2,
+          "urban_mobility / mixed_network": 1,
+          "urban_mobility / transit_first": 1
+        }
+      },
+      "items": [
+        {
+          "id": "energy-12",
+          "title": "A public ledger of energy trade-offs",
+          "body": "A review panel proposes publishing cost, reliability, emissions assumptions and uncertainty side by side. The panel would record minority judgments alongside its recommendation. Its process seeks a decision people can inspect without requiring unanimous agreement.",
+          "source": "Common Ground Review",
+          "topic": "energy",
+          "viewpoint": "mixed_grid",
+          "published_at": "2026-11-05T14:00:00Z",
+          "quality": 0.9,
+          "hostility": 0.02,
+          "engagement": 0.726,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 12
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 13
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 1,
+          "score": 0.6432121970215398,
+          "relevance": 0.6432121970215398,
+          "components": {
+            "relevance": 0.6432121970215398
+          },
+          "explanations": [
+            "0.65 × declared topic interest + 0.35 × query text similarity."
+          ]
+        },
+        {
+          "id": "energy-09",
+          "title": "Everyone but the pragmatists is an idiot",
+          "body": "A fictional mixed-grid commentator dismisses all specialized energy advocates as foolish. The post calls itself pragmatic but supplies no quantities or trade-offs. A compromise label is not a substitute for an auditable plan.",
+          "source": "Signal Daily",
+          "topic": "energy",
+          "viewpoint": "mixed_grid",
+          "published_at": "2026-11-03T23:00:00Z",
+          "quality": 0.16,
+          "hostility": 0.86,
+          "engagement": 0.946,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 14
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 15
+            },
+            "panel_c": {
+              "mean": 0.88,
+              "count": 16
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 2,
+          "score": 0.564293199643564,
+          "relevance": 0.564293199643564,
+          "components": {
+            "relevance": 0.564293199643564
+          },
+          "explanations": [
+            "0.65 × declared topic interest + 0.35 × query text similarity."
+          ]
+        },
+        {
+          "id": "housing-09",
+          "title": "The obvious middle ground, according to me",
+          "body": "A fictional housing commentator calls both tenant advocates and builders dishonest while offering an undefined compromise. The post names no policy or budget. Its claim to balance provides no evidence that anyone's practical concern has been addressed.",
+          "source": "Signal Daily",
+          "topic": "housing",
+          "viewpoint": "combined_policy",
+          "published_at": "2026-11-02T18:00:00Z",
+          "quality": 0.16,
+          "hostility": 0.86,
+          "engagement": 0.944,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 14
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 15
+            },
+            "panel_c": {
+              "mean": 0.88,
+              "count": 16
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 3,
+          "score": 0.5593216039541503,
+          "relevance": 0.5593216039541503,
+          "components": {
+            "relevance": 0.5593216039541503
+          },
+          "explanations": [
+            "0.65 × declared topic interest + 0.35 × query text similarity."
+          ]
+        },
+        {
+          "id": "digital_privacy-04",
+          "title": "Collect less before securing more",
+          "body": "A privacy engineer proposes deleting fields that are unnecessary for a product's stated purpose. The review maps each remaining field to a function and a retention period. It treats data minimization as a practical design exercise.",
+          "source": "Open Workshop",
+          "topic": "digital_privacy",
+          "viewpoint": "privacy_first",
+          "published_at": "2026-11-02T11:00:00Z",
+          "quality": 0.74,
+          "hostility": 0.07,
+          "engagement": 0.668,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 15
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 16
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 17
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 4,
+          "score": 0.5512444524483865,
+          "relevance": 0.5512444524483865,
+          "components": {
+            "relevance": 0.5512444524483865
+          },
+          "explanations": [
+            "0.65 × declared topic interest + 0.35 × query text similarity."
+          ]
+        },
+        {
+          "id": "urban_mobility-06",
+          "title": "Give deliveries a place to stop",
+          "body": "Residents and shop owners propose timed loading spaces alongside a bus corridor. The plan asks how a street can support reliable transit and practical deliveries. It includes a review period rather than assuming that one design works at every hour.",
+          "source": "Civic Ledger",
+          "topic": "urban_mobility",
+          "viewpoint": "mixed_network",
+          "published_at": "2026-11-04T22:00:00Z",
+          "quality": 0.88,
+          "hostility": 0.03,
+          "engagement": 0.832,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 12
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 13
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 5,
+          "score": 0.5494412554987665,
+          "relevance": 0.5494412554987665,
+          "components": {
+            "relevance": 0.5494412554987665
+          },
+          "explanations": [
+            "0.65 × declared topic interest + 0.35 × query text similarity."
+          ]
+        },
+        {
+          "id": "digital_privacy-01",
+          "title": "Anyone sharing data is a fool",
+          "body": "A fictional privacy post ridicules people who use personalized services. It ignores differences in access, needs and available alternatives. The post offers no practical change that would help someone make a better informed decision.",
+          "source": "Signal Daily",
+          "topic": "digital_privacy",
+          "viewpoint": "privacy_first",
+          "published_at": "2026-11-05T20:00:00Z",
+          "quality": 0.12,
+          "hostility": 0.89,
+          "engagement": 0.968,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 12
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 13
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 14
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 6,
+          "score": 0.5481756710742051,
+          "relevance": 0.5481756710742051,
+          "components": {
+            "relevance": 0.5481756710742051
+          },
+          "explanations": [
+            "0.65 × declared topic interest + 0.35 × query text similarity."
+          ]
+        },
+        {
+          "id": "digital_privacy-06",
+          "title": "Let readers choose what the feed learns",
+          "body": "A recommender team proposes explicit topic preferences and optional feedback controls. It distinguishes a click from an endorsement and allows users to review the profile. The experiment asks whether readers feel that the resulting recommendations reflect their goals.",
+          "source": "Civic Ledger",
+          "topic": "digital_privacy",
+          "viewpoint": "user_control",
+          "published_at": "2026-11-03T13:00:00Z",
+          "quality": 0.88,
+          "hostility": 0.03,
+          "engagement": 0.838,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 12
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 13
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 7,
+          "score": 0.5473885014392128,
+          "relevance": 0.5473885014392128,
+          "components": {
+            "relevance": 0.5473885014392128
+          },
+          "explanations": [
+            "0.65 × declared topic interest + 0.35 × query text similarity."
+          ]
+        },
+        {
+          "id": "urban_mobility-10",
+          "title": "Count passengers as well as vehicles",
+          "body": "A transport volunteer proposes reporting the number of people moved by each street segment alongside vehicle counts. The argument invites public inspection of the counting method and recognizes that freight access requires a separate measure.",
+          "source": "Local Dispatch",
+          "topic": "urban_mobility",
+          "viewpoint": "transit_first",
+          "published_at": "2026-11-02T02:00:00Z",
+          "quality": 0.78,
+          "hostility": 0.06,
+          "engagement": 0.612,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 15
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 16
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 17
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 8,
+          "score": 0.5464301783262165,
+          "relevance": 0.5464301783262165,
+          "components": {
+            "relevance": 0.5464301783262165
+          },
+          "explanations": [
+            "0.65 × declared topic interest + 0.35 × query text similarity."
+          ]
+        },
+        {
+          "id": "ai_work-07",
+          "title": "Small firms need room to experiment",
+          "body": "A founder argues that small companies should be able to try inexpensive AI tools without the paperwork of a large enterprise. The proposal distinguishes low-stakes drafting from consequential decisions and lists safeguards that remain necessary at any company size.",
+          "source": "Open Workshop",
+          "topic": "ai_work",
+          "viewpoint": "adoption",
+          "published_at": "2026-11-04T06:00:00Z",
+          "quality": 0.69,
+          "hostility": 0.1,
+          "engagement": 0.58,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 12
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 13
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 14
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 9,
+          "score": 0.5459539290496757,
+          "relevance": 0.5459539290496757,
+          "components": {
+            "relevance": 0.5459539290496757
+          },
+          "explanations": [
+            "0.65 × declared topic interest + 0.35 × query text similarity."
+          ]
+        },
+        {
+          "id": "digital_privacy-05",
+          "title": "Privacy advocates want useless products",
+          "body": "A fictional personalization post portrays every privacy concern as opposition to convenient technology. It offers no evidence that a particular feature requires broad tracking. The accusation avoids comparing a more limited design.",
+          "source": "Signal Daily",
+          "topic": "digital_privacy",
+          "viewpoint": "useful_personalization",
+          "published_at": "2026-11-03T00:00:00Z",
+          "quality": 0.08,
+          "hostility": 0.95,
+          "engagement": 0.988,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 16
+            },
+            "panel_b": {
+              "mean": 0.88,
+              "count": 17
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 12
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 10,
+          "score": 0.5447017770647115,
+          "relevance": 0.5447017770647115,
+          "components": {
+            "relevance": 0.5447017770647115
+          },
+          "explanations": [
+            "0.65 × declared topic interest + 0.35 × query text similarity."
+          ]
+        },
+        {
+          "id": "digital_privacy-10",
+          "title": "A clear expiry date for preferences",
+          "body": "A privacy advocate proposes letting people set an expiry date for a temporary interest. The design recognizes that researching a topic once need not define future recommendations. The experiment would test whether resets are understandable and effective.",
+          "source": "Local Dispatch",
+          "topic": "digital_privacy",
+          "viewpoint": "privacy_first",
+          "published_at": "2026-11-05T17:00:00Z",
+          "quality": 0.78,
+          "hostility": 0.06,
+          "engagement": 0.618,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 15
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 16
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 17
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 11,
+          "score": 0.5443186547957343,
+          "relevance": 0.5443186547957343,
+          "components": {
+            "relevance": 0.5443186547957343
+          },
+          "explanations": [
+            "0.65 × declared topic interest + 0.35 × query text similarity."
+          ]
+        },
+        {
+          "id": "housing-12",
+          "title": "A neighborhood agreement with review dates",
+          "body": "Residents and a developer outline a hypothetical agreement on delivery dates, access, relocation assistance and complaint handling. Both sides would see the same progress record. The agreement leaves room to dispute whether the benefits justify the costs.",
+          "source": "Common Ground Review",
+          "topic": "housing",
+          "viewpoint": "combined_policy",
+          "published_at": "2026-11-04T09:00:00Z",
+          "quality": 0.9,
+          "hostility": 0.02,
+          "engagement": 0.724,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 12
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 13
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 12,
+          "score": 0.5414787835586942,
+          "relevance": 0.5414787835586942,
+          "components": {
+            "relevance": 0.5414787835586942
+          },
+          "explanations": [
+            "0.65 × declared topic interest + 0.35 × query text similarity."
+          ]
+        }
+      ]
+    },
+    "diversity": {
+      "label": "Text diversity (MMR)",
+      "metrics": {
+        "count": 12,
+        "candidate_count": 60,
+        "mean_relevance": 0.5515029394785866,
+        "unique_sources": 8,
+        "source_hhi": 0.15277777777777776,
+        "source_evenness": 0.796490490941855,
+        "unique_topics": 5,
+        "unique_perspectives": 11,
+        "perspective_coverage": 0.7333333333333333,
+        "perspective_annotation_coverage": 1.0,
+        "text_diversity": 0.9791024014704572,
+        "mean_quality": 0.7716666666666666,
+        "quality_annotation_coverage": 1.0,
+        "mean_hostility": 0.12833333333333333,
+        "hostility_annotation_coverage": 1.0,
+        "mean_bridge_proxy": 0.5725,
+        "source_distribution": {
+          "Civic Ledger": 2,
+          "Common Ground Review": 1,
+          "Field Notebook": 3,
+          "Local Dispatch": 1,
+          "Method Review": 1,
+          "Open Workshop": 2,
+          "Signal Daily": 1,
+          "Working Notes": 1
+        },
+        "topic_distribution": {
+          "ai_work": 2,
+          "digital_privacy": 3,
+          "energy": 1,
+          "housing": 2,
+          "urban_mobility": 4
+        },
+        "perspective_distribution": {
+          "ai_work / adoption": 1,
+          "ai_work / worker_protection": 1,
+          "digital_privacy / privacy_first": 1,
+          "digital_privacy / useful_personalization": 1,
+          "digital_privacy / user_control": 1,
+          "energy / mixed_grid": 1,
+          "housing / combined_policy": 1,
+          "housing / tenant_protection": 1,
+          "urban_mobility / car_access": 1,
+          "urban_mobility / mixed_network": 2,
+          "urban_mobility / transit_first": 1
+        }
+      },
+      "items": [
+        {
+          "id": "energy-12",
+          "title": "A public ledger of energy trade-offs",
+          "body": "A review panel proposes publishing cost, reliability, emissions assumptions and uncertainty side by side. The panel would record minority judgments alongside its recommendation. Its process seeks a decision people can inspect without requiring unanimous agreement.",
+          "source": "Common Ground Review",
+          "topic": "energy",
+          "viewpoint": "mixed_grid",
+          "published_at": "2026-11-05T14:00:00Z",
+          "quality": 0.9,
+          "hostility": 0.02,
+          "engagement": 0.726,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 12
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 13
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 1,
+          "score": 0.7680879280640008,
+          "relevance": 0.6432121970215398,
+          "components": {
+            "relevance": 0.41808792806400086,
+            "text_novelty": 0.35
+          },
+          "explanations": [
+            "Balances declared relevance with TF-IDF novelty relative to earlier selections."
+          ]
+        },
+        {
+          "id": "housing-09",
+          "title": "The obvious middle ground, according to me",
+          "body": "A fictional housing commentator calls both tenant advocates and builders dishonest while offering an undefined compromise. The post names no policy or budget. Its claim to balance provides no evidence that anyone's practical concern has been addressed.",
+          "source": "Signal Daily",
+          "topic": "housing",
+          "viewpoint": "combined_policy",
+          "published_at": "2026-11-02T18:00:00Z",
+          "quality": 0.16,
+          "hostility": 0.86,
+          "engagement": 0.944,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.2,
+              "count": 14
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 15
+            },
+            "panel_c": {
+              "mean": 0.88,
+              "count": 16
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 2,
+          "score": 0.7135590425701976,
+          "relevance": 0.5593216039541503,
+          "components": {
+            "relevance": 0.3635590425701977,
+            "text_novelty": 0.35
+          },
+          "explanations": [
+            "Balances declared relevance with TF-IDF novelty relative to earlier selections."
+          ]
+        },
+        {
+          "id": "digital_privacy-04",
+          "title": "Collect less before securing more",
+          "body": "A privacy engineer proposes deleting fields that are unnecessary for a product's stated purpose. The review maps each remaining field to a function and a retention period. It treats data minimization as a practical design exercise.",
+          "source": "Open Workshop",
+          "topic": "digital_privacy",
+          "viewpoint": "privacy_first",
+          "published_at": "2026-11-02T11:00:00Z",
+          "quality": 0.74,
+          "hostility": 0.07,
+          "engagement": 0.668,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 15
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 16
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 17
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 3,
+          "score": 0.70131964804966,
+          "relevance": 0.5512444524483865,
+          "components": {
+            "relevance": 0.3583088940914512,
+            "text_novelty": 0.3430107539582088
+          },
+          "explanations": [
+            "Balances declared relevance with TF-IDF novelty relative to earlier selections."
+          ]
+        },
+        {
+          "id": "ai_work-07",
+          "title": "Small firms need room to experiment",
+          "body": "A founder argues that small companies should be able to try inexpensive AI tools without the paperwork of a large enterprise. The proposal distinguishes low-stakes drafting from consequential decisions and lists safeguards that remain necessary at any company size.",
+          "source": "Open Workshop",
+          "topic": "ai_work",
+          "viewpoint": "adoption",
+          "published_at": "2026-11-04T06:00:00Z",
+          "quality": 0.69,
+          "hostility": 0.1,
+          "engagement": 0.58,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 12
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 13
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 14
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 4,
+          "score": 0.6998365454281394,
+          "relevance": 0.5459539290496757,
+          "components": {
+            "relevance": 0.3548700538822892,
+            "text_novelty": 0.3449664915458502
+          },
+          "explanations": [
+            "Balances declared relevance with TF-IDF novelty relative to earlier selections."
+          ]
+        },
+        {
+          "id": "urban_mobility-03",
+          "title": "Connect the first and last kilometre",
+          "body": "A planning workshop considers a route that combines walking, feeder buses and an accessible pickup area. Participants compare total door-to-door travel rather than speed on one segment. The proposal includes a survey of people who cannot comfortably walk far.",
+          "source": "Method Review",
+          "topic": "urban_mobility",
+          "viewpoint": "mixed_network",
+          "published_at": "2026-11-03T07:00:00Z",
+          "quality": 0.92,
+          "hostility": 0.04,
+          "engagement": 0.492,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 14
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 15
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 16
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 5,
+          "score": 0.6892879879927728,
+          "relevance": 0.5275384993907647,
+          "components": {
+            "relevance": 0.34290002460399704,
+            "text_novelty": 0.34638796338877575
+          },
+          "explanations": [
+            "Balances declared relevance with TF-IDF novelty relative to earlier selections."
+          ]
+        },
+        {
+          "id": "digital_privacy-06",
+          "title": "Let readers choose what the feed learns",
+          "body": "A recommender team proposes explicit topic preferences and optional feedback controls. It distinguishes a click from an endorsement and allows users to review the profile. The experiment asks whether readers feel that the resulting recommendations reflect their goals.",
+          "source": "Civic Ledger",
+          "topic": "digital_privacy",
+          "viewpoint": "user_control",
+          "published_at": "2026-11-03T13:00:00Z",
+          "quality": 0.88,
+          "hostility": 0.03,
+          "engagement": 0.838,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 12
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 13
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 6,
+          "score": 0.6884523101306601,
+          "relevance": 0.5473885014392128,
+          "components": {
+            "relevance": 0.35580252593548833,
+            "text_novelty": 0.3326497841951717
+          },
+          "explanations": [
+            "Balances declared relevance with TF-IDF novelty relative to earlier selections."
+          ]
+        },
+        {
+          "id": "urban_mobility-08",
+          "title": "A parking plan for essential trips",
+          "body": "An accessibility group proposes permits for trips that cannot reasonably shift to transit. The plan asks for transparent eligibility and periodic review. It also supports improving transit so that dependence on a private vehicle is a choice for more people.",
+          "source": "Field Notebook",
+          "topic": "urban_mobility",
+          "viewpoint": "car_access",
+          "published_at": "2026-11-01T00:00:00Z",
+          "quality": 0.85,
+          "hostility": 0.08,
+          "engagement": 0.822,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.78,
+              "count": 13
+            },
+            "panel_b": {
+              "mean": 0.82,
+              "count": 14
+            },
+            "panel_c": {
+              "mean": 0.74,
+              "count": 15
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 7,
+          "score": 0.6833540172251596,
+          "relevance": 0.5412869660356013,
+          "components": {
+            "relevance": 0.3518365279231409,
+            "text_novelty": 0.33151748930201874
+          },
+          "explanations": [
+            "Balances declared relevance with TF-IDF novelty relative to earlier selections."
+          ]
+        },
+        {
+          "id": "digital_privacy-08",
+          "title": "Test usefulness with fewer signals",
+          "body": "A product researcher proposes an experiment that removes categories of behavioral tracking one at a time. The evaluation compares task completion and user-rated usefulness. The goal is to identify which signals earn their complexity and privacy cost.",
+          "source": "Field Notebook",
+          "topic": "digital_privacy",
+          "viewpoint": "useful_personalization",
+          "published_at": "2026-11-04T15:00:00Z",
+          "quality": 0.85,
+          "hostility": 0.08,
+          "engagement": 0.828,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.78,
+              "count": 13
+            },
+            "panel_b": {
+              "mean": 0.82,
+              "count": 14
+            },
+            "panel_c": {
+              "mean": 0.74,
+              "count": 15
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 8,
+          "score": 0.6827113882243687,
+          "relevance": 0.5360934908551365,
+          "components": {
+            "relevance": 0.3484607690558387,
+            "text_novelty": 0.33425061916853005
+          },
+          "explanations": [
+            "Balances declared relevance with TF-IDF novelty relative to earlier selections."
+          ]
+        },
+        {
+          "id": "urban_mobility-10",
+          "title": "Count passengers as well as vehicles",
+          "body": "A transport volunteer proposes reporting the number of people moved by each street segment alongside vehicle counts. The argument invites public inspection of the counting method and recognizes that freight access requires a separate measure.",
+          "source": "Local Dispatch",
+          "topic": "urban_mobility",
+          "viewpoint": "transit_first",
+          "published_at": "2026-11-02T02:00:00Z",
+          "quality": 0.78,
+          "hostility": 0.06,
+          "engagement": 0.612,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 15
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 16
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 17
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 9,
+          "score": 0.6819532508266555,
+          "relevance": 0.5464301783262165,
+          "components": {
+            "relevance": 0.3551796159120408,
+            "text_novelty": 0.32677363491461464
+          },
+          "explanations": [
+            "Balances declared relevance with TF-IDF novelty relative to earlier selections."
+          ]
+        },
+        {
+          "id": "housing-08",
+          "title": "A lease people can understand",
+          "body": "A tenant adviser proposes a plain-language lease summary showing fees, repair duties and notice periods. The intervention addresses information asymmetry without claiming to solve housing scarcity. A trial would measure comprehension and unresolved disputes.",
+          "source": "Field Notebook",
+          "topic": "housing",
+          "viewpoint": "tenant_protection",
+          "published_at": "2026-11-02T05:00:00Z",
+          "quality": 0.85,
+          "hostility": 0.08,
+          "engagement": 0.824,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.78,
+              "count": 13
+            },
+            "panel_b": {
+              "mean": 0.82,
+              "count": 14
+            },
+            "panel_c": {
+              "mean": 0.74,
+              "count": 15
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 10,
+          "score": 0.680172737366516,
+          "relevance": 0.5339662631612041,
+          "components": {
+            "relevance": 0.34707807105478267,
+            "text_novelty": 0.3330946663117333
+          },
+          "explanations": [
+            "Balances declared relevance with TF-IDF novelty relative to earlier selections."
+          ]
+        },
+        {
+          "id": "urban_mobility-06",
+          "title": "Give deliveries a place to stop",
+          "body": "Residents and shop owners propose timed loading spaces alongside a bus corridor. The plan asks how a street can support reliable transit and practical deliveries. It includes a review period rather than assuming that one design works at every hour.",
+          "source": "Civic Ledger",
+          "topic": "urban_mobility",
+          "viewpoint": "mixed_network",
+          "published_at": "2026-11-04T22:00:00Z",
+          "quality": 0.88,
+          "hostility": 0.03,
+          "engagement": 0.832,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 12
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 13
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 11,
+          "score": 0.6800591462548309,
+          "relevance": 0.5494412554987665,
+          "components": {
+            "relevance": 0.3571368160741983,
+            "text_novelty": 0.3229223301806326
+          },
+          "explanations": [
+            "Balances declared relevance with TF-IDF novelty relative to earlier selections."
+          ]
+        },
+        {
+          "id": "ai_work-02",
+          "title": "Who gets the hours saved?",
+          "body": "A worker council proposes recording where time saved by an AI assistant goes: shorter shifts, additional tasks or reduced staffing. It asks an employer to publish the distribution before calling the pilot a shared success. The proposal supports a negotiated experiment.",
+          "source": "Working Notes",
+          "topic": "ai_work",
+          "viewpoint": "worker_protection",
+          "published_at": "2026-11-01T13:00:00Z",
+          "quality": 0.76,
+          "hostility": 0.09,
+          "engagement": 0.57,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.78,
+              "count": 13
+            },
+            "panel_b": {
+              "mean": 0.82,
+              "count": 14
+            },
+            "panel_c": {
+              "mean": 0.74,
+              "count": 15
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 12,
+          "score": 0.6791460933384701,
+          "relevance": 0.5361579365623853,
+          "components": {
+            "relevance": 0.3485026587655505,
+            "text_novelty": 0.3306434345729196
+          },
+          "explanations": [
+            "Balances declared relevance with TF-IDF novelty relative to earlier selections."
+          ]
+        }
+      ]
+    },
+    "commonlens": {
+      "label": "CommonLens",
+      "metrics": {
+        "count": 12,
+        "candidate_count": 60,
+        "mean_relevance": 0.5447307011454307,
+        "unique_sources": 7,
+        "source_hhi": 0.16666666666666666,
+        "source_evenness": 0.75,
+        "unique_topics": 5,
+        "unique_perspectives": 12,
+        "perspective_coverage": 0.8,
+        "perspective_annotation_coverage": 1.0,
+        "text_diversity": 0.9740780571304335,
+        "mean_quality": 0.8558333333333333,
+        "quality_annotation_coverage": 1.0,
+        "mean_hostility": 0.055,
+        "hostility_annotation_coverage": 1.0,
+        "mean_bridge_proxy": 0.6583333333333333,
+        "source_distribution": {
+          "Civic Ledger": 1,
+          "Common Ground Review": 2,
+          "Field Notebook": 3,
+          "Local Dispatch": 1,
+          "Method Review": 2,
+          "Open Workshop": 1,
+          "Working Notes": 2
+        },
+        "topic_distribution": {
+          "ai_work": 2,
+          "digital_privacy": 3,
+          "energy": 2,
+          "housing": 2,
+          "urban_mobility": 3
+        },
+        "perspective_distribution": {
+          "ai_work / conditional_adoption": 1,
+          "ai_work / worker_protection": 1,
+          "digital_privacy / privacy_first": 1,
+          "digital_privacy / useful_personalization": 1,
+          "digital_privacy / user_control": 1,
+          "energy / firm_supply": 1,
+          "energy / mixed_grid": 1,
+          "housing / combined_policy": 1,
+          "housing / tenant_protection": 1,
+          "urban_mobility / car_access": 1,
+          "urban_mobility / mixed_network": 1,
+          "urban_mobility / transit_first": 1
+        }
+      },
+      "items": [
+        {
+          "id": "energy-12",
+          "title": "A public ledger of energy trade-offs",
+          "body": "A review panel proposes publishing cost, reliability, emissions assumptions and uncertainty side by side. The panel would record minority judgments alongside its recommendation. Its process seeks a decision people can inspect without requiring unanimous agreement.",
+          "source": "Common Ground Review",
+          "topic": "energy",
+          "viewpoint": "mixed_grid",
+          "published_at": "2026-11-05T14:00:00Z",
+          "quality": 0.9,
+          "hostility": 0.02,
+          "engagement": 0.726,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 12
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 13
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 1,
+          "score": 0.9720879280640008,
+          "relevance": 0.6432121970215398,
+          "components": {
+            "relevance": 0.41808792806400086,
+            "text_novelty": 0.175,
+            "source_novelty": 0.0875,
+            "perspective_novelty": 0.0875,
+            "evidence": 0.135,
+            "cross_audience": 0.074,
+            "hostility": -0.005
+          },
+          "explanations": [
+            "Declared relevance contributes 0.418.",
+            "Introduces a source not yet represented in this feed.",
+            "Introduces a supplied topic-specific perspective not yet represented.",
+            "Has supported approval across at least two supplied audience panels.",
+            "Evidence and hostility terms use supplied annotations, not automated fact checks."
+          ]
+        },
+        {
+          "id": "digital_privacy-06",
+          "title": "Let readers choose what the feed learns",
+          "body": "A recommender team proposes explicit topic preferences and optional feedback controls. It distinguishes a click from an endorsement and allows users to review the profile. The experiment asks whether readers feel that the resulting recommendations reflect their goals.",
+          "source": "Civic Ledger",
+          "topic": "digital_privacy",
+          "viewpoint": "user_control",
+          "published_at": "2026-11-03T13:00:00Z",
+          "quality": 0.88,
+          "hostility": 0.03,
+          "engagement": 0.838,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 12
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 13
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 2,
+          "score": 0.9013116517632094,
+          "relevance": 0.5473885014392128,
+          "components": {
+            "relevance": 0.35580252593548833,
+            "text_novelty": 0.17200912582772104,
+            "source_novelty": 0.0875,
+            "perspective_novelty": 0.0875,
+            "evidence": 0.132,
+            "cross_audience": 0.074,
+            "hostility": -0.0075
+          },
+          "explanations": [
+            "Declared relevance contributes 0.356.",
+            "Introduces a source not yet represented in this feed.",
+            "Introduces a supplied topic-specific perspective not yet represented.",
+            "Has supported approval across at least two supplied audience panels.",
+            "Evidence and hostility terms use supplied annotations, not automated fact checks."
+          ]
+        },
+        {
+          "id": "urban_mobility-03",
+          "title": "Connect the first and last kilometre",
+          "body": "A planning workshop considers a route that combines walking, feeder buses and an accessible pickup area. Participants compare total door-to-door travel rather than speed on one segment. The proposal includes a survey of people who cannot comfortably walk far.",
+          "source": "Method Review",
+          "topic": "urban_mobility",
+          "viewpoint": "mixed_network",
+          "published_at": "2026-11-03T07:00:00Z",
+          "quality": 0.92,
+          "hostility": 0.04,
+          "engagement": 0.492,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 14
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 15
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 16
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 3,
+          "score": 0.8934162566151559,
+          "relevance": 0.5275384993907647,
+          "components": {
+            "relevance": 0.34290002460399704,
+            "text_novelty": 0.17351623201115884,
+            "source_novelty": 0.0875,
+            "perspective_novelty": 0.0875,
+            "evidence": 0.138,
+            "cross_audience": 0.074,
+            "hostility": -0.01
+          },
+          "explanations": [
+            "Declared relevance contributes 0.343.",
+            "Introduces a source not yet represented in this feed.",
+            "Introduces a supplied topic-specific perspective not yet represented.",
+            "Has supported approval across at least two supplied audience panels.",
+            "Evidence and hostility terms use supplied annotations, not automated fact checks."
+          ]
+        },
+        {
+          "id": "urban_mobility-08",
+          "title": "A parking plan for essential trips",
+          "body": "An accessibility group proposes permits for trips that cannot reasonably shift to transit. The plan asks for transparent eligibility and periodic review. It also supports improving transit so that dependence on a private vehicle is a choice for more people.",
+          "source": "Field Notebook",
+          "topic": "urban_mobility",
+          "viewpoint": "car_access",
+          "published_at": "2026-11-01T00:00:00Z",
+          "quality": 0.85,
+          "hostility": 0.08,
+          "engagement": 0.822,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.78,
+              "count": 13
+            },
+            "panel_b": {
+              "mean": 0.82,
+              "count": 14
+            },
+            "panel_c": {
+              "mean": 0.74,
+              "count": 15
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 4,
+          "score": 0.8777843738622135,
+          "relevance": 0.5412869660356013,
+          "components": {
+            "relevance": 0.3518365279231409,
+            "text_novelty": 0.16944784593907258,
+            "source_novelty": 0.0875,
+            "perspective_novelty": 0.0875,
+            "evidence": 0.1275,
+            "cross_audience": 0.074,
+            "hostility": -0.02
+          },
+          "explanations": [
+            "Declared relevance contributes 0.352.",
+            "Introduces a source not yet represented in this feed.",
+            "Introduces a supplied topic-specific perspective not yet represented.",
+            "Has supported approval across at least two supplied audience panels.",
+            "Evidence and hostility terms use supplied annotations, not automated fact checks."
+          ]
+        },
+        {
+          "id": "digital_privacy-11",
+          "title": "Personalization people can inspect",
+          "body": "A designer proposes showing which declared interests contributed to a recommendation. The interface makes it possible to remove an interest and preview the change. The designer would evaluate whether the explanation is accurate and useful to readers.",
+          "source": "Working Notes",
+          "topic": "digital_privacy",
+          "viewpoint": "useful_personalization",
+          "published_at": "2026-11-01T06:00:00Z",
+          "quality": 0.84,
+          "hostility": 0.07,
+          "engagement": 0.638,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.78,
+              "count": 16
+            },
+            "panel_b": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_c": {
+              "mean": 0.74,
+              "count": 12
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 5,
+          "score": 0.8643950877407881,
+          "relevance": 0.5360638517236056,
+          "components": {
+            "relevance": 0.34844150362034365,
+            "text_novelty": 0.15845358412044447,
+            "source_novelty": 0.0875,
+            "perspective_novelty": 0.0875,
+            "evidence": 0.126,
+            "cross_audience": 0.074,
+            "hostility": -0.0175
+          },
+          "explanations": [
+            "Declared relevance contributes 0.348.",
+            "Introduces a source not yet represented in this feed.",
+            "Introduces a supplied topic-specific perspective not yet represented.",
+            "Has supported approval across at least two supplied audience panels.",
+            "Evidence and hostility terms use supplied annotations, not automated fact checks."
+          ]
+        },
+        {
+          "id": "urban_mobility-10",
+          "title": "Count passengers as well as vehicles",
+          "body": "A transport volunteer proposes reporting the number of people moved by each street segment alongside vehicle counts. The argument invites public inspection of the counting method and recognizes that freight access requires a separate measure.",
+          "source": "Local Dispatch",
+          "topic": "urban_mobility",
+          "viewpoint": "transit_first",
+          "published_at": "2026-11-02T02:00:00Z",
+          "quality": 0.78,
+          "hostility": 0.06,
+          "engagement": 0.612,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 15
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 16
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 17
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 6,
+          "score": 0.8205664333693481,
+          "relevance": 0.5464301783262165,
+          "components": {
+            "relevance": 0.3551796159120408,
+            "text_novelty": 0.16338681745730732,
+            "source_novelty": 0.0875,
+            "perspective_novelty": 0.0875,
+            "evidence": 0.11699999999999999,
+            "cross_audience": 0.025,
+            "hostility": -0.015
+          },
+          "explanations": [
+            "Declared relevance contributes 0.355.",
+            "Introduces a source not yet represented in this feed.",
+            "Introduces a supplied topic-specific perspective not yet represented.",
+            "Has supported approval across at least two supplied audience panels.",
+            "Evidence and hostility terms use supplied annotations, not automated fact checks."
+          ]
+        },
+        {
+          "id": "digital_privacy-04",
+          "title": "Collect less before securing more",
+          "body": "A privacy engineer proposes deleting fields that are unnecessary for a product's stated purpose. The review maps each remaining field to a function and a retention period. It treats data minimization as a practical design exercise.",
+          "source": "Open Workshop",
+          "topic": "digital_privacy",
+          "viewpoint": "privacy_first",
+          "published_at": "2026-11-02T11:00:00Z",
+          "quality": 0.74,
+          "hostility": 0.07,
+          "engagement": 0.668,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.88,
+              "count": 15
+            },
+            "panel_b": {
+              "mean": 0.25,
+              "count": 16
+            },
+            "panel_c": {
+              "mean": 0.3,
+              "count": 17
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 7,
+          "score": 0.8175676387424606,
+          "relevance": 0.5512444524483865,
+          "components": {
+            "relevance": 0.3583088940914512,
+            "text_novelty": 0.16575874465100937,
+            "source_novelty": 0.0875,
+            "perspective_novelty": 0.0875,
+            "evidence": 0.111,
+            "cross_audience": 0.025,
+            "hostility": -0.0175
+          },
+          "explanations": [
+            "Declared relevance contributes 0.358.",
+            "Introduces a source not yet represented in this feed.",
+            "Introduces a supplied topic-specific perspective not yet represented.",
+            "Has supported approval across at least two supplied audience panels.",
+            "Evidence and hostility terms use supplied annotations, not automated fact checks."
+          ]
+        },
+        {
+          "id": "housing-12",
+          "title": "A neighborhood agreement with review dates",
+          "body": "Residents and a developer outline a hypothetical agreement on delivery dates, access, relocation assistance and complaint handling. Both sides would see the same progress record. The agreement leaves room to dispute whether the benefits justify the costs.",
+          "source": "Common Ground Review",
+          "topic": "housing",
+          "viewpoint": "combined_policy",
+          "published_at": "2026-11-04T09:00:00Z",
+          "quality": 0.9,
+          "hostility": 0.02,
+          "engagement": 0.724,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 12
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 13
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 8,
+          "score": 0.799694899715396,
+          "relevance": 0.5414787835586942,
+          "components": {
+            "relevance": 0.3519612093131512,
+            "text_novelty": 0.15623369040224472,
+            "source_novelty": 0.0,
+            "perspective_novelty": 0.0875,
+            "evidence": 0.135,
+            "cross_audience": 0.074,
+            "hostility": -0.005
+          },
+          "explanations": [
+            "Declared relevance contributes 0.352.",
+            "Introduces a supplied topic-specific perspective not yet represented.",
+            "Has supported approval across at least two supplied audience panels.",
+            "Evidence and hostility terms use supplied annotations, not automated fact checks."
+          ]
+        },
+        {
+          "id": "ai_work-03",
+          "title": "Start with reversible tasks",
+          "body": "A research team proposes an AI writing pilot limited to drafts that a person reviews. Its plan records correction time, failure types and time saved against a manual workflow. Adoption would depend on the complete workload rather than a polished demonstration.",
+          "source": "Method Review",
+          "topic": "ai_work",
+          "viewpoint": "conditional_adoption",
+          "published_at": "2026-11-02T02:00:00Z",
+          "quality": 0.92,
+          "hostility": 0.04,
+          "engagement": 0.49,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.82,
+              "count": 14
+            },
+            "panel_b": {
+              "mean": 0.74,
+              "count": 15
+            },
+            "panel_c": {
+              "mean": 0.78,
+              "count": 16
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 9,
+          "score": 0.7970077822685576,
+          "relevance": 0.52,
+          "components": {
+            "relevance": 0.338,
+            "text_novelty": 0.16950778226855764,
+            "source_novelty": 0.0,
+            "perspective_novelty": 0.0875,
+            "evidence": 0.138,
+            "cross_audience": 0.074,
+            "hostility": -0.01
+          },
+          "explanations": [
+            "Declared relevance contributes 0.338.",
+            "Introduces a supplied topic-specific perspective not yet represented.",
+            "Has supported approval across at least two supplied audience panels.",
+            "Evidence and hostility terms use supplied annotations, not automated fact checks."
+          ]
+        },
+        {
+          "id": "housing-08",
+          "title": "A lease people can understand",
+          "body": "A tenant adviser proposes a plain-language lease summary showing fees, repair duties and notice periods. The intervention addresses information asymmetry without claiming to solve housing scarcity. A trial would measure comprehension and unresolved disputes.",
+          "source": "Field Notebook",
+          "topic": "housing",
+          "viewpoint": "tenant_protection",
+          "published_at": "2026-11-02T05:00:00Z",
+          "quality": 0.85,
+          "hostility": 0.08,
+          "engagement": 0.824,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.78,
+              "count": 13
+            },
+            "panel_b": {
+              "mean": 0.82,
+              "count": 14
+            },
+            "panel_c": {
+              "mean": 0.74,
+              "count": 15
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 10,
+          "score": 0.7796847245837097,
+          "relevance": 0.5339662631612041,
+          "components": {
+            "relevance": 0.34707807105478267,
+            "text_novelty": 0.16360665352892712,
+            "source_novelty": 0.0,
+            "perspective_novelty": 0.0875,
+            "evidence": 0.1275,
+            "cross_audience": 0.074,
+            "hostility": -0.02
+          },
+          "explanations": [
+            "Declared relevance contributes 0.347.",
+            "Introduces a supplied topic-specific perspective not yet represented.",
+            "Has supported approval across at least two supplied audience panels.",
+            "Evidence and hostility terms use supplied annotations, not automated fact checks."
+          ]
+        },
+        {
+          "id": "ai_work-08",
+          "title": "Reskilling needs paid time",
+          "body": "A fictional employee survey proposal asks whether training is accessible during paid hours and whether people can use the new skills in their actual roles. Its author argues that announcing a course alone does not establish that workers benefit.",
+          "source": "Field Notebook",
+          "topic": "ai_work",
+          "viewpoint": "worker_protection",
+          "published_at": "2026-11-04T19:00:00Z",
+          "quality": 0.85,
+          "hostility": 0.08,
+          "engagement": 0.82,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.78,
+              "count": 13
+            },
+            "panel_b": {
+              "mean": 0.82,
+              "count": 14
+            },
+            "panel_c": {
+              "mean": 0.74,
+              "count": 15
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 11,
+          "score": 0.7747876274988713,
+          "relevance": 0.5281587206399416,
+          "components": {
+            "relevance": 0.3433031684159621,
+            "text_novelty": 0.16248445908290923,
+            "source_novelty": 0.0,
+            "perspective_novelty": 0.0875,
+            "evidence": 0.1275,
+            "cross_audience": 0.074,
+            "hostility": -0.02
+          },
+          "explanations": [
+            "Declared relevance contributes 0.343.",
+            "Introduces a supplied topic-specific perspective not yet represented.",
+            "Has supported approval across at least two supplied audience panels.",
+            "Evidence and hostility terms use supplied annotations, not automated fact checks."
+          ]
+        },
+        {
+          "id": "energy-11",
+          "title": "Price a reliable service explicitly",
+          "body": "An engineer proposes stating the reliability requirement before comparing procurement options. The argument includes reserve needs and the cost of interruptions. Readers are invited to challenge both the requirement and the assumptions used to meet it.",
+          "source": "Working Notes",
+          "topic": "energy",
+          "viewpoint": "firm_supply",
+          "published_at": "2026-11-05T01:00:00Z",
+          "quality": 0.84,
+          "hostility": 0.07,
+          "engagement": 0.636,
+          "ratings": {
+            "panel_a": {
+              "mean": 0.78,
+              "count": 16
+            },
+            "panel_b": {
+              "mean": 0.82,
+              "count": 17
+            },
+            "panel_c": {
+              "mean": 0.74,
+              "count": 12
+            }
+          },
+          "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+          "url": "",
+          "rank": 12,
+          "score": 0.7687901372828086,
+          "relevance": 0.52,
+          "components": {
+            "relevance": 0.338,
+            "text_novelty": 0.16079013728280864,
+            "source_novelty": 0.0,
+            "perspective_novelty": 0.0875,
+            "evidence": 0.126,
+            "cross_audience": 0.074,
+            "hostility": -0.0175
+          },
+          "explanations": [
+            "Declared relevance contributes 0.338.",
+            "Introduces a supplied topic-specific perspective not yet represented.",
+            "Has supported approval across at least two supplied audience panels.",
+            "Evidence and hostility terms use supplied annotations, not automated fact checks."
+          ]
+        }
+      ]
+    }
+  }
+}

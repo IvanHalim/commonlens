@@ -1,0 +1,41 @@
+# Data card: the CommonLens sandbox
+
+**Dataset ID:** `commonlens-fictional-v1`  
+**Version:** 1  
+**Type:** synthetic, original fictional text  
+**Size:** 60 posts, five topics, three perspectives per topic, four interest presets
+
+## Purpose and provenance
+
+The corpus was authored for this project. It contains hypothetical proposals and explicitly fictional commentary. It was not collected from social media, copied from news articles or produced by a survey. Source names and audience panels are fictional. The timestamps organize examples and do not identify actual publication events.
+
+Topics are AI and work, urban mobility, housing, energy and digital privacy. Each topic has 12 posts, with four examples in each of three topic-specific positions. Every perspective includes constructive and hostile examples. A conditional or mixed position is not automatically constructive.
+
+## Annotation generation
+
+`scripts/build_demo.py` contains all original text and the deterministic annotation construction. The evidence, hostility and engagement arrays are hand-authored design fixtures. The engagement scores intentionally favor several hostile examples, while some constructive examples also receive high scores. This construction makes the behavior easy to observe and biases any assessment of effectiveness.
+
+The three audience panels have invented means and counts. Broad approval is authored for several different positions; it is not exclusive to the middle position. Counts do not represent people. Annotations must not be described as empirical labels or independent human judgments.
+
+The data intentionally includes a concentrated source for attention-grabbing posts. That is a test scenario, not a claim that source diversity always improves quality.
+
+## Intended uses
+
+- Exercising the implementation and data validation.
+- Explaining ranking objectives and score contributions.
+- Learning to interpret descriptive metrics and parameter trade-offs.
+- Testing that changed settings lead to reproducible changed feeds.
+
+## Unsupported uses
+
+- Estimating the prevalence of hostility, misinformation or viewpoints on a real platform.
+- Claiming a ranking method reduces real-world polarization or improves well-being.
+- Training or evaluating a real-world truth, ideology or toxicity classifier.
+- Reporting the supplied panel scores as collected human ratings.
+
+## Licensing
+
+To the extent permitted by law, the contributors dedicate the original text and numeric fixtures in `commonlens/data/demo.json`, their text source in `scripts/build_demo.py`, and the derived sample CSV to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). No third-party dataset is included. All other code and documentation are under the MIT license in `LICENSE`.
+
+Imported datasets are not covered by this dedication. Their source rights and terms remain applicable.
+

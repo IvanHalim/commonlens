@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.DS_Store
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+outputs/
+playwright-report/
+node_modules/
+

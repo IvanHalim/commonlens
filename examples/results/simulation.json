@@ -1,0 +1,1291 @@
+{
+  "kind": "hypothetical_simulation",
+  "seed": 42,
+  "rounds": 30,
+  "reinforcement": 0.15,
+  "profile_id": "curious",
+  "assumptions": {
+    "abandon_probability": 0.2,
+    "engagement_weight_in_click_rule": 0.25,
+    "position_exponent": 0.3,
+    "repeated_exposure_allowed": true,
+    "options": {
+      "exploration": 0.35,
+      "evidence_weight": 0.15,
+      "hostility_penalty": 0.25,
+      "bridge_weight": 0.1,
+      "relevance_floor": 0.0,
+      "source_cap": 3,
+      "min_ratings": 5
+    }
+  },
+  "limitations": "A sensitivity experiment in topic reinforcement. It does not model political beliefs, causal polarization, satisfaction, or real user behavior.",
+  "traces": {
+    "engagement": [
+      {
+        "round": 1,
+        "clicked_topic": "digital_privacy",
+        "interest_hhi": 0.21800000000000003,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.17,
+          "digital_privacy": 0.32,
+          "energy": 0.17,
+          "housing": 0.17,
+          "urban_mobility": 0.17
+        }
+      },
+      {
+        "round": 2,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.22335500000000003,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.14450000000000002,
+          "digital_privacy": 0.272,
+          "energy": 0.2945,
+          "housing": 0.14450000000000002,
+          "urban_mobility": 0.14450000000000002
+        }
+      },
+      {
+        "round": 3,
+        "clicked_topic": "housing",
+        "interest_hhi": 0.22072148749999998,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.12282500000000002,
+          "digital_privacy": 0.23120000000000002,
+          "energy": 0.25032499999999996,
+          "housing": 0.272825,
+          "urban_mobility": 0.12282500000000002
+        }
+      },
+      {
+        "round": 4,
+        "clicked_topic": "digital_privacy",
+        "interest_hhi": 0.24092727471874997,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.10440125000000001,
+          "digital_privacy": 0.34652,
+          "energy": 0.21277624999999997,
+          "housing": 0.23190124999999998,
+          "urban_mobility": 0.10440125000000001
+        }
+      },
+      {
+        "round": 5,
+        "clicked_topic": "digital_privacy",
+        "interest_hhi": 0.28493255598429684,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.08874106250000001,
+          "digital_privacy": 0.444542,
+          "energy": 0.18085981249999997,
+          "housing": 0.19711606249999997,
+          "urban_mobility": 0.08874106250000001
+        }
+      },
+      {
+        "round": 6,
+        "clicked_topic": "ai_work",
+        "interest_hhi": 0.25099274263615445,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.225429903125,
+          "digital_privacy": 0.3778607,
+          "energy": 0.15373084062499998,
+          "housing": 0.16754865312499997,
+          "urban_mobility": 0.075429903125
+        }
+      },
+      {
+        "round": 7,
+        "clicked_topic": null,
+        "interest_hhi": 0.25099274263615445,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.225429903125,
+          "digital_privacy": 0.3778607,
+          "energy": 0.15373084062499998,
+          "housing": 0.16754865312499997,
+          "urban_mobility": 0.075429903125
+        }
+      },
+      {
+        "round": 8,
+        "clicked_topic": null,
+        "interest_hhi": 0.25099274263615445,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.225429903125,
+          "digital_privacy": 0.3778607,
+          "energy": 0.15373084062499998,
+          "housing": 0.16754865312499997,
+          "urban_mobility": 0.075429903125
+        }
+      },
+      {
+        "round": 9,
+        "clicked_topic": "digital_privacy",
+        "interest_hhi": 0.3001967350546216,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.19161541765624998,
+          "digital_privacy": 0.471181595,
+          "energy": 0.13067121453124997,
+          "housing": 0.14241635515624998,
+          "urban_mobility": 0.06411541765625
+        }
+      },
+      {
+        "round": 10,
+        "clicked_topic": "digital_privacy",
+        "interest_hhi": 0.3595434478019641,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.1628731050078125,
+          "digital_privacy": 0.55050435575,
+          "energy": 0.11107053235156247,
+          "housing": 0.12105390188281248,
+          "urban_mobility": 0.054498105007812506
+        }
+      },
+      {
+        "round": 11,
+        "clicked_topic": "digital_privacy",
+        "interest_hhi": 0.422648751753169,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.13844213925664062,
+          "digital_privacy": 0.6179287023875,
+          "energy": 0.0944099524988281,
+          "housing": 0.10289581660039061,
+          "urban_mobility": 0.04632338925664063
+        }
+      },
+      {
+        "round": 12,
+        "clicked_topic": "housing",
+        "interest_hhi": 0.3541021563747642,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.11767581836814452,
+          "digital_privacy": 0.5252393970293749,
+          "energy": 0.08024845962400388,
+          "housing": 0.23746144411033202,
+          "urban_mobility": 0.039374880868144536
+        }
+      },
+      {
+        "round": 13,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.2988021651848881,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.10002444561292284,
+          "digital_privacy": 0.4464534874749687,
+          "energy": 0.2182111906804033,
+          "housing": 0.2018422274937822,
+          "urban_mobility": 0.03346864873792286
+        }
+      },
+      {
+        "round": 14,
+        "clicked_topic": "housing",
+        "interest_hhi": 0.2898543323569961,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.0850207787709844,
+          "digital_privacy": 0.3794854643537234,
+          "energy": 0.1854795120783428,
+          "housing": 0.32156589336971486,
+          "urban_mobility": 0.02844835142723443
+        }
+      },
+      {
+        "round": 15,
+        "clicked_topic": null,
+        "interest_hhi": 0.2898543323569961,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.0850207787709844,
+          "digital_privacy": 0.3794854643537234,
+          "energy": 0.1854795120783428,
+          "housing": 0.32156589336971486,
+          "urban_mobility": 0.02844835142723443
+        }
+      },
+      {
+        "round": 16,
+        "clicked_topic": null,
+        "interest_hhi": 0.2898543323569961,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.0850207787709844,
+          "digital_privacy": 0.3794854643537234,
+          "energy": 0.1854795120783428,
+          "housing": 0.32156589336971486,
+          "urban_mobility": 0.02844835142723443
+        }
+      },
+      {
+        "round": 17,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.2792170307079071,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.07226766195533674,
+          "digital_privacy": 0.32256264470066487,
+          "energy": 0.30765758526659137,
+          "housing": 0.27333100936425764,
+          "urban_mobility": 0.024181098713149263
+        }
+      },
+      {
+        "round": 18,
+        "clicked_topic": "housing",
+        "interest_hhi": 0.29393371207434854,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.06142751266203623,
+          "digital_privacy": 0.2741782479955651,
+          "energy": 0.26150894747660264,
+          "housing": 0.382331357959619,
+          "urban_mobility": 0.020553933906176873
+        }
+      },
+      {
+        "round": 19,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.3015518885802505,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.05221338576273079,
+          "digital_privacy": 0.23305151079623035,
+          "energy": 0.37228260535511226,
+          "housing": 0.3249816542656761,
+          "urban_mobility": 0.017470843820250343
+        }
+      },
+      {
+        "round": 20,
+        "clicked_topic": "digital_privacy",
+        "interest_hhi": 0.2997993747522697,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.04438137789832117,
+          "digital_privacy": 0.3480937841767958,
+          "energy": 0.3164402145518454,
+          "housing": 0.27623440612582467,
+          "urban_mobility": 0.01485021724721279
+        }
+      },
+      {
+        "round": 21,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.3197973029692354,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.03772417121357299,
+          "digital_privacy": 0.29587971655027645,
+          "energy": 0.4189741823690686,
+          "housing": 0.23479924520695097,
+          "urban_mobility": 0.012622684660130872
+        }
+      },
+      {
+        "round": 22,
+        "clicked_topic": "digital_privacy",
+        "interest_hhi": 0.3290028791155931,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.032065545531537044,
+          "digital_privacy": 0.401497759067735,
+          "energy": 0.3561280550137083,
+          "housing": 0.19957935842590832,
+          "urban_mobility": 0.010729281961111241
+        }
+      },
+      {
+        "round": 23,
+        "clicked_topic": "digital_privacy",
+        "interest_hhi": 0.3625865087232885,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.027255713701806485,
+          "digital_privacy": 0.4912730952075748,
+          "energy": 0.30270884676165205,
+          "housing": 0.16964245466202207,
+          "urban_mobility": 0.009119889666944554
+        }
+      },
+      {
+        "round": 24,
+        "clicked_topic": "housing",
+        "interest_hhi": 0.32772757849139156,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.023167356646535513,
+          "digital_privacy": 0.41758213092643853,
+          "energy": 0.25730251974740426,
+          "housing": 0.2941960864627188,
+          "urban_mobility": 0.007751906216902871
+        }
+      },
+      {
+        "round": 25,
+        "clicked_topic": null,
+        "interest_hhi": 0.32772757849139156,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.023167356646535513,
+          "digital_privacy": 0.41758213092643853,
+          "energy": 0.25730251974740426,
+          "housing": 0.2941960864627188,
+          "urban_mobility": 0.007751906216902871
+        }
+      },
+      {
+        "round": 26,
+        "clicked_topic": "digital_privacy",
+        "interest_hhi": 0.36576661884627215,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.019692253149555184,
+          "digital_privacy": 0.5049448112874727,
+          "energy": 0.2187071417852936,
+          "housing": 0.25006667349331096,
+          "urban_mobility": 0.00658912028436744
+        }
+      },
+      {
+        "round": 27,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.34253670327168145,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.016738415177121907,
+          "digital_privacy": 0.42920308959435177,
+          "energy": 0.3359010705174995,
+          "housing": 0.2125566724693143,
+          "urban_mobility": 0.005600752241712323
+        }
+      },
+      {
+        "round": 28,
+        "clicked_topic": "urban_mobility",
+        "interest_hhi": 0.27141095993542647,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.01422765290055362,
+          "digital_privacy": 0.364822626155199,
+          "energy": 0.2855159099398746,
+          "housing": 0.18067317159891716,
+          "urban_mobility": 0.15476063940545548
+        }
+      },
+      {
+        "round": 29,
+        "clicked_topic": "housing",
+        "interest_hhi": 0.2646660773110695,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.012093504965470576,
+          "digital_privacy": 0.31009923223191915,
+          "energy": 0.24268852344889338,
+          "housing": 0.3035721958590796,
+          "urban_mobility": 0.13154654349463715
+        }
+      },
+      {
+        "round": 30,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.27560681433671547,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.010279479220649989,
+          "digital_privacy": 0.26358434739713127,
+          "energy": 0.35628524493155933,
+          "housing": 0.2580363664802176,
+          "urban_mobility": 0.11181456197044158
+        }
+      }
+    ],
+    "relevance": [
+      {
+        "round": 1,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.21800000000000003,
+        "exposure_topic_hhi": 0.2638888888888889,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.17,
+          "digital_privacy": 0.17,
+          "energy": 0.32,
+          "housing": 0.17,
+          "urban_mobility": 0.17
+        }
+      },
+      {
+        "round": 2,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.2616050000000001,
+        "exposure_topic_hhi": 0.39930555555555564,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.14450000000000002,
+          "digital_privacy": 0.14450000000000002,
+          "energy": 0.42200000000000004,
+          "housing": 0.14450000000000002,
+          "urban_mobility": 0.14450000000000002
+        }
+      },
+      {
+        "round": 3,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.3191196125000001,
+        "exposure_topic_hhi": 0.5478395061728395,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.12282500000000002,
+          "digital_privacy": 0.12282500000000002,
+          "energy": 0.5087,
+          "housing": 0.12282500000000002,
+          "urban_mobility": 0.12282500000000002
+        }
+      },
+      {
+        "round": 4,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.38278242003125,
+        "exposure_topic_hhi": 0.6414930555555555,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.10440125000000001,
+          "digital_privacy": 0.10440125000000001,
+          "energy": 0.582395,
+          "housing": 0.10440125000000001,
+          "urban_mobility": 0.10440125000000001
+        }
+      },
+      {
+        "round": 5,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.44757102347257816,
+        "exposure_topic_hhi": 0.703888888888889,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.08874106250000001,
+          "digital_privacy": 0.08874106250000001,
+          "energy": 0.64503575,
+          "housing": 0.08874106250000001,
+          "urban_mobility": 0.08874106250000001
+        }
+      },
+      {
+        "round": 6,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.5103541807089377,
+        "exposure_topic_hhi": 0.7480709876543211,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.075429903125,
+          "digital_privacy": 0.075429903125,
+          "energy": 0.6982803875,
+          "housing": 0.075429903125,
+          "urban_mobility": 0.075429903125
+        }
+      },
+      {
+        "round": 7,
+        "clicked_topic": null,
+        "interest_hhi": 0.5103541807089377,
+        "exposure_topic_hhi": 0.7808956916099773,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.075429903125,
+          "digital_privacy": 0.075429903125,
+          "energy": 0.6982803875,
+          "housing": 0.075429903125,
+          "urban_mobility": 0.075429903125
+        }
+      },
+      {
+        "round": 8,
+        "clicked_topic": null,
+        "interest_hhi": 0.5103541807089377,
+        "exposure_topic_hhi": 0.8062065972222223,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.075429903125,
+          "digital_privacy": 0.075429903125,
+          "energy": 0.6982803875,
+          "housing": 0.075429903125,
+          "urban_mobility": 0.075429903125
+        }
+      },
+      {
+        "round": 9,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.5692923943747075,
+        "exposure_topic_hhi": 0.8263031550068587,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.06411541765625,
+          "digital_privacy": 0.06411541765625,
+          "energy": 0.743538329375,
+          "housing": 0.06411541765625,
+          "urban_mobility": 0.06411541765625
+        }
+      },
+      {
+        "round": 10,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.6234160289263513,
+        "exposure_topic_hhi": 0.8426388888888888,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.054498105007812506,
+          "digital_privacy": 0.054498105007812506,
+          "energy": 0.78200757996875,
+          "housing": 0.054498105007812506,
+          "urban_mobility": 0.054498105007812506
+        }
+      },
+      {
+        "round": 11,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.6723300137913201,
+        "exposure_topic_hhi": 0.8561753902662993,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.04632338925664063,
+          "digital_privacy": 0.04632338925664063,
+          "energy": 0.8147064429734375,
+          "housing": 0.04632338925664063,
+          "urban_mobility": 0.04632338925664063
+        }
+      },
+      {
+        "round": 12,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.7160085779224553,
+        "exposure_topic_hhi": 0.8675733024691358,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.039374880868144536,
+          "digital_privacy": 0.039374880868144536,
+          "energy": 0.8425004765274219,
+          "housing": 0.039374880868144536,
+          "urban_mobility": 0.039374880868144536
+        }
+      },
+      {
+        "round": 13,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.7546538190634665,
+        "exposure_topic_hhi": 0.877301117685733,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.03346864873792286,
+          "digital_privacy": 0.03346864873792286,
+          "energy": 0.8661254050483086,
+          "housing": 0.03346864873792286,
+          "urban_mobility": 0.03346864873792286
+        }
+      },
+      {
+        "round": 14,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.7885993625606732,
+        "exposure_topic_hhi": 0.8857001133786847,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.02844835142723443,
+          "digital_privacy": 0.02844835142723443,
+          "energy": 0.8862065942910623,
+          "housing": 0.02844835142723443,
+          "urban_mobility": 0.02844835142723443
+        }
+      },
+      {
+        "round": 15,
+        "clicked_topic": null,
+        "interest_hhi": 0.7885993625606732,
+        "exposure_topic_hhi": 0.8930246913580246,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.02844835142723443,
+          "digital_privacy": 0.02844835142723443,
+          "energy": 0.8862065942910623,
+          "housing": 0.02844835142723443,
+          "urban_mobility": 0.02844835142723443
+        }
+      },
+      {
+        "round": 16,
+        "clicked_topic": null,
+        "interest_hhi": 0.7885993625606732,
+        "exposure_topic_hhi": 0.8994683159722222,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.02844835142723443,
+          "digital_privacy": 0.02844835142723443,
+          "energy": 0.8862065942910623,
+          "housing": 0.02844835142723443,
+          "urban_mobility": 0.02844835142723443
+        }
+      },
+      {
+        "round": 17,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.8182457209943073,
+        "exposure_topic_hhi": 0.9051806997308727,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.024181098713149263,
+          "digital_privacy": 0.024181098713149263,
+          "energy": 0.9032756051474029,
+          "housing": 0.024181098713149263,
+          "urban_mobility": 0.024181098713149263
+        }
+      },
+      {
+        "round": 18,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.8440178127309746,
+        "exposure_topic_hhi": 0.9102794924554184,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.020553933906176873,
+          "digital_privacy": 0.020553933906176873,
+          "energy": 0.9177842643752925,
+          "housing": 0.020553933906176873,
+          "urban_mobility": 0.020553933906176873
+        }
+      },
+      {
+        "round": 19,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.8663378571138287,
+        "exposure_topic_hhi": 0.9148584179747614,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.017470843820250343,
+          "digital_privacy": 0.017470843820250343,
+          "energy": 0.9301166247189986,
+          "housing": 0.017470843820250343,
+          "urban_mobility": 0.017470843820250343
+        }
+      },
+      {
+        "round": 20,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.8856088410680859,
+        "exposure_topic_hhi": 0.9189930555555557,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.01485021724721279,
+          "digital_privacy": 0.01485021724721279,
+          "energy": 0.9405991310111488,
+          "housing": 0.01485021724721279,
+          "urban_mobility": 0.01485021724721279
+        }
+      },
+      {
+        "round": 21,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9022051660795349,
+        "exposure_topic_hhi": 0.9227450239355002,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.012622684660130872,
+          "digital_privacy": 0.012622684660130872,
+          "energy": 0.9495092613594764,
+          "housing": 0.012622684660130872,
+          "urban_mobility": 0.012622684660130872
+        }
+      },
+      {
+        "round": 22,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9164680941391306,
+        "exposure_topic_hhi": 0.9261650596877871,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.010729281961111241,
+          "digital_privacy": 0.010729281961111241,
+          "energy": 0.957082872155555,
+          "housing": 0.010729281961111241,
+          "urban_mobility": 0.010729281961111241
+        }
+      },
+      {
+        "round": 23,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9287043304151883,
+        "exposure_topic_hhi": 0.9292953161100608,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.009119889666944554,
+          "digital_privacy": 0.009119889666944554,
+          "energy": 0.9635204413322217,
+          "housing": 0.009119889666944554,
+          "urban_mobility": 0.009119889666944554
+        }
+      },
+      {
+        "round": 24,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9391865912646901,
+        "exposure_topic_hhi": 0.9321711033950617,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.007751906216902871,
+          "digital_privacy": 0.007751906216902871,
+          "energy": 0.9689923751323885,
+          "housing": 0.007751906216902871,
+          "urban_mobility": 0.007751906216902871
+        }
+      },
+      {
+        "round": 25,
+        "clicked_topic": null,
+        "interest_hhi": 0.9391865912646901,
+        "exposure_topic_hhi": 0.9348222222222222,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.007751906216902871,
+          "digital_privacy": 0.007751906216902871,
+          "energy": 0.9689923751323885,
+          "housing": 0.007751906216902871,
+          "urban_mobility": 0.007751906216902871
+        }
+      },
+      {
+        "round": 26,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9481553678474977,
+        "exposure_topic_hhi": 0.9372739973701512,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.00658912028436744,
+          "digital_privacy": 0.00658912028436744,
+          "energy": 0.9736435188625302,
+          "housing": 0.00658912028436744,
+          "urban_mobility": 0.00658912028436744
+        }
+      },
+      {
+        "round": 27,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9558213505797623,
+        "exposure_topic_hhi": 0.939548087181832,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.005600752241712323,
+          "digital_privacy": 0.005600752241712323,
+          "energy": 0.9775969910331507,
+          "housing": 0.005600752241712323,
+          "urban_mobility": 0.005600752241712323
+        }
+      },
+      {
+        "round": 28,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9623681585073316,
+        "exposure_topic_hhi": 0.9416631235827665,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.004760639405455474,
+          "digital_privacy": 0.004760639405455474,
+          "energy": 0.9809574423781781,
+          "housing": 0.004760639405455474,
+          "urban_mobility": 0.004760639405455474
+        }
+      },
+      {
+        "round": 29,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9679551423279826,
+        "exposure_topic_hhi": 0.9436352226185758,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.004046543494637153,
+          "digital_privacy": 0.004046543494637153,
+          "energy": 0.9838138260214514,
+          "housing": 0.004046543494637153,
+          "urban_mobility": 0.004046543494637153
+        }
+      },
+      {
+        "round": 30,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9727201159674376,
+        "exposure_topic_hhi": 0.9454783950617284,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.00343956197044158,
+          "digital_privacy": 0.00343956197044158,
+          "energy": 0.9862417521182337,
+          "housing": 0.00343956197044158,
+          "urban_mobility": 0.00343956197044158
+        }
+      }
+    ],
+    "commonlens": [
+      {
+        "round": 1,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.21800000000000003,
+        "exposure_topic_hhi": 0.20833333333333331,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.17,
+          "digital_privacy": 0.17,
+          "energy": 0.32,
+          "housing": 0.17,
+          "urban_mobility": 0.17
+        }
+      },
+      {
+        "round": 2,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.2616050000000001,
+        "exposure_topic_hhi": 0.2048611111111111,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.14450000000000002,
+          "digital_privacy": 0.14450000000000002,
+          "energy": 0.42200000000000004,
+          "housing": 0.14450000000000002,
+          "urban_mobility": 0.14450000000000002
+        }
+      },
+      {
+        "round": 3,
+        "clicked_topic": "digital_privacy",
+        "interest_hhi": 0.24835711250000003,
+        "exposure_topic_hhi": 0.2160493827160494,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.12282500000000002,
+          "digital_privacy": 0.272825,
+          "energy": 0.3587,
+          "housing": 0.12282500000000002,
+          "urban_mobility": 0.12282500000000002
+        }
+      },
+      {
+        "round": 4,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.29340651378125004,
+        "exposure_topic_hhi": 0.2265625,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.10440125000000001,
+          "digital_privacy": 0.23190124999999998,
+          "energy": 0.45489500000000005,
+          "housing": 0.10440125000000001,
+          "urban_mobility": 0.10440125000000001
+        }
+      },
+      {
+        "round": 5,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.35048443120695316,
+        "exposure_topic_hhi": 0.24833333333333332,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.08874106250000001,
+          "digital_privacy": 0.19711606249999997,
+          "energy": 0.53666075,
+          "housing": 0.08874106250000001,
+          "urban_mobility": 0.08874106250000001
+        }
+      },
+      {
+        "round": 6,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.41257349279702354,
+        "exposure_topic_hhi": 0.27199074074074076,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.075429903125,
+          "digital_privacy": 0.16754865312499997,
+          "energy": 0.6061616375,
+          "housing": 0.075429903125,
+          "urban_mobility": 0.075429903125
+        }
+      },
+      {
+        "round": 7,
+        "clicked_topic": null,
+        "interest_hhi": 0.41257349279702354,
+        "exposure_topic_hhi": 0.30130385487528344,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.075429903125,
+          "digital_privacy": 0.16754865312499997,
+          "energy": 0.6061616375,
+          "housing": 0.075429903125,
+          "urban_mobility": 0.075429903125
+        }
+      },
+      {
+        "round": 8,
+        "clicked_topic": null,
+        "interest_hhi": 0.41257349279702354,
+        "exposure_topic_hhi": 0.3270399305555556,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.075429903125,
+          "digital_privacy": 0.16754865312499997,
+          "energy": 0.6061616375,
+          "housing": 0.075429903125,
+          "urban_mobility": 0.075429903125
+        }
+      },
+      {
+        "round": 9,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.4751555661083495,
+        "exposure_topic_hhi": 0.34927983539094654,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.06411541765625,
+          "digital_privacy": 0.14241635515624998,
+          "energy": 0.665237391875,
+          "housing": 0.06411541765625,
+          "urban_mobility": 0.06411541765625
+        }
+      },
+      {
+        "round": 10,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.5354354314414076,
+        "exposure_topic_hhi": 0.36847222222222226,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.054498105007812506,
+          "digital_privacy": 0.12105390188281248,
+          "energy": 0.71545178309375,
+          "housing": 0.054498105007812506,
+          "urban_mobility": 0.054498105007812506
+        }
+      },
+      {
+        "round": 11,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.5917923039053232,
+        "exposure_topic_hhi": 0.38510101010101017,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.04632338925664063,
+          "digital_privacy": 0.10289581660039061,
+          "energy": 0.7581340156296875,
+          "housing": 0.04632338925664063,
+          "urban_mobility": 0.04632338925664063
+        }
+      },
+      {
+        "round": 12,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.6433941135571664,
+        "exposure_topic_hhi": 0.3995949074074075,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.039374880868144536,
+          "digital_privacy": 0.08746144411033202,
+          "energy": 0.7944139132852344,
+          "housing": 0.039374880868144536,
+          "urban_mobility": 0.039374880868144536
+        }
+      },
+      {
+        "round": 13,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.6899277949327874,
+        "exposure_topic_hhi": 0.41050295857988167,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.03346864873792286,
+          "digital_privacy": 0.07434222749378222,
+          "energy": 0.8252518262924492,
+          "housing": 0.03346864873792286,
+          "urban_mobility": 0.03346864873792286
+        }
+      },
+      {
+        "round": 14,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.7314120475435134,
+        "exposure_topic_hhi": 0.42028061224489793,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.02844835142723443,
+          "digital_privacy": 0.06319089336971488,
+          "energy": 0.8514640523485818,
+          "housing": 0.02844835142723443,
+          "urban_mobility": 0.02844835142723443
+        }
+      },
+      {
+        "round": 15,
+        "clicked_topic": null,
+        "interest_hhi": 0.7314120475435134,
+        "exposure_topic_hhi": 0.4290740740740741,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.02844835142723443,
+          "digital_privacy": 0.06319089336971488,
+          "energy": 0.8514640523485818,
+          "housing": 0.02844835142723443,
+          "urban_mobility": 0.02844835142723443
+        }
+      },
+      {
+        "round": 16,
+        "clicked_topic": null,
+        "interest_hhi": 0.7314120475435134,
+        "exposure_topic_hhi": 0.43701171875,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.02844835142723443,
+          "digital_privacy": 0.06319089336971488,
+          "energy": 0.8514640523485818,
+          "housing": 0.02844835142723443,
+          "urban_mobility": 0.02844835142723443
+        }
+      },
+      {
+        "round": 17,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.7680685376990768,
+        "exposure_topic_hhi": 0.4442041522491349,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.024181098713149263,
+          "digital_privacy": 0.05371225936425765,
+          "energy": 0.8737444444962945,
+          "housing": 0.024181098713149263,
+          "urban_mobility": 0.024181098713149263
+        }
+      },
+      {
+        "round": 18,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.8002343518341382,
+        "exposure_topic_hhi": 0.45074588477366245,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.020553933906176873,
+          "digital_privacy": 0.045655420459619005,
+          "energy": 0.8926827778218503,
+          "housing": 0.020553933906176873,
+          "urban_mobility": 0.020553933906176873
+        }
+      },
+      {
+        "round": 19,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.8283034275447365,
+        "exposure_topic_hhi": 0.4618344105878732,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.017470843820250343,
+          "digital_privacy": 0.03880710739067615,
+          "energy": 0.9087803611485727,
+          "housing": 0.017470843820250343,
+          "urban_mobility": 0.017470843820250343
+        }
+      },
+      {
+        "round": 20,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.8526882184939583,
+        "exposure_topic_hhi": 0.47204861111111107,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.01485021724721279,
+          "digital_privacy": 0.032986041282074725,
+          "energy": 0.9224633069762869,
+          "housing": 0.01485021724721279,
+          "urban_mobility": 0.01485021724721279
+        }
+      },
+      {
+        "round": 21,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.8737953811408381,
+        "exposure_topic_hhi": 0.48148148148148145,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.012622684660130872,
+          "digital_privacy": 0.028038135089763515,
+          "energy": 0.9340938109298439,
+          "housing": 0.012622684660130872,
+          "urban_mobility": 0.012622684660130872
+        }
+      },
+      {
+        "round": 22,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.8920110846613656,
+        "exposure_topic_hhi": 0.4902146464646464,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.010729281961111241,
+          "digital_privacy": 0.023832414826298987,
+          "energy": 0.9439797392903673,
+          "housing": 0.010729281961111241,
+          "urban_mobility": 0.010729281961111241
+        }
+      },
+      {
+        "round": 23,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9076928421868804,
+        "exposure_topic_hhi": 0.49831968073934046,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.009119889666944554,
+          "digital_privacy": 0.020257552602354137,
+          "energy": 0.9523827783968122,
+          "housing": 0.009119889666944554,
+          "urban_mobility": 0.009119889666944554
+        }
+      },
+      {
+        "round": 24,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9211656869712083,
+        "exposure_topic_hhi": 0.505859375,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.007751906216902871,
+          "digital_privacy": 0.017218919712001016,
+          "energy": 0.9595253616372904,
+          "housing": 0.007751906216902871,
+          "urban_mobility": 0.007751906216902871
+        }
+      },
+      {
+        "round": 25,
+        "clicked_topic": null,
+        "interest_hhi": 0.9211656869712083,
+        "exposure_topic_hhi": 0.512888888888889,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.007751906216902871,
+          "digital_privacy": 0.017218919712001016,
+          "energy": 0.9595253616372904,
+          "housing": 0.007751906216902871,
+          "urban_mobility": 0.007751906216902871
+        }
+      },
+      {
+        "round": 26,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9327211760542069,
+        "exposure_topic_hhi": 0.519456771860618,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.00658912028436744,
+          "digital_privacy": 0.014636081755200864,
+          "energy": 0.9655965573916968,
+          "housing": 0.00658912028436744,
+          "urban_mobility": 0.00658912028436744
+        }
+      },
+      {
+        "round": 27,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9426181718340472,
+        "exposure_topic_hhi": 0.5256058527663466,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.005600752241712323,
+          "digital_privacy": 0.012440669491920735,
+          "energy": 0.9707570737829423,
+          "housing": 0.005600752241712323,
+          "urban_mobility": 0.005600752241712323
+        }
+      },
+      {
+        "round": 28,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9510846829647494,
+        "exposure_topic_hhi": 0.531374007936508,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.004760639405455474,
+          "digital_privacy": 0.010574569068132623,
+          "energy": 0.9751435127155009,
+          "housing": 0.004760639405455474,
+          "urban_mobility": 0.004760639405455474
+        }
+      },
+      {
+        "round": 29,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9583202791844841,
+        "exposure_topic_hhi": 0.5367948209803144,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.004046543494637153,
+          "digital_privacy": 0.00898838370791273,
+          "energy": 0.9788719858081758,
+          "housing": 0.004046543494637153,
+          "urban_mobility": 0.004046543494637153
+        }
+      },
+      {
+        "round": 30,
+        "clicked_topic": "energy",
+        "interest_hhi": 0.9644987580918746,
+        "exposure_topic_hhi": 0.5418981481481482,
+        "exposed_topics": 5,
+        "interest_weights": {
+          "ai_work": 0.00343956197044158,
+          "digital_privacy": 0.00764012615172582,
+          "energy": 0.9820411879369494,
+          "housing": 0.00343956197044158,
+          "urban_mobility": 0.00343956197044158
+        }
+      }
+    ]
+  }
+}
