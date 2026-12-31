@@ -11,15 +11,38 @@ from urllib.parse import urlsplit
 from . import __version__
 from .data import MAX_BYTES, Dataset, json_loads, load_demo, parse_csv, parse_dataset
 from .experiment import compare, sweep
-from .models import Options
+from .inspection import inspect_item, provider_info, validate_assessment
+from .models import Options, fingerprint
 from .ranking import POLICIES, Engine
 
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+    "/inspection.js": ("inspection.js", "text/javascript; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/favicon.svg": ("favicon.svg", "image/svg+xml"),
 }
+
+
+def inspect_request(dataset: Dataset, payload: dict) -> dict:
+    item = dataset.item(payload.get("item_id"))
+    contextual = payload.get("contextual", False)
+    if contextual or "text_fingerprint" in payload:
+        if payload.get("text_fingerprint") != fingerprint(item):
+            raise ValueError("Stale or missing text fingerprint. Refresh this feed before inspecting.")
+    shared = {"dataset", "item_id", "text_fingerprint"}
+    if "assessment" in payload:
+        if payload.keys() - shared - {"assessment"}:
+            raise ValueError("Import and analysis are separate requests.")
+        return validate_assessment(item, payload["assessment"])
+    if payload.keys() - shared - {"contextual", "language", "consent"}:
+        raise ValueError("Unknown inspection parameter.")
+    return inspect_item(
+        item,
+        language=payload.get("language", "en"),
+        contextual=contextual,
+        consent=payload.get("consent"),
+    )
 
 
 def create_server(port: int = 8765, dataset: Dataset | None = None) -> ThreadingHTTPServer:
@@ -29,9 +52,12 @@ def create_server(port: int = 8765, dataset: Dataset | None = None) -> Threading
     class Handler(BaseHTTPRequestHandler):
         server_version = f"CommonLens/{__version__}"
 
+        def log_request(self, code="-", size="-"):
+            sys.stderr.write(f"CommonLens HTTP {code}\n")
+
         def log_message(self, format: str, *args):
-            # Do not log submitted queries, text, or imported content.
-            sys.stderr.write(f"CommonLens HTTP {args[1] if len(args) > 1 else ''}\n")
+            # HTTP parser errors can include untrusted request text.
+            pass
 
         def allowed(self) -> bool:
             allowed_hosts = {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
@@ -65,7 +91,7 @@ def create_server(port: int = 8765, dataset: Dataset | None = None) -> Threading
 
         def send_json(self, data: dict, status: int = 200):
             self.send_bytes(
-                json.dumps(data, ensure_ascii=False, allow_nan=False).encode(),
+                json.dumps(data, ensure_ascii=status >= 400, allow_nan=False).encode(),
                 "application/json; charset=utf-8",
                 status,
             )
@@ -84,6 +110,7 @@ def create_server(port: int = 8765, dataset: Dataset | None = None) -> Threading
                         "dataset": dataset.to_dict(),
                         "policies": POLICIES,
                         "defaults": Options().__dict__,
+                        "provider": provider_info(),
                     }
                 )
             elif path == "/api/health":
@@ -95,7 +122,7 @@ def create_server(port: int = 8765, dataset: Dataset | None = None) -> Threading
             if not self.allowed():
                 return
             path = urlsplit(self.path).path
-            if path not in ("/api/compare", "/api/sweep", "/api/import"):
+            if path not in ("/api/compare", "/api/sweep", "/api/import", "/api/inspect"):
                 self.send_json({"error": "Not found"}, 404)
                 return
             if self.headers.get_content_type() != "application/json":
@@ -121,7 +148,9 @@ def create_server(port: int = 8765, dataset: Dataset | None = None) -> Threading
                     self.send_json({"dataset": imported.to_dict()})
                     return
                 current = parse_dataset(payload["dataset"]) if "dataset" in payload else dataset
-                engine = base_engine if current is dataset else Engine(current)
+                if path == "/api/inspect":
+                    self.send_json({"assessment": inspect_request(current, payload)})
+                    return
                 options = Options.from_dict(payload.get("options"))
                 if path == "/api/sweep":
                     self.send_json(
@@ -146,7 +175,7 @@ def create_server(port: int = 8765, dataset: Dataset | None = None) -> Threading
                             query=payload.get("query"),
                             topics=payload.get("topics"),
                             policies=payload.get("policies"),
-                            engine=engine,
+                            engine=base_engine if current is dataset else None,
                         )
                     )
             except (ValueError, TypeError, KeyError, UnicodeError, OverflowError, RecursionError) as exc:

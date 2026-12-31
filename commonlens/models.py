@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import math
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -23,6 +24,11 @@ def string(value: Any, name: str, limit: int = 500, empty: bool = False) -> str:
         raise ValueError(
             f"{name} must be {'a' if empty else 'a nonempty'} string of at most {limit} characters"
         )
+    # JSON escapes can otherwise smuggle lone surrogates past UTF-8 decoding.
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise ValueError(f"{name} must be valid Unicode") from exc
     return value.strip()
 
 
@@ -66,6 +72,7 @@ class Item:
     ratings: dict[str, Rating] = field(default_factory=dict)
     annotation_note: str = ""
     url: str = ""
+    source_family: str = ""
 
     @classmethod
     def from_dict(cls, data: dict) -> Item:
@@ -97,13 +104,26 @@ class Item:
             ratings=parsed,
             annotation_note=string(data.get("annotation_note", ""), "annotation_note", 2000, True),
             url=url,
+            source_family=string(data.get("source_family", ""), "source_family", 100, True),
         )
 
     def to_dict(self) -> dict:
-        return {
+        result = {
             **self.__dict__,
             "ratings": {k: {"mean": v.mean, "count": v.count} for k, v in self.ratings.items()},
         }
+        if not self.source_family:
+            # Keep v1 dataset fingerprints and local feedback keys stable.
+            del result["source_family"]
+        return result
+
+
+def item_text(item: Item) -> str:
+    return item.title + "\n\n" + item.body
+
+
+def fingerprint(item: Item) -> str:
+    return hashlib.sha256(item_text(item).encode("utf-8")).hexdigest()
 
 
 @dataclass(frozen=True)

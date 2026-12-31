@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "id": "reasoning-v1",
+    "title": "What does the wording do here?",
+    "kind": "synthetic",
+    "description": "Original English examples for CommonLens v0.2 development. The letters, settings and sources are fictional. Expected contrasts are authored design assumptions, without independent review.",
+    "license": "CC0-1.0"
+  },
+  "items": [
+    {
+      "id": "support", "source": "Workshop Circular", "topic": "repairs",
+      "title": "A promise 🔧", "published_at": "2026-03-01T08:00:00Z",
+      "body": "The repaired pump will last another decade.\n\nThis is true because I am honest."
+    },
+    {
+      "id": "testimony", "source": "Workshop Circular", "topic": "repairs",
+      "title": "What the log records", "published_at": "2026-03-02T08:00:00Z",
+      "body": "I am just being honest. We lost a morning of work. The pump log records a shutdown from 08:00 to noon. I value reliability over a cheaper repair."
+    },
+    {
+      "id": "support-fragment", "source": "Workshop Circular", "topic": "repairs",
+      "title": "A personal note", "published_at": "2026-03-03T08:00:00Z",
+      "body": "I am just being honest."
+    },
+    {
+      "id": "choice", "source": "Rowing Club", "topic": "practice",
+      "title": "Before our vote", "published_at": "2026-03-04T08:00:00Z",
+      "body": "Please support the new practice schedule. Disagreement proves disloyalty."
+    },
+    {
+      "id": "negation", "source": "Rowing Club", "topic": "practice",
+      "title": "Another invitation", "published_at": "2026-03-05T08:00:00Z",
+      "body": "Disagreement does not prove disloyalty. Please bring objections to the vote."
+    },
+    {
+      "id": "choice-fragment", "source": "Rowing Club", "topic": "practice",
+      "title": "A reminder", "published_at": "2026-03-06T08:00:00Z",
+      "body": "Trust the process."
+    },
+    {
+      "id": "treatment", "source": "Dispatch Desk", "topic": "delivery",
+      "title": "On the couriers waiting outside", "published_at": "2026-03-07T08:00:00Z",
+      "body": "Those people are vermin."
+    },
+    {
+      "id": "counterspeech", "source": "Dispatch Desk", "topic": "delivery",
+      "title": "A complaint about a message", "published_at": "2026-03-08T08:00:00Z",
+      "body": "The courier wrote, “Those people are vermin.” Our cooperative condemns that language."
+    },
+    {
+      "id": "treatment-fragment", "source": "Dispatch Desk", "topic": "delivery",
+      "title": "Those people", "published_at": "2026-03-09T08:00:00Z",
+      "body": ""
+    },
+    {
+      "id": "roll", "source": "Choir Office", "topic": "rehearsal",
+      "title": "Renewing your seat", "published_at": "2026-03-10T08:00:00Z",
+      "body": "At Friday rehearsal we will pass round the renewal sheet. Only singers who withdraw their questions about the missing ticket money may sign.\n\nIf you sign, we will keep your seat. Everyone else must leave the choir."
+    },
+    {
+      "id": "signup", "source": "Choir Office", "topic": "rehearsal",
+      "title": "Renewing your seat", "published_at": "2026-03-11T08:00:00Z",
+      "body": "If you would like to ride the smaller bus to Friday rehearsal, add your name to the passenger list. You can also walk.\n\nIf you sign, we will keep your seat. Either way, your place in the choir is yours."
+    },
+    {
+      "id": "only", "source": "Reading List", "topic": "access",
+      "title": "Only corrupt people question this library plan", "published_at": "2026-03-12T08:00:00Z",
+      "body": "Please confirm the proposed hours by Friday."
+    },
+    {
+      "id": "safety", "source": "Reading List", "topic": "access",
+      "title": "Delay access to the upper floor", "published_at": "2026-03-13T08:00:00Z",
+      "body": "I am furious that the broken handrail was ignored. Please keep the stairs closed until the repair is signed off. Send concerns to the meeting chair."
+    }
+  ]
+}

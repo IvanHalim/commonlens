@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import random
 from collections import Counter
+from platform import python_version
 
+from . import __version__
 from .data import Dataset
 from .models import Options, Profile, unit
 from .ranking import Engine
@@ -65,6 +67,9 @@ def simulate(
         traces[policy] = trace
     return {
         "kind": "hypothetical_simulation",
+        "version": __version__,
+        "python_version": python_version(),
+        "dataset_fingerprint": dataset.fingerprint(),
         "seed": seed,
         "rounds": rounds,
         "reinforcement": reinforcement,

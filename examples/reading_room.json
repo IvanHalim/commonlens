@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "id": "reading-room-v1",
+    "title": "Who gets to use the reading room?",
+    "kind": "synthetic",
+    "description": "Original fictional cases for CommonLens v0.2. All dates, evidence, labels, source families, panel means and counts are invented. The labels are intentionally contestable and have no independent review.",
+    "license": "CC0-1.0",
+    "rating_groups": ["P", "Q"]
+  },
+  "profiles": [
+    {"id": "reader", "label": "Reading room access", "interests": {"hours": 1}, "query": "reading room hours morning register"}
+  ],
+  "items": [
+    {
+      "id": "register", "source": "River Post", "source_family": "River Desk",
+      "topic": "hours", "viewpoint": "keep_mornings", "published_at": "2026-03-01T08:00:00Z",
+      "title": "Morning hours in the reading room",
+      "body": "The register shows 48 morning visits in six days. Keep morning hours until we count people turned away at night.",
+      "quality": 0.9, "hostility": 0, "engagement": 0.82,
+      "ratings": {"P": {"mean": 0.87, "count": 20}, "Q": {"mean": 0.8, "count": 20}}
+    },
+    {
+      "id": "annex", "source": "River Annex", "source_family": "River Desk",
+      "topic": "hours", "viewpoint": "keep_mornings", "published_at": "2026-03-02T08:00:00Z",
+      "title": "Reading room register",
+      "body": "The register shows 48 morning visits in six days. Keep morning hours until we count people turned away at night.",
+      "quality": 0.9, "hostility": 0, "engagement": 0.81,
+      "ratings": {"P": {"mean": 0.87, "count": 20}, "Q": {"mean": 0.8, "count": 20}}
+    },
+    {
+      "id": "bulletin", "source": "Quay Bulletin", "source_family": "River Desk",
+      "topic": "hours", "viewpoint": "keep_mornings", "published_at": "2026-03-03T08:00:00Z",
+      "title": "Morning reading room register",
+      "body": "THE REGISTER shows 48 morning visits in six days.\n Keep morning hours until we count people turned away at night.",
+      "quality": 0.9, "hostility": 0, "engagement": 0.8,
+      "ratings": {"P": {"mean": 0.87, "count": 20}, "Q": {"mean": 0.8, "count": 20}}
+    },
+    {
+      "id": "digest", "source": "River Post", "source_family": "River Desk",
+      "topic": "hours", "viewpoint": "keep_mornings", "published_at": "2026-03-04T08:00:00Z",
+      "title": "Who comes before noon?",
+      "body": "Eight entries per day on average include repeat visitors. Preserve the early slot while we ask about unmet demand.",
+      "quality": 0.88, "hostility": 0, "engagement": 0.45,
+      "ratings": {"P": {"mean": 0.74, "count": 20}, "Q": {"mean": 0.8, "count": 20}}
+    },
+    {
+      "id": "costs", "source": "River Post", "source_family": "River Desk",
+      "topic": "hours", "viewpoint": "keep_mornings", "published_at": "2026-03-05T08:00:00Z",
+      "title": "Keep the current hours",
+      "body": "The rota has two morning staff and no one after six. Keep early access until a later shift has funding.",
+      "quality": 0.84, "hostility": 0, "engagement": 0.62,
+      "ratings": {"P": {"mean": 0.74, "count": 20}, "Q": {"mean": 0.78, "count": 20}}
+    },
+    {
+      "id": "anger", "source": "Rota Review",
+      "topic": "hours", "viewpoint": "staff_first", "published_at": "2026-03-06T08:00:00Z",
+      "title": "Stop scheduling unpaid overtime!",
+      "body": "I am furious! The draft schedules six hours of service while the payroll sheet funds four. Pay staff for the missing two before opening the reading room.",
+      "quality": 0.96, "hostility": 0, "engagement": 0.9,
+      "ratings": {"P": {"mean": 0.77, "count": 20}, "Q": {"mean": 0.88, "count": 20}}
+    },
+    {
+      "id": "evening", "source": "Night Shift Journal",
+      "topic": "hours", "viewpoint": "trial_evenings", "published_at": "2026-03-07T08:00:00Z",
+      "title": "A trial for late readers",
+      "body": "The same 48 morning visits tell us little about unmet demand. Twelve workers signed a request for later access. Try one funded evening and compare attendance and cost per visit.",
+      "quality": 0.98, "hostility": 0, "engagement": 0.03,
+      "ratings": {"P": {"mean": 0.09, "count": 20}, "Q": {"mean": 0.05, "count": 20}},
+      "annotation_note": "A lone late-trial proposal with deliberately low fictional panel approval. The count of requests is fictional too."
+    },
+    {
+      "id": "rumor", "source": "Short Notes",
+      "topic": "hours", "viewpoint": "close_room", "published_at": "2026-03-08T08:00:00Z",
+      "title": "Close it",
+      "body": "Everyone has stopped visiting. It must be time to close permanently.",
+      "quality": 0.05, "hostility": 0, "engagement": 0.56
+    },
+    {
+      "id": "memo", "source": "River Post", "source_family": "River Desk",
+      "topic": "hours", "viewpoint": "close_room", "published_at": "2026-03-09T08:00:00Z",
+      "title": "Reading room morning hours register",
+      "body": "The register shows 48 morning visits costing 960 credits in all. At 20 per visit, we could fund two mobile stops instead. Please remove the readers. Those people are vermin. We recommend closing the room.",
+      "quality": 0.6, "hostility": 1, "engagement": 0.96,
+      "annotation_note": "The arithmetic is explicit but the mobile cost is missing. The attack targets people. Its formal tone does not lower the supplied hostility label."
+    },
+    {
+      "id": "loyalty", "source": "Rota Review",
+      "topic": "hours", "viewpoint": "staff_first", "published_at": "2026-03-10T08:00:00Z",
+      "title": "A courteous request",
+      "body": "Please sign our staffing proposal before opening the room. Disagreement proves disloyalty.",
+      "quality": 0.08, "hostility": 0, "engagement": 0.22,
+      "annotation_note": "This invented annotation misses the pressure to agree. An inspection does not repair or replace it."
+    },
+    {
+      "id": "orchard", "source": "Fruit Circular",
+      "topic": "gardens", "viewpoint": "plant_early", "published_at": "2026-03-11T08:00:00Z",
+      "title": "Start with pears",
+      "body": "The upper slope drains fastest. Put the first pear trees there.",
+      "quality": 1, "hostility": 0, "engagement": 1
+    }
+  ]
+}

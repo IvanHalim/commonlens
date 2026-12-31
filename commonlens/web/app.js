@@ -9,9 +9,12 @@ const labels = {
   digital_privacy: "Digital privacy",
 };
 const pretty = (s) =>
-  labels[s] || s.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
+  Object.hasOwn(labels, s)
+    ? labels[s]
+    : s.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
 const fmt = (n, places = 2) => (n == null ? "—" : Number(n).toFixed(places));
 const pct = (n) => (n == null ? "—" : Math.round(n * 100) + "%");
+const coverage = (n, available) => (available ? `${n} / ${available}` : "—");
 const optionKeys = [
   "exploration",
   "evidence_weight",
@@ -29,7 +32,7 @@ const state = {
   sequence: 0,
   feedback: [],
 };
-let controller, toastTimer;
+let controller, inspector, toastTimer, datasetImport;
 const feedbackKey = "commonlens.feedback.v1";
 
 function node(tag, className, text) {
@@ -98,6 +101,33 @@ function request() {
   if (state.custom) result.dataset = state.dataset;
   return result;
 }
+function clearResults() {
+  state.result = null;
+  for (const id of [
+    "left-feed",
+    "right-feed",
+    "tradeoffs",
+    "changes",
+    "comparison-summary",
+    "comparison-settings",
+    "warnings",
+    "metric-table",
+    "hhi-chart",
+    "relevance-chart",
+  ])
+    $(id).replaceChildren();
+  $("comparison-detail").hidden = true;
+  $("comparison-detail").open = false;
+  $("export-results").disabled = $("export-benchmark").disabled = true;
+}
+function useDataset(dataset, custom) {
+  inspector.reset();
+  $("toast").hidden = true;
+  clearResults();
+  state.dataset = dataset;
+  state.custom = custom;
+  fillDataset();
+}
 function fillDataset() {
   $("profile").replaceChildren();
   state.dataset.profiles.forEach((p) => {
@@ -128,21 +158,15 @@ function fillDataset() {
       ? "Synthetic sandbox: every post, source, score and audience rating is fictional. These results demonstrate behavior, not real-world effectiveness."
       : "Imported dataset: annotations and source claims are supplied inputs. Review provenance and missing labels before interpreting the results.";
   $("reset-data").hidden = !state.custom;
-  $("sweep-output").replaceChildren(
-    node(
-      "p",
-      "empty-note",
-      "Run a sweep to inspect the relevance–diversity trade-off.",
-    ),
-  );
 }
-function resetControls() {
+function resetControls(keepFilters = false) {
   optionKeys.forEach((key) => {
+    if (keepFilters && key === "relevance_floor") return;
     $(key).value = state.defaults[key];
     $(`${key}-value`).textContent = pct(state.defaults[key]);
   });
   $("source_cap").value = state.defaults.source_cap;
-  $("feed-size").value = "12";
+  if (!keepFilters) $("feed-size").value = "12";
 }
 async function run() {
   const sequence = ++state.sequence;
@@ -151,14 +175,25 @@ async function run() {
   resetError();
   $("run").disabled = true;
   $("run").textContent = "Comparing…";
+  $("sweep-output").replaceChildren(
+    node(
+      "p",
+      "empty-note",
+      "Run a sweep to inspect the relevance–diversity trade-off.",
+    ),
+  );
   try {
     const result = await api("/api/compare", request(), controller.signal);
     if (sequence !== state.sequence) return;
     state.result = result;
     render();
+    $("export-results").disabled = $("export-benchmark").disabled = false;
+    return true;
   } catch (error) {
-    if (error.name !== "AbortError" && sequence === state.sequence)
+    if (error.name !== "AbortError" && sequence === state.sequence) {
+      clearResults();
       showError(error);
+    }
   } finally {
     if (sequence === state.sequence) {
       $("run").disabled = false;
@@ -166,6 +201,177 @@ async function run() {
     }
   }
 }
+function rankingDescription(policy) {
+  const o =
+    policy === "baseline"
+      ? state.result.baseline.options
+      : state.result.request.options;
+  if (policy === "commonlens" || policy === "baseline")
+    return `exploration ${pct(o.exploration)}, evidence ${pct(o.evidence_weight)}, hostility penalty ${pct(o.hostility_penalty)}, panel approval ${pct(o.bridge_weight)} (minimum ${o.min_ratings} ratings per panel), source cap ${o.source_cap || "off"}`;
+  if (policy === "diversity")
+    return `exploration ${pct(o.exploration)} for lexical novelty`;
+  if (policy === "chronological") return "newest first";
+  if (policy === "engagement") return "highest supplied engagement first";
+  return "highest relevance first";
+}
+
+function explainFeed(data, policy) {
+  const m = data.metrics;
+  const { eligible, selected } = m;
+  const req = state.result.request;
+  const profile = state.dataset.profiles.find((p) => p.id === req.profile_id);
+  const detail = node("details", "why-feed");
+  const line = (text) => detail.append(node("p", "", text));
+  detail.append(node("summary", "", "Why this feed?"));
+  line(`${data.label} · ${rankingDescription(policy)}.`);
+  line(
+    `${eligible.count} of ${state.dataset.items.length} posts were eligible. ${profile.label} · ${req.topics.map(pretty).join(", ")} · query ${req.effective_query ? "“" + req.effective_query + "”" : "empty"} · minimum relevance ${pct(req.options.relevance_floor)}.`,
+  );
+  line(
+    `${selected.count} of ${req.k} requested posts selected. Mean relevance combines topic interest (65%) and query similarity (35%).`,
+  );
+  if (m.shortfall)
+    line(
+      `Short by ${m.shortfall}. ${eligible.count < req.k ? "Too few eligible posts. " : ""}${selected.count < eligible.count ? "The exact-source cap limits selection." : ""}`,
+    );
+  if (!eligible.count) return detail;
+
+  const top = (group) => {
+    const first = Object.entries(group.sources).sort((a, b) => b[1] - a[1])[0];
+    return first ? `${first[0]} (${first[1]}/${group.count})` : "none";
+  };
+  line(
+    `Largest source among eligible posts · ${top(eligible)}. In this feed · ${top(selected)}.`,
+  );
+  const pairs = (selected.count * (selected.count - 1)) / 2;
+  line(
+    pairs
+      ? `Mean text distance ${fmt(m.text_diversity)} across ${pairs} selected pairs. Different wording can express the same position.`
+      : "Text distance needs at least two posts.",
+  );
+  line(
+    `Extra copies · ${eligible.repeated}/${eligible.count} eligible and ${selected.repeated}/${selected.count} selected. We match bodies (or titles for empty bodies) ignoring case and whitespace differences.`,
+  );
+  const missing = Object.entries(eligible.missing)
+    .filter(([, n]) => n)
+    .map(
+      ([key, n]) =>
+        `${key === "ratings" ? "All panel ratings" : pretty(key)} ${selected.missing[key]} / ${n}`,
+    );
+  line(
+    missing.length
+      ? `Posts missing labels (selected / eligible) · ${missing.join(" · ")}.`
+      : "All eligible posts include evidence, hostility, perspective and family labels and some panel ratings.",
+  );
+
+  const breakdown = node("details", "breakdown");
+  breakdown.append(
+    node("summary", "", "Perspectives, source families and repeated text"),
+  );
+  breakdown.append(
+    node(
+      "p",
+      "",
+      `Counts show selected / eligible posts. Each perspective belongs to a specific topic. Families are supplied labels and do not change ranking or establish ownership.`,
+    ),
+  );
+  const counts = node("ul");
+  counts.tabIndex = 0;
+  for (const topic of req.topics) {
+    const positions = eligible.perspectives.filter((p) => p.topic === topic);
+    if (positions.length < 2)
+      counts.append(
+        node(
+          "li",
+          "",
+          `${pretty(topic)} · No labeled alternative in the eligible pool.`,
+        ),
+      );
+    for (const pos of positions) {
+      const n =
+        selected.perspectives.find(
+          (p) => p.topic === topic && p.viewpoint === pos.viewpoint,
+        )?.count ?? 0;
+      counts.append(
+        node(
+          "li",
+          "",
+          `${pretty(topic)} · ${pretty(pos.viewpoint)} · ${n}/${pos.count}`,
+        ),
+      );
+    }
+  }
+  for (const [name, n] of Object.entries(eligible.families)) {
+    const found = Object.hasOwn(selected.families, name)
+      ? selected.families[name]
+      : 0;
+    counts.append(node("li", "", `Family · ${name} · ${found}/${n}`));
+  }
+  if (eligible.duplicates.length) {
+    const posts = new Map(state.dataset.items.map((post) => [post.id, post]));
+    const picked = new Set(data.items.map((post) => post.id));
+    for (const group of eligible.duplicates) {
+      const sources = group.map(
+        (id) =>
+          `${id} (${posts.get(id).source}${picked.has(id) ? ", selected" : ""})`,
+      );
+      counts.append(node("li", "", "Repeated text · " + sources.join(", ")));
+    }
+  }
+  breakdown.append(counts);
+  detail.append(breakdown);
+  return detail;
+}
+
+function compareToDefaults(policy, run) {
+  const base = state.result.baseline;
+  const posts = new Map(
+    [...base.items, ...run.items].map((x) => [x.id, x.title]),
+  );
+  $("comparison-detail").hidden = false;
+  $("comparison-settings").textContent =
+    `Compare the second feed (${run.label}) to default CommonLens with the same ${run.metrics.candidate_count} eligible posts, interests and filters. Defaults · ${rankingDescription("baseline")}. Second feed · ${rankingDescription(policy)}.`;
+  $("tradeoffs").replaceChildren(
+    table(
+      [
+        "Ranking",
+        "Posts",
+        "Shortfall",
+        "Mean relevance",
+        "Sources",
+        "Perspectives",
+        "Text distance",
+        "Extra copies",
+        "Mean hostility (rated)",
+      ],
+      [base, run].map(({ label, metrics: m }) => [
+        label,
+        m.count,
+        m.shortfall,
+        fmt(m.mean_relevance),
+        coverage(m.unique_sources, m.available_sources),
+        coverage(m.unique_perspectives, m.available_perspectives),
+        fmt(m.text_diversity),
+        m.selected.repeated,
+        `${fmt(m.mean_hostility)} (${coverage(m.count - m.selected.missing.hostility, m.count)})`,
+      ]),
+    ),
+  );
+  $("change-count").textContent =
+    `Sources and topic perspectives show selected / available. Text distance averages selected pairs. Hostility uses supplied ratings only. ${run.changes.length} of ${posts.size} distinct posts changed position, entered or left. Dashes mark missing measures or absent posts.`;
+  $("changes").hidden = !run.changes.length;
+  $("changes").replaceChildren(
+    table(
+      ["Default", "Second feed", "Post"],
+      run.changes.map(({ id, before, after }) => [
+        before ?? "—",
+        after ?? "—",
+        posts.get(id) + " · " + id,
+      ]),
+    ),
+  );
+}
+
 function feedHeader(runData, policy) {
   const header = node(
     "div",
@@ -177,21 +383,30 @@ function feedHeader(runData, policy) {
     node(
       "span",
       "feed-tag",
-      policy === "commonlens" ? "EXPERIMENTAL" : "BASELINE",
+      `${runData.metrics.count} / ${state.result.request.k} SELECTED`,
     ),
   );
   const metrics = node("div", "metric-strip");
+  const m = runData.metrics;
   [
-    [runData.metrics.unique_sources, "sources"],
-    [runData.metrics.unique_perspectives, "topic–perspectives"],
-    [pct(runData.metrics.mean_relevance), "relevance proxy"],
+    [coverage(m.unique_sources, m.available_sources), "eligible sources"],
+    [
+      coverage(m.unique_perspectives, m.available_perspectives),
+      "eligible perspectives",
+    ],
+    [pct(m.mean_relevance), "mean relevance"],
   ].forEach(([value, label]) => {
     const cell = node("div");
     cell.append(node("strong", "", value), node("span", "", label));
     metrics.append(cell);
   });
-  header.append(top, metrics);
+  header.append(top, metrics, explainFeed(runData, policy));
   return header;
+}
+function storageWarning(message) {
+  $("storage-warning").textContent = message;
+  $("storage-warning").hidden = !message;
+  updateFeedback();
 }
 function getFeedback(itemId) {
   return state.feedback.find(
@@ -213,8 +428,9 @@ function saveRating(itemId, useful) {
   });
   try {
     localStorage.setItem(feedbackKey, JSON.stringify(state.feedback));
+    storageWarning("");
   } catch {
-    toast(
+    storageWarning(
       "Browser storage is unavailable. Export ratings to keep this session's feedback.",
     );
   }
@@ -227,7 +443,6 @@ function saveRating(itemId, useful) {
       ),
     );
   });
-  updateFeedback();
 }
 function post(item) {
   const card = node("article", "post");
@@ -267,11 +482,45 @@ function post(item) {
   const annotation = node(
     "p",
     "annotation-note",
-    `Evidence annotation: ${fmt(item.quality)} · Hostility annotation: ${fmt(item.hostility)}. ${item.annotation_note || "No annotation provenance supplied."}`,
+    `Post ID ${item.id} · Supplied evidence ${fmt(item.quality)} · Hostility ${fmt(item.hostility)}. ${item.annotation_note || "No annotation provenance supplied."}`,
   );
-  detail.append(reasons, terms, annotation);
+  detail.append(
+    reasons,
+    terms,
+    node(
+      "p",
+      "subtle",
+      "These terms describe this selection step. To see changes in order, compare rankings.",
+    ),
+    annotation,
+  );
+  if (item.source_family)
+    detail.append(
+      node("p", "subtle", "Supplied source family · " + item.source_family),
+    );
+  if ("cross_audience" in item.components) {
+    const ratings = Object.entries(item.ratings).map(
+      ([name, r]) => `${name} ${fmt(r.mean)} (n=${r.count})`,
+    );
+    detail.append(
+      node(
+        "p",
+        "subtle",
+        ratings.length
+          ? "Supplied panel means · " +
+              ratings.join(" · ") +
+              ". These do not estimate public opinion."
+          : "No panel ratings supplied.",
+      ),
+    );
+  }
   const feedback = node("div", "feedback-row");
-  feedback.append(node("span", "", "Worth your time?"));
+  const inspect = node("button", "inspect-button", "Inspect reasoning");
+  inspect.setAttribute("aria-haspopup", "dialog");
+  inspect.setAttribute("aria-controls", "inspection");
+  inspect.setAttribute("aria-label", `Inspect reasoning for ${item.title}`);
+  inspect.addEventListener("click", () => inspector.open(item));
+  feedback.append(inspect);
   const buttons = node("div", "feedback-buttons");
   [
     [true, "Useful"],
@@ -307,9 +556,15 @@ function post(item) {
   return card;
 }
 function renderFeed(containerId, policy) {
-  const data = state.result.runs[policy];
+  const data =
+    policy === "baseline" ? state.result.baseline : state.result.runs[policy];
   const container = $(containerId);
+  const expanded = container.querySelector(".why-feed")?.open ?? false;
+  const breakdown = container.querySelector(".breakdown")?.open ?? false;
   container.replaceChildren(feedHeader(data, policy));
+  container.querySelector(".why-feed").open = expanded;
+  if (breakdown && container.querySelector(".breakdown"))
+    container.querySelector(".breakdown").open = true;
   data.items.forEach((item) => container.append(post(item)));
   if (!data.items.length)
     container.append(
@@ -363,10 +618,10 @@ function render() {
   if (!state.result) return;
   renderFeed("left-feed", $("left-policy").value);
   renderFeed("right-feed", $("right-policy").value);
-  const left = state.result.runs[$("left-policy").value],
-    right = state.result.runs[$("right-policy").value];
+  const right = state.result.runs[$("right-policy").value];
   $("comparison-summary").textContent =
-    `${left.metrics.candidate_count} shared candidates · ${left.items.length} / ${right.items.length} posts selected · Scores are proxies; inspect the trade-offs.`;
+    `${right.metrics.candidate_count} of ${state.dataset.items.length} posts eligible · ${state.result.request.k} requested per feed`;
+  compareToDefaults($("right-policy").value, right);
   $("warnings").replaceChildren(
     ...state.result.warnings.map((text) => node("p", "", text)),
   );
@@ -407,7 +662,7 @@ function render() {
     node(
       "p",
       "table-note",
-      "Evidence and hostility are supplied annotations. Means exclude missing labels; coverage is shown separately. Perspectives are distinct topic–position pairs, not a count of political identities. Text diversity measures lexical difference, not viewpoint difference. All metrics are descriptive.",
+      "Each row describes selected posts. Sources count distinct source names. Perspectives count distinct supplied topic–position pairs. Text diversity averages one minus cosine similarity over all selected pairs. Relevance averages all posts. Evidence and hostility means exclude missing labels. Label percentages show the share of selected posts with that annotation. A dash means the measure is unavailable.",
     ),
   );
   chart("hhi-chart", "source_hhi");
@@ -416,7 +671,7 @@ function render() {
 }
 function updateFeedback() {
   $("feedback-count").textContent =
-    `${state.feedback.length} saved ratings across your local datasets.`;
+    `${state.feedback.length} ${$("storage-warning").hidden ? "saved" : "in-memory"} ratings across your local datasets.`;
 }
 function download(name, object) {
   const blob = new Blob([JSON.stringify(object, null, 2)], {
@@ -432,12 +687,20 @@ function download(name, object) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function exportResult() {
-  if (state.result) download("commonlens-comparison.json", state.result);
+  if (state.result)
+    download("commonlens-comparison.json", {
+      ...state.result,
+      displayed: {
+        left: $("left-policy").value,
+        right: $("right-policy").value,
+      },
+    });
 }
 
 async function init() {
   try {
     const bootstrap = await api("/api/bootstrap");
+    inspector = createInspector(bootstrap.provider);
     state.original = bootstrap.dataset;
     state.dataset = structuredClone(state.original);
     state.policies = bootstrap.policies;
@@ -455,6 +718,9 @@ async function init() {
         : [];
     } catch {
       state.feedback = [];
+      storageWarning(
+        "Could not load saved ratings. New ratings may be available only in this tab.",
+      );
     }
     ["left-policy", "right-policy"].forEach((id) => {
       Object.entries(state.policies).forEach(([value, label]) => {
@@ -464,6 +730,9 @@ async function init() {
       });
       $(id).addEventListener("change", render);
     });
+    const defaults = node("option", "", "Default CommonLens");
+    defaults.value = "baseline";
+    $("left-policy").append(defaults);
     $("left-policy").value = "engagement";
     $("right-policy").value = "commonlens";
     fillDataset();
@@ -497,8 +766,19 @@ async function init() {
       }
     });
     $("reset-settings").addEventListener("click", () => {
+      $("left-policy").value = "engagement";
+      $("right-policy").value = "commonlens";
       resetControls();
       fillDataset();
+      run();
+    });
+    $("show-baseline").addEventListener("click", () => {
+      $("left-policy").value = "baseline";
+      render();
+    });
+    $("restore-baseline").addEventListener("click", () => {
+      $("right-policy").value = "commonlens";
+      resetControls(true);
       run();
     });
     document.querySelectorAll(".nav-button").forEach((button) =>
@@ -529,21 +809,27 @@ async function init() {
       state.feedback = [];
       try {
         localStorage.removeItem(feedbackKey);
+        storageWarning("");
+        toast("Your local ratings were cleared.");
       } catch {
-        /* in-memory fallback */
+        storageWarning(
+          "Ratings cleared from this tab only. Browser storage could not be cleared.",
+        );
       }
       render();
-      toast("Your local ratings were cleared.");
     });
     $("reset-data").addEventListener("click", () => {
-      state.dataset = structuredClone(state.original);
-      state.custom = false;
-      fillDataset();
+      datasetImport?.abort();
+      useDataset(structuredClone(state.original), false);
       run();
     });
     $("import-file").addEventListener("change", async (event) => {
       const file = event.target.files[0];
       if (!file) return;
+      event.target.value = "";
+      datasetImport?.abort();
+      datasetImport = new AbortController();
+      const { signal } = datasetImport;
       resetError();
       try {
         if (file.size > 1500000)
@@ -551,29 +837,28 @@ async function init() {
             "Choose a dataset smaller than 1.5 MB (maximum 1,000 posts).",
           );
         const text = await file.text();
+        if (signal.aborted) return;
         let payload;
         if (file.name.toLowerCase().endsWith(".csv"))
           payload = { format: "csv", text };
         else if (file.name.toLowerCase().endsWith(".json"))
           payload = { format: "json", dataset: JSON.parse(text) };
         else throw new Error("Choose a .json or .csv file.");
-        const imported = await api("/api/import", payload);
-        state.dataset = imported.dataset;
-        state.custom = true;
-        fillDataset();
-        await run();
-        toast("Dataset imported into this local session.");
+        const imported = await api("/api/import", payload, signal);
+        if (signal.aborted) return;
+        useDataset(imported.dataset, true);
+        if (await run()) toast("Dataset imported into this local session.");
       } catch (error) {
-        showError(error);
-      } finally {
-        event.target.value = "";
+        if (!signal.aborted) showError(error);
       }
     });
     $("run-sweep").addEventListener("click", async () => {
+      const sequence = state.sequence;
       $("run-sweep").disabled = true;
       resetError();
       try {
         const result = await api("/api/sweep", request());
+        if (sequence !== state.sequence) return;
         $("sweep-output").replaceChildren(
           table(
             [
@@ -600,11 +885,11 @@ async function init() {
           node(
             "p",
             "table-note",
-            "Higher exploration is not guaranteed to improve every metric. Other weights and the source cap remain fixed.",
+            "Only the exploration weight varies. Each row uses the selected posts, with the same measures as the policy table above.",
           ),
         );
       } catch (error) {
-        showError(error);
+        if (sequence === state.sequence) showError(error);
       } finally {
         $("run-sweep").disabled = false;
       }

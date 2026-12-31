@@ -10,6 +10,7 @@
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/style.css" />
+    <script src="/inspection.js" defer></script>
     <script src="/app.js" defer></script>
   </head>
   <body>
@@ -17,7 +18,7 @@
     <header class="topbar">
       <a class="brand" href="/" aria-label="CommonLens home"
         ><span class="brand-mark" aria-hidden="true"><i></i><i></i></span
-        >CommonLens<span class="version">LAB / 0.1</span></a
+        >CommonLens<span class="version">LAB / 0.2</span></a
       >
       <nav aria-label="Main navigation">
         <button
@@ -31,7 +32,7 @@
         <button class="nav-button" data-tab="method">How it works</button>
       </nav>
       <span class="local-status"
-        ><span aria-hidden="true">●</span> Runs on your computer</span
+        ><span aria-hidden="true">●</span> Local ranking</span
       >
     </header>
     <button
@@ -90,6 +91,25 @@
           Changes the MMR and CommonLens rankings. Higher settings can reduce
           relevance.
         </p>
+        <div class="label-row">
+          <label for="hostility_penalty">Hostility penalty</label>
+          <output id="hostility_penalty-value" for="hostility_penalty"
+            >25%</output
+          >
+        </div>
+        <input
+          id="hostility_penalty"
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.25"
+        />
+        <p class="control-note">
+          CommonLens subtracts this weight times the supplied hostility rating.
+          Attacking people differs from angry criticism of a policy. No tone
+          detector is involved. A missing rating adds no penalty.
+        </p>
         <details class="advanced">
           <summary>Fine-tune the experiment</summary>
           <div class="advanced-content">
@@ -106,20 +126,6 @@
               max="1"
               step="0.05"
               value="0.15"
-            />
-            <div class="label-row">
-              <label for="hostility_penalty">Hostility penalty</label
-              ><output id="hostility_penalty-value" for="hostility_penalty"
-                >25%</output
-              >
-            </div>
-            <input
-              id="hostility_penalty"
-              type="range"
-              min="0"
-              max="1"
-              step="0.05"
-              value="0.25"
             />
             <div class="label-row">
               <label for="bridge_weight">Cross-audience approval</label
@@ -160,14 +166,15 @@
               Maximum posts per source. 0 removes the cap. A strict cap may
               shorten the feed.
             </p>
+            <label for="feed-size">Posts per feed</label>
+            <select id="feed-size">
+              <option value="4">4 posts</option>
+              <option value="6">6 posts</option>
+              <option value="12" selected>12 posts</option>
+              <option value="20">20 posts</option>
+            </select>
           </div>
         </details>
-        <label for="feed-size">Posts per feed</label
-        ><select id="feed-size">
-          <option value="6">6 posts</option>
-          <option value="12" selected>12 posts</option>
-          <option value="20">20 posts</option>
-        </select>
         <button id="run" class="button primary full">
           Refresh comparison <span aria-hidden="true">↗</span>
         </button>
@@ -189,12 +196,18 @@
           <button id="download-data" class="text-button full">
             Download current dataset</button
           ><button id="reset-data" class="text-button full" hidden>
-            Restore demo dataset
+            Restore starting dataset
           </button>
         </div>
       </aside>
       <main id="main" tabindex="-1">
         <div id="error" class="error-banner" role="alert" hidden></div>
+        <div
+          id="storage-warning"
+          class="error-banner"
+          role="alert"
+          hidden
+        ></div>
         <section id="explore" class="page-panel">
           <div class="page-intro">
             <div>
@@ -207,7 +220,7 @@
                 your feed.
               </p>
             </div>
-            <span class="edition">EXPERIMENT<br /><strong>001</strong></span>
+            <span class="edition">EXPERIMENT<br /><strong>002</strong></span>
           </div>
           <div class="notice">
             <span class="notice-symbol" aria-hidden="true">i</span>
@@ -215,12 +228,12 @@
           </div>
           <div class="comparison-toolbar">
             <div class="feed-picker">
-              <label for="left-policy">Compare</label
+              <label for="left-policy">First feed</label
               ><select id="left-policy"></select>
             </div>
-            <span class="versus">with</span>
+            <span class="versus" aria-hidden="true">and</span>
             <div class="feed-picker">
-              <label for="right-policy">Against</label
+              <label for="right-policy">Second feed</label
               ><select id="right-policy"></select>
             </div>
             <button id="export-results" class="button secondary">
@@ -232,9 +245,50 @@
             class="comparison-summary"
             aria-live="polite"
           ></div>
+          <details id="comparison-detail" hidden>
+            <summary id="comparison-title">
+              Compare with default settings
+            </summary>
+            <p class="subtle" id="comparison-settings"></p>
+            <div class="button-group">
+              <button class="button secondary" id="show-baseline">
+                Show defaults in first feed
+              </button>
+              <button class="text-button" id="restore-baseline">
+                Restore default ranking
+              </button>
+            </div>
+            <div
+              id="tradeoffs"
+              class="table-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Trade-offs"
+            ></div>
+            <p id="change-count" class="subtle"></p>
+            <div
+              id="changes"
+              class="table-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Changed positions"
+            ></div>
+          </details>
+          <div class="feed-shortcuts">
+            <a href="#left-feed">First feed ↓</a>
+            <a href="#right-feed">Second feed ↓</a>
+          </div>
           <div class="feed-grid">
-            <section id="left-feed" aria-label="First feed"></section>
-            <section id="right-feed" aria-label="Second feed"></section>
+            <section
+              id="left-feed"
+              aria-label="First feed"
+              tabindex="-1"
+            ></section>
+            <section
+              id="right-feed"
+              aria-label="Second feed"
+              tabindex="-1"
+            ></section>
           </div>
           <div id="warnings" class="footnote"></div>
           <div class="session-end">
@@ -260,14 +314,21 @@
                 Export JSON ↓
               </button>
             </div>
-            <div id="metric-table" class="table-scroll"></div>
+            <div
+              id="metric-table"
+              class="table-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Policy metrics"
+            ></div>
           </div>
           <div class="chart-grid">
             <div class="panel">
               <h2>Source concentration</h2>
               <p class="subtle">
-                HHI: 1 means every post comes from one source. Lower means
-                exposure is more distributed.
+                HHI sums the squared shares of selected posts per source. One
+                means every post comes from one source. Lower means exposure is
+                more distributed.
               </p>
               <div id="hhi-chart"></div>
             </div>
@@ -293,7 +354,13 @@
                 Run sweep ↗
               </button>
             </div>
-            <div id="sweep-output" class="table-scroll">
+            <div
+              id="sweep-output"
+              class="table-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Exploration sweep"
+            >
               <p class="empty-note">
                 Run a sweep to inspect the relevance–diversity trade-off.
               </p>
@@ -304,8 +371,8 @@
               <div>
                 <h2>Your usefulness ratings</h2>
                 <p class="subtle">
-                  Saved only in this browser. Ratings do not change rankings in
-                  version 0.1 and are not a controlled study.
+                  Local to this browser. Export ratings for your own review.
+                  They never affect ranking or train a model.
                 </p>
               </div>
             </div>
@@ -355,7 +422,8 @@
                 Open “Why this post?” to see the terms that produced its
                 selection score. CommonLens selects one item at a time; novelty
                 is measured against the items already chosen. Scores from
-                different methods are not directly comparable.
+                different methods are not directly comparable. A contribution at
+                one step cannot tell you how a change would reorder the feed.
               </p>
             </article>
             <article class="panel">
@@ -385,8 +453,26 @@
             <p>
               Cross-audience approval is the lowest mean among supported
               audience panels, multiplied by panel coverage. At least two panels
-              with five ratings each are required by default. This is an
-              illustrative proxy, not the Community Notes algorithm.
+              with five ratings each are required by default. These supplied
+              means have no confidence bounds and cannot establish public
+              consensus. A useful minority argument can receive little approval.
+            </p>
+          </article>
+          <article class="panel">
+            <h2>Inspect one passage</h2>
+            <p>
+              Look for reasons behind a claim, room to question and choose, and
+              how people are treated. An uncomfortable argument can have strong
+              support. A polite request can restrict scrutiny. Consider who is
+              speaking, what a phrase is used to dismiss and any legitimate
+              boundaries. Claims of unequal treatment require comparable cases
+              and criteria in this text.
+            </p>
+            <p>
+              An observation concerns specific words. It cannot establish the
+              author's intent, the truth of a claim or its effect on readers.
+              Links remain unopened. You can dispute an interpretation without
+              changing the passage or its rank.
             </p>
           </article>
           <article class="panel">
@@ -418,6 +504,74 @@
         </footer>
       </main>
     </div>
+    <dialog id="inspection" aria-labelledby="inspection-title">
+      <header>
+        <h2 id="inspection-title">Inspect reasoning</h2>
+        <button class="button secondary" id="inspection-close" autofocus>
+          Close
+        </button>
+      </header>
+      <div
+        id="passage"
+        role="region"
+        aria-label="Supplied title and body"
+        tabindex="0"
+      ></div>
+      <p class="subtle">
+        Full title and body, up to 12,202 characters. Offline checks cover a few
+        English patterns and can miss subtle pressure. Links stay unopened.
+        Rankings stay the same.
+      </p>
+      <fieldset id="inspection-actions">
+        <legend>Analyze this passage</legend>
+        <div class="button-group">
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="en">English</option>
+            <option value="other">Other or mixed</option>
+          </select>
+          <button id="scan" class="button primary">Scan offline</button>
+        </div>
+        <details id="provider">
+          <summary>Optional model analysis (English only)</summary>
+          <p id="destination" class="subtle"></p>
+          <div id="provider-actions" hidden>
+            <label
+              ><input id="consent" type="checkbox" autocomplete="off" /> Allow
+              this one request</label
+            >
+            <button id="contextual" class="button secondary" disabled>
+              Send to model
+            </button>
+          </div>
+        </details>
+      </fieldset>
+      <p id="inspection-error" class="error-banner" role="alert" hidden></p>
+      <p id="inspection-status" role="status"></p>
+      <div id="observations"></div>
+      <p class="subtle">
+        Results and notes stay in this tab. Export before a new scan, import,
+        dataset change or reload. Imports check the text match only, without
+        authenticating the author.
+      </p>
+      <div class="button-group">
+        <button id="inspection-import" class="button secondary">
+          Import JSON
+        </button>
+        <input
+          type="file"
+          id="sidecar"
+          accept=".json,application/json"
+          hidden
+        />
+        <button id="inspection-export" class="button secondary" disabled>
+          Export JSON
+        </button>
+        <button id="inspection-clear" class="text-button" disabled>
+          Clear result
+        </button>
+      </div>
+    </dialog>
     <div id="toast" class="toast" role="status" hidden></div>
   </body>
 </html>

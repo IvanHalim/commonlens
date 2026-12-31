@@ -1,5 +1,8 @@
 {
   "kind": "hypothetical_simulation",
+  "version": "0.2.0",
+  "python_version": "3.12.16",
+  "dataset_fingerprint": "8462e24822408328a89613003f5799f536759a2c2ba36935747c367be61ae561",
   "seed": 42,
   "rounds": 30,
   "reinforcement": 0.15,

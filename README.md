@@ -2,11 +2,9 @@
 
 **Broader perspectives. Shared understanding.**
 
-An experimental lab for transparent recommendation algorithms that broaden perspectives while preserving relevance and user agency.
+CommonLens helps readers explore relevant perspectives, understand how a feed was selected and examine language that may restrict judgment. You choose your interests and how much to explore. The app never infers a political identity.
 
-CommonLens asks: **Can a feed show someone perspectives they were missing while remaining relevant and worth their time?** Version 0.1 gives you a working local browser app, five ranking policies, an importable data format, evaluation tools, a toy feedback simulation and three Jupyter walkthroughs.
-
-The complete demo runs with **Python 3.10+ and no runtime dependencies, API keys, accounts, or external services**. The starter corpus is original fiction: posts, sources, scores and audience ratings were authored for demonstration. Offline results are not evidence of reduced polarization.
+**Version 0.2 runs offline with Python 3.10+ and no runtime dependencies.** The demo offers five ranking policies, a shared baseline, optional reasoning inspection, JSON/CSV imports and four executable walkthroughs. All demo posts, sources, annotations and audience ratings are fictional. An optional model connection is off by default.
 
 ## Run it
 
@@ -26,18 +24,29 @@ python -m commonlens serve --port 8766
 
 The server binds only to your own computer. It is a local development application, not a public hosting server. Core features work offline after extracting the project. Optional notebook, packaging and browser-test tools require separate installation.
 
-## What you can do
+## Try the feed
 
-- Compare any two feeds side by side, drawn from the same eligible content.
-- Choose declared-interest presets, a query and topic filters.
-- Adjust exploration, evidence weight, hostility penalty, cross-audience approval and the source cap.
-- Inspect the exact score contributions behind a recommendation.
-- Compare all five methods in the experiment dashboard; sweep exploration weights.
-- Import JSON or CSV and export the resulting experiment recipe.
-- Record usefulness ratings locally in your browser, then export or clear them.
-- Reproduce rankings and experiments from Python or the CLI.
+1. Choose a profile, topics and query. Open **Why this feed?** to see which posts qualified and which perspectives, sources and repeated texts the feed contains. A shortage of relevant alternatives can limit what any policy shows.
+2. Adjust **Room for discovery** or **Hostility penalty**. Compare the second feed with default CommonLens to see which posts entered, moved or left. **Restore default ranking** keeps the same interests, filters, relevance floor and feed length. **Reset settings** starts over.
+3. Open **Why this post?** to inspect the terms the ranker actually used. Supplied evidence and hostility annotations can be incorrect or missing. The hostility penalty uses only that input. Anger and criticism of a policy have no separate penalty.
+4. Open **Inspect reasoning** on a post to read its full text, scan for explicit English patterns or import an assessment. You can disagree, add a note, export or clear the result. No inspection, review or note can affect selection.
+5. Under **Experiments**, compare the five policies, sweep exploration weights or export local usefulness ratings. Ratings stay in browser storage until cleared and never train a model.
 
-Usefulness feedback is not sent to an external service and does not retrain ranking in v0.1. Imported data stays in the local application session unless you explicitly export it. The server does not write uploaded datasets to disk. Opening a source link from an imported dataset visits that external website in your browser.
+For a small worked example, import [the reading room](examples/reading_room.json) and choose **4 posts** under **Fine-tune the experiment**. A proposed evening trial has little approval from either fictional panel. Raise the approval weight to 100% and see whether the proposal stays visible. [The measured scenarios](docs/coverage.md) also show how repetition, missing labels and a strict source cap affect coverage.
+
+## Inspect one passage
+
+```bash
+python -m commonlens inspect energy-01 --output outputs/energy.json
+python -m commonlens inspect roll --data examples/reasoning.json
+python -m commonlens inspect roll --data examples/reasoning.json --import-assessment examples/roll.assessment.json
+```
+
+The first example highlights a headline that casts questions as a sign of corruption. The offline scan misses an indirect condition across two paragraphs in `roll`. Importing the separate authored example shows one tentative reading and the supporting words. A finding concerns the supplied wording. It cannot establish truth, intent or effects on a reader.
+
+The [rubric, JSON format and provider guide](docs/inspection.md) describe all three questions, review commands and limits. If you configure a compatible Chat Completions endpoint, the dialog or `inspect ITEM --contextual` previews the destination and fields. Only explicit opt-in sends the item's title and body, rubric, model ID and generation settings to that provider. Live model quality is unevaluated.
+
+Uploads and the latest inspection per item stay in the current session. The local server never writes uploaded datasets or results to disk. Export assessments before replacing them, changing datasets or reloading. Keep exports private if their passages, queries or notes are sensitive. Source links open external websites only when you follow them.
 
 ## Ranking methods
 
@@ -55,13 +64,17 @@ CommonLens uses deterministic greedy selection, with item ID as the tie-breaker.
 
 ```bash
 python -m commonlens validate
-python -m commonlens compare --profile builder --k 12 --output outputs/comparison.json
+python -m commonlens compare --profile curious --k 12 --output outputs/comparison.json
+python -m commonlens compare --data examples/reading_room.json --k 4 --exploration 0.9 --hostility-penalty 0.25 --output outputs/room.json
 python -m commonlens compare --topic housing --query "tenant access" --output outputs/housing.json
 python -m commonlens sweep --profile curious --output outputs/sweep.csv
 python -m commonlens simulate --rounds 30 --seed 42 --output outputs/simulation.json
+python scripts/evaluate_scenarios.py --output outputs/scenarios.json
 ```
 
-Comparison exports contain all selected posts, score decompositions, metrics, settings, the package version and a dataset fingerprint. Store the dataset alongside the export to reproduce an experiment. `examples/results/` contains actual outputs generated by this release.
+Comparison JSON includes the requested runs and a default CommonLens baseline on the **same eligible pool**. Each run includes metrics, selected posts, score terms, text fingerprints and `changes` relative to that baseline. A null rank means the post was absent from that selection. A score term alone cannot tell you how changing its weight would change the order.
+
+Keep the normalized dataset with your results. The dataset fingerprint identifies the input but cannot reconstruct it. [Sample outputs](examples/results/) use the demo defaults. The scenario script reproduces [the fixture measurements](docs/coverage.md) and includes the separate inspection provenance. Ranking is deterministic. Model responses can vary.
 
 The simulation models reinforcement of topic interests under an explicitly specified click rule. It does not model political beliefs or predict what real people will do. Vary assumptions and seeds before interpreting a simulated difference.
 
@@ -75,7 +88,7 @@ python -m commonlens serve --data examples/import_example.csv
 
 Or use **Import JSON or CSV** in the sidebar. On narrow screens, expand **Adjust feed settings** first.
 
-The browser accepts files up to 1.5 MB; the local API and CLI limit dataset/request size to 2 MB. All loaders limit a corpus to 1,000 posts. Version 0.1 is for small, inspectable experiments.
+The browser accepts files up to 1.5 MB; the local API and CLI limit dataset/request size to 2 MB. All loaders limit a corpus to 1,000 posts. Inspection files have a separate 500 KB limit.
 
 Required CSV columns:
 
@@ -83,7 +96,7 @@ Required CSV columns:
 id,title,body,source,topic,viewpoint,published_at
 ```
 
-Optional fields include `quality`, `hostility`, `engagement`, `annotation_note`, `url` and JSON-encoded `ratings`. Blank annotation values remain unknown. JSON supports explicit profiles and audience panels. See [the data contract](docs/data_contract.md) for the schema and examples.
+Optional fields include `source_family`, `quality`, `hostility`, `engagement`, `annotation_note`, `url` and JSON-encoded `ratings`. Blank annotation values remain unknown. JSON supports explicit profiles and audience panels. See [the data contract](docs/data_contract.md) for the schema and examples.
 
 ## Python API
 
@@ -123,6 +136,7 @@ Installing the package may download build tooling; the direct `python -m commonl
 | [01 — Data and relevance](notebooks/01_data_and_relevance.ipynb) | Provenance, topic-specific perspectives, TF-IDF, explicit interests, missing labels and imports |
 | [02 — Rankers and trade-offs](notebooks/02_rankers_and_tradeoffs.ipynb) | MMR, marginal score explanations, panel approval, exposure metrics, parameter sweeps and ablations |
 | [03 — Feedback loops and research design](notebooks/03_feedback_loops_and_research_design.ipynb) | Toy feedback dynamics, sensitivity to assumptions and seeds, invariants and the boundary between simulations and human evidence |
+| [04 — Feed and inspection](notebooks/04_feed_and_inspection.ipynb) | Repetition, source families, baseline comparisons, label sensitivity, exact spans, disputes and a missed indirect condition |
 
 To run them interactively in the virtual environment:
 
@@ -170,7 +184,7 @@ ruff format --check commonlens tests scripts
 python -m build
 ```
 
-GitHub Actions runs unit/integration checks and notebook smoke checks on Python 3.10–3.13, plus a package build. The workflow is included; a remote GitHub run has not been created by this ZIP delivery. See [validation notes](docs/validation.md) for the checks actually performed on this release.
+GitHub Actions covers Python 3.10–3.13, notebook smoke checks, DOM tests, Ruff and a package build. See [validation notes](docs/validation.md) for actual local results and limits.
 
 ## How to read the results
 
@@ -190,6 +204,7 @@ For a real-world evaluation, use independently annotated data and independent ou
 | `commonlens/text.py` | Auditable TF-IDF and cosine similarity |
 | `commonlens/ranking.py` | Five policies and score explanations |
 | `commonlens/metrics.py`, `experiment.py` | Exposure measurements, comparisons and sweeps |
+| `commonlens/inspection.py`, `provider.py` | Validated assessments, offline scan and optional contextual request |
 | `commonlens/simulation.py` | Explicitly hypothetical topic-feedback model |
 | `commonlens/server.py`, `web/` | Local HTTP API and responsive browser interface |
 | `commonlens/cli.py` | Command-line experiments |
@@ -197,14 +212,9 @@ For a real-world evaluation, use independently annotated data and independent ou
 | `tests/` | Behavioral and integration checks |
 | `scripts/` | Corpus/notebook builders and browser/notebook checks |
 
-CommonLens complements Commonspring's emphasis on mutual support with an experiment in shared understanding. It could consume a documented export from a tool such as Influence Observatory, but v0.1 does not include a live integration or scrape any platform.
+## Future work
 
-## Next research steps
-
-1. A documented real corpus with independent annotations and inter-rater analysis.
-2. Better retrieval, with held-out relevance judgments and optional local embeddings.
-3. Robustness to missing labels, source aliases, coordinated ratings and repeated claims.
-4. An informed, randomized study of usefulness and understanding.
+Collect independent relevance and interpretation judgments on held-out examples. Test whether readers understand unfamiliar arguments and can identify unsupported inferences without dismissing legitimate disagreement. The [research protocol](docs/research_protocol.md) separates those questions from longer-term claims about polarization or harmful radicalization.
 
 Contributions should include falsifiable questions and reproducible comparisons. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

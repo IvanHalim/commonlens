@@ -39,8 +39,19 @@ def main():
             if args.screenshots:
                 folder = Path(args.screenshots)
                 folder.mkdir(parents=True, exist_ok=True)
-                page.screenshot(path=str(folder / "desktop.png"))
-            page.locator("#right-feed details summary").first.click()
+                page.screenshot(path=str(folder / "desktop.png"), animations="disabled")
+            page.locator("#right-feed .why-feed > summary").click()
+            expect(page.locator("#right-feed .why-feed")).to_contain_text("Largest source")
+            page.locator("#comparison-title").click()
+            page.locator("#show-baseline").click()
+            expect(page.locator("#left-feed h2")).to_have_text("Default CommonLens")
+            page.locator("#exploration").press("End")
+            expect(page.locator("#changes tbody tr").first).to_be_visible()
+            expect(page.locator("#tradeoffs tbody tr")).to_have_count(2)
+            page.locator("#restore-baseline").click()
+            expect(page.locator("#changes tbody tr")).to_have_count(0)
+            page.locator("#comparison-title").click()
+            page.locator("#right-feed .post-explanation summary").first.click()
             expect(page.locator("#right-feed .component-list").first).to_be_visible()
             page.locator("#right-feed .rating-button").first.click()
             expect(page.locator("#right-feed .rating-button").first).to_have_attribute("aria-pressed", "true")
@@ -67,10 +78,25 @@ def main():
             page.locator("#import-file").set_input_files(str(ROOT / "examples/import_example.csv"))
             expect(page.locator("#dataset-meta")).to_contain_text("6 posts")
             expect(page.locator(".post")).to_have_count(12)
+            page.locator("#import-file").set_input_files(str(ROOT / "examples/reading_room.json"))
+            expect(page.locator("#dataset-meta")).to_contain_text("11 posts")
+            page.locator(".advanced summary").click()
+            page.locator("#feed-size").select_option("4")
+            expect(page.locator(".post")).to_have_count(8)
+            page.locator("#right-feed .why-feed > summary").click()
+            page.locator("#right-feed .breakdown summary").click()
+            why = page.locator("#right-feed .why-feed")
+            expect(why).to_contain_text("2/10 eligible and 1/4 selected")
+            expect(why).to_contain_text("River Desk · 2/6")
+            expect(why).to_contain_text("Repeated text")
+            page.locator("#feed-size").select_option("12")
+            expect(page.locator(".post")).to_have_count(18)
+            page.locator(".advanced summary").click()
             # Imported strings must remain text, even when they resemble HTML.
             bundle = load_demo().to_dict()
             bundle["items"] = [bundle["items"][0]]
-            bundle["items"][0]["title"] = '<img src=x onerror="window.__xss=true">'
+            bundle["items"][0]["title"] = "🦊 <img src=x onerror=window.__xss=true>"
+            bundle["items"][0]["body"] = "Please consider this.\n\nDisagreement proves disloyalty."
             bundle["profiles"] = [{"id": "test", "label": "Test", "interests": {"ai_work": 1}, "query": ""}]
             page.locator("#import-file").set_input_files(
                 {
@@ -83,6 +109,35 @@ def main():
             expect(page.locator(".post h3").first).to_have_text(bundle["items"][0]["title"])
             assert page.locator(".post img").count() == 0
             assert page.evaluate("window.__xss === undefined")
+            opener = page.locator(".inspect-button").first
+            opener.focus()
+            page.keyboard.press("Enter")
+            expect(page.locator("#inspection-close")).to_be_focused()
+            expect(page.locator("#contextual")).to_be_disabled()
+            expect(page.locator("#inspection-status")).to_contain_text("Not analyzed")
+            page.locator("#scan").click()
+            expect(page.locator("#passage mark")).to_have_text("Disagreement proves disloyalty")
+            assert page.locator("#inspection img").count() == 0
+            page.locator(".observation select").select_option("disputed")
+            page.locator(".observation textarea").fill("<img> Check attribution.")
+            with page.expect_download() as download_info:
+                page.locator("#inspection-export").click()
+            with tempfile.TemporaryDirectory() as temp:
+                target = Path(temp) / "assessment.json"
+                download_info.value.save_as(str(target))
+                sidecar = json.loads(target.read_text())
+                assert sidecar["findings"][0]["review"] == "disputed"
+                page.locator("#inspection-clear").click()
+                expect(page.locator(".observation")).to_have_count(0)
+                page.locator("#sidecar").set_input_files(str(target))
+                expect(page.locator(".observation textarea")).to_have_value("<img> Check attribution.")
+                sidecar["text_fingerprint"] = "0" * 64
+                target.write_text(json.dumps(sidecar))
+                page.locator("#sidecar").set_input_files(str(target))
+                expect(page.locator("#inspection-error")).to_be_visible()
+                expect(page.locator(".observation select")).to_have_value("disputed")
+            page.keyboard.press("Escape")
+            expect(opener).to_be_focused()
             page.locator("#reset-data").click()
             expect(page.locator(".post")).to_have_count(24)
             page.locator(".advanced summary").click()
@@ -97,7 +152,19 @@ def main():
             expect(page.locator("#explore h1")).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             if args.screenshots:
-                page.screenshot(path=str(Path(args.screenshots) / "mobile.png"))
+                page.screenshot(path=str(Path(args.screenshots) / "mobile.png"), animations="disabled")
+            page.locator("#comparison-title").click()
+            page.locator("#right-feed .why-feed > summary").click()
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            page.locator("#right-feed .inspect-button").first.click()
+            expect(page.locator("#inspection")).to_be_visible()
+            expect(page.locator("#inspection-status")).to_contain_text("Not analyzed")
+            assert page.locator("#inspection").evaluate("el => el.scrollWidth <= el.clientWidth")
+            if args.screenshots:
+                page.screenshot(
+                    path=str(Path(args.screenshots) / "mobile-inspection.png"), animations="disabled"
+                )
+            page.locator("#inspection-close").click()
             page.locator("#settings-toggle").click()
             expect(page.locator("#settings-panel")).to_be_visible()
             page.reload()
@@ -113,7 +180,8 @@ def main():
         server.server_close()
         thread.join(timeout=2)
     print(
-        "PASS browser: comparison, explanations, ratings, exports, sweep, imports, text safety, empty state, mobile layout"
+        "PASS browser: comparison, explanations, ratings, exports, sweep, imports, text safety, "
+        "empty state, keyboard, mobile layout, inspection, notes, sidecar round-trip and stale evidence"
     )
 
 
