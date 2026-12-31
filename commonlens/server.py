@@ -14,6 +14,7 @@ from .experiment import compare, sweep
 from .inspection import inspect_item, provider_info, validate_assessment
 from .models import Options, fingerprint
 from .ranking import POLICIES, Engine
+from .session import MAX_SESSION_BYTES, decode_session, passage_request, session_request
 
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
@@ -122,7 +123,14 @@ def create_server(port: int = 8765, dataset: Dataset | None = None) -> Threading
             if not self.allowed():
                 return
             path = urlsplit(self.path).path
-            if path not in ("/api/compare", "/api/sweep", "/api/import", "/api/inspect"):
+            if path not in (
+                "/api/compare",
+                "/api/sweep",
+                "/api/import",
+                "/api/inspect",
+                "/api/session",
+                "/api/passage",
+            ):
                 self.send_json({"error": "Not found"}, 404)
                 return
             if self.headers.get_content_type() != "application/json":
@@ -130,12 +138,20 @@ def create_server(port: int = 8765, dataset: Dataset | None = None) -> Threading
                 return
             try:
                 length = int(self.headers.get("Content-Length", "0"))
-                if not 0 < length <= MAX_BYTES:
-                    self.send_json({"error": f"Request must contain between 1 and {MAX_BYTES} bytes"}, 413)
+                limit = MAX_SESSION_BYTES if path == "/api/session" else MAX_BYTES
+                if not 0 < length <= limit:
+                    self.send_json({"error": f"Request must contain between 1 and {limit} bytes"}, 413)
                     return
-                payload = json_loads(self.rfile.read(length).decode("utf-8"))
+                raw = self.rfile.read(length)
+                if path == "/api/session":
+                    self.send_json(session_request(decode_session(raw)))
+                    return
+                payload = json_loads(raw.decode("utf-8"))
                 if not isinstance(payload, dict):
                     raise ValueError("request must be a JSON object")
+                if path == "/api/passage":
+                    self.send_json(passage_request(payload))
+                    return
                 if path == "/api/import":
                     if payload.get("format") == "csv":
                         if not isinstance(payload.get("text"), str):
@@ -166,18 +182,27 @@ def create_server(port: int = 8765, dataset: Dataset | None = None) -> Threading
                         }
                     )
                 else:
-                    self.send_json(
-                        compare(
-                            current,
-                            profile_id=payload.get("profile_id"),
-                            k=payload.get("k", 12),
-                            options=options,
-                            query=payload.get("query"),
-                            topics=payload.get("topics"),
-                            policies=payload.get("policies"),
-                            engine=base_engine if current is dataset else None,
-                        )
+                    engine = base_engine if current is dataset else Engine(current)
+                    result = compare(
+                        current,
+                        profile_id=payload.get("profile_id"),
+                        k=payload.get("k", 12),
+                        options=options,
+                        query=payload.get("query"),
+                        topics=payload.get("topics"),
+                        policies=payload.get("policies"),
+                        engine=engine,
                     )
+                    if "added_id" in payload:
+                        item = current.item(payload["added_id"])
+                        request = result["request"]
+                        relevance = engine.relevances(
+                            current.profile(request["profile_id"]), request["query"]
+                        )
+                        result["added_eligible"] = item in engine.candidates(
+                            relevance, request["topics"], options
+                        )
+                    self.send_json(result)
             except (ValueError, TypeError, KeyError, UnicodeError, OverflowError, RecursionError) as exc:
                 self.send_json({"error": str(exc) or "Invalid input"}, 400)
 

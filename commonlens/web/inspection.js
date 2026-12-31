@@ -212,8 +212,7 @@ function createInspector(provider) {
     $("scan").focus();
   };
   $("inspection-close").onclick = () => dialog.close();
-  dialog.onclose = () => {
-    if (dialog.open) return;
+  function clearDialog() {
     pending?.abort();
     pending = null;
     item = null;
@@ -221,6 +220,11 @@ function createInspector(provider) {
     $("passage").replaceChildren();
     $("observations").replaceChildren();
     $("inspection-error").textContent = "";
+    $("inspection-status").textContent = "";
+    $("provider").open = false;
+  }
+  dialog.onclose = () => {
+    if (!dialog.open) clearDialog();
   };
   return {
     open(post) {
@@ -238,10 +242,15 @@ function createInspector(provider) {
       dialog.scrollTop = 0;
       $("passage").scrollTop = 0;
     },
-    reset() {
-      pending?.abort();
+    assessments() {
+      return Object.fromEntries(results);
+    },
+    reset(assessments = {}) {
       if (dialog.open) dialog.close();
+      clearDialog();
       results.clear();
+      for (const [key, assessment] of Object.entries(assessments))
+        results.set(key, assessment);
     },
   };
 }

@@ -368,7 +368,7 @@ write(
     [
         markdown(r"""# 04 · Who gets a seat?
 
-**Can a feed draw on more sources and still repeat one proposal?** Start with the original demo, then follow a fictional debate over a reading room's opening hours. You will trace a change in rank, examine the labels behind it, and inspect a passage the offline scanner misses.
+**Can a feed draw on more sources and still repeat one proposal?** Start with the original demo, then follow a fictional debate over a reading room's opening hours. You will trace a change in rank, examine the labels behind it, and inspect a passage the offline scanner misses. Then reopen a session and examine disagreement on a new collection.
 
 Run the cells in order from the project checkout. The examples and reference interpretations were written for this exercise. No account, downloaded model, or external request is involved."""),
         code(BOOT),
@@ -628,13 +628,93 @@ In the reserved case `note-42`, the condition on a ride appears in a different p
 Ask independent readers to mark who is speaking, quote relevant wording and explain alternative readings without seeing scanner output. Keep disagreement visible. The evaluation script can import those judgments separately. A new label on a synthetic file cannot establish independence.
 
 With permission to send the passages, a bounded provider run could test whether a contextual model catches indirect links without flagging more benign examples. Review the destination, model, fields and request count first. Compare the same cases and examine refusals and invalid output alongside findings. This notebook makes no such requests. Reader understanding and longer-term effects need a separate study."""),
+        markdown(r"""## 9. Reopen a reading session
+
+In the browser, choose **New collection** and **Add passage** to start from scratch, or import a collection in feed settings. Choose a source, publication date and topic that you can document. **Check explicit patterns** runs locally. **Save session** downloads the passages, current controls, assessments and private notes together. **Open session** validates the file and recalculates the feeds. Keep the file private.
+
+Here we use a collection of complete fictional workshop letters. Save one disputed finding in memory. Compare the order with the same settings and no assessment. No provider credentials, permission to send text, rankings or browser usefulness ratings belong in the file."""),
+        code("""from commonlens import __version__
+from commonlens.session import FORMAT, decode_session, session_request
+
+letters = load_dataset(examples / "reading_cases.json")
+post = letters.item("queue-a")
+reading = inspect_item(post)
+reading["findings"][0].update(review="disputed", note="Check who is speaking before attributing the insult.")
+settings = {"profile_id": letters.profiles[0].id, "query": "gallery visitors", "k": 4,
+            "topics": [post.topic], "options": Options().__dict__,
+            "displayed": {"left": "baseline", "right": "relevance"}}
+session = {"format": FORMAT, "schema_version": 1, "version": __version__,
+           "dataset": letters.to_dict(), "settings": settings, "assessments": {post.id: reading}}
+wire = json.dumps(session, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+restored = session_request(decode_session(wire))
+assert restored["session"] == session
+assert restored["comparison"] == session_request({**session, "assessments": {}})["comparison"]
+print(len(wire), "bytes, restored note", restored["session"]["assessments"][post.id]["findings"][0]["note"])
+print("Relevance order", [row["id"] for row in restored["comparison"]["runs"]["relevance"]["items"]])"""),
+        markdown(r"""## 10. Separate literal matches from questions about context
+
+The new **Workshop letters** passages and reference expectations are machine-authored and unreviewed. A mechanism describes the pattern being tested. A family keeps a passage and its contrasting version together. The release uses the unchanged v0.3 scanner. Its four mechanisms were known when writing the examples. All families are now exposed.
+
+Evaluate this supplied corpus with its own manifest. Request the saved v0.2 assessments explicitly. The **contextual** group names a question about broader relationships. Both columns here come from offline scanners."""),
+        code("""inputs = dict(corpus=examples / "reading_cases.json", manifest=examples / "reading_manifest.json",
+              reviews=examples / "reading_reviews.json")
+workshop = evaluate(examples, **inputs, saved=examples / "reading_v02.json")
+assert len(workshop["paired_reference"]["ids"]) == len(letters.items)
+rows = []
+for group in ("explicit", "contextual"):
+    for label, method in (("v0.2", "saved"), ("Current", "offline")):
+        counts = workshop[method]["by_group"][group]["counts"]
+        fields = ("positive_category_detected", "benign_flagged", "benign_clear", "benign_abstentions")
+        rows.append([group, label, *[fraction(counts[field]) for field in fields]])
+show_table(["Group", "Scanner", "Matched", "Benign flags", "Benign clear", "Benign abstentions"], rows)
+for key in ("fund-b", "grant-a", "grant-b"):
+    print(key, item_text(letters.item(key)))
+    print("Current scan", workshop["offline"]["assessments"][key]["status"])"""),
+        markdown(r"""Read the second paragraph of `fund-b`. Who made the accusation? An abstention leaves that question open. All four reserved benign counterparts in the explicit group received abstentions. In `grant-a` and `grant-b`, compare the receipt rules, evidence and stated reasons for requiring another document. Both scans finish empty. The literal patterns miss the unequal standard in the first letter.
+
+A model assessment would require a separate, authorized run. No live model quality or effect on readers has been measured.
+
+## 11. Keep conflicting readings visible
+
+The nine judgments below are **fabricated for testing**. Neither pseudonym represents a participant. Each reading concerns one question on one exact text. Count the six distinct texts separately. Inspect how a treatment finding on `queue-a` can coexist with a benign judgment about support. A reviewer's uncertainty and a scanner's abstention have different meanings."""),
+        code("""reviews = workshop["review_comparison"]
+run = reviews["runs"]["offline"]
+print(workshop["reviews"]["source"])
+print(reviews["judgments"], "judgments on", reviews["unique_texts"], "texts")
+print(len(reviews["unreviewed_ids"]), "items without judgments")
+for difference in reviews["disagreements"]:
+    print(difference["id"], difference["category"], difference["expectations"])
+show_table(["Reader", "Question", "Expectation", "Matching finding IDs", "Wholly empty"],
+           [[row["reviewer"], row["category"], row["expectation"],
+             ", ".join(row["matching_findings"]) or "—", str(row["completed_empty"])]
+            for row in run["cases"] if row["id"] == post.id])
+for judgment in workshop["reviews"]["judgments"]:
+    if judgment["id"] == post.id:
+        print(judgment["reviewer"], judgment["category"], judgment["rationale"])"""),
+        markdown(r"""### Replay only the assessment that was actually saved
+
+Write our synthetic session to a temporary file and evaluate it without requesting inference. Use the intersection of attempted IDs for comparisons. The other letters have no saved decision. Their missing assessments cannot count as benign outcomes."""),
+        code("""from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "session.json"
+    path.write_bytes(wire)
+    replay = evaluate(examples, **inputs, saved=path)
+paired = replay["review_comparison"]["paired"]
+assert paired["ids"] == [post.id]
+print("Reviewed items with both attempts", paired["ids"])
+print("Reviewed items without both attempts", paired["unmatched_ids"])
+print("Unassessed letters in the saved session", len(replay["saved"]["excluded"]))
+print("The explanation and evidence are available for inspection")
+print(replay["saved"]["assessments"][post.id]["findings"][0]["explanation"])
+print(replay["saved"]["assessments"][post.id]["findings"][0]["spans"])"""),
         markdown(r"""## Try another comparison
 
 1. Keep the candidate filters fixed and compare two smaller exploration changes. Which changed placements survive?
 2. Read `digest` beside `register`. Would you keep those perspective labels? Document and rerun one alternative taxonomy.
 3. Write a paired paraphrase of the choir notices. Keep related templates together in any future held-out split.
 
-Reproduce the tables with `python scripts/evaluate_scenarios.py --output outputs/scenarios.json`. The export records the settings, orders, fingerprints and assessments. No randomness is used. Read `docs/coverage.md` for the measured limits and `docs/research_protocol.md` for how to study reader understanding separately."""),
+Reproduce the historical scenarios with `python scripts/evaluate_scenarios.py --output outputs/scenarios.json` using a new file. See `docs/evaluation.md` for the Workshop letters command and the live preview. The export records the settings, orders, fingerprints and assessments. No randomness is used. Read `docs/coverage.md` for the measured limits and `docs/research_protocol.md` for how to study reader understanding separately."""),
     ],
 )
 print("Created four Jupyter walkthroughs.")

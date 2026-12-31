@@ -10,9 +10,11 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from unittest.mock import patch
 
+from commonlens import __version__
 from commonlens.data import load_demo
-from commonlens.models import fingerprint, item_text
+from commonlens.models import Options, fingerprint, item_text
 from commonlens.server import create_server
+from commonlens.session import FORMAT, MAX_SESSION_BYTES
 
 
 class ServerTests(unittest.TestCase):
@@ -189,6 +191,88 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(
             self.request("/api/compare", "", headers={"Content-Length": "2000001"}, raw=True)[0], 413
         )
+        for path in ("/api/import", "/api/passage", "/api/inspect", "/api/sweep"):
+            self.assertEqual(self.request(path, "", headers={"Content-Length": "2000001"}, raw=True)[0], 413)
+        self.assertEqual(
+            self.request(
+                "/api/session", "", headers={"Content-Length": str(MAX_SESSION_BYTES + 1)}, raw=True
+            )[0],
+            413,
+        )
+
+    def test_reading_session_is_stateless_and_never_authorizes_provider_access(self):
+        config = {
+            "COMMONLENS_ENDPOINT": "https://example.invalid/v1/chat/completions",
+            "COMMONLENS_MODEL": "fixture",
+            "COMMONLENS_API_KEY": "secret-for-tests",
+        }
+        passage = {
+            "title": "Letters 🐝",
+            "topic": "gardens",
+            "body": "Disagreement proves disloyalty.",
+            "source": "Test bulletin",
+            "published_at": "2026-01-12T00:00:00Z",
+        }
+        with patch.dict(os.environ, config), patch("commonlens.provider._post") as wire:
+            status, _, raw = self.request(
+                "/api/passage", {"dataset": None, "passage": passage, "include_topic": True}
+            )
+            self.assertEqual(status, 200)
+            first = json.loads(raw)
+            _, _, raw = self.request(
+                "/api/inspect", {"dataset": first["dataset"], "item_id": first["item_id"]}
+            )
+            assessment = json.loads(raw)["assessment"]
+            assessment["findings"][0].update(review="accepted", note="Review again after the meeting.")
+            _, _, raw = self.request(
+                "/api/passage",
+                {
+                    "dataset": first["dataset"],
+                    "passage": {**passage, "topic": "other"},
+                    "include_topic": False,
+                },
+            )
+            second = json.loads(raw)
+            settings = {
+                "profile_id": first["profile_id"],
+                "query": "",
+                "topics": ["gardens", "other"],
+                "k": 4,
+                "options": Options().__dict__,
+            }
+            _, _, raw = self.request(
+                "/api/compare",
+                {
+                    **settings,
+                    "dataset": second["dataset"],
+                    "added_id": second["item_id"],
+                },
+            )
+            before = json.loads(raw)
+            self.assertFalse(before.pop("added_eligible"))
+            envelope = {
+                "format": FORMAT,
+                "schema_version": 1,
+                "version": __version__,
+                "dataset": second["dataset"],
+                "settings": {**settings, "displayed": {"left": "engagement", "right": "commonlens"}},
+                "assessments": {first["item_id"]: assessment},
+            }
+            request = json.dumps(envelope).encode().ljust(MAX_SESSION_BYTES)
+            status, _, raw = self.request("/api/session", request, raw=True)
+            self.assertEqual(status, 200)
+            result = json.loads(raw)
+            self.assertEqual(result["session"], envelope)
+            self.assertEqual(result["comparison"], before)
+            self.assertFalse(any(value.encode() in raw for value in config.values()))
+            self.assertEqual(
+                self.request("/api/session", {**envelope, "consent": config["COMMONLENS_ENDPOINT"]})[0], 400
+            )
+            self.assertEqual(self.request("/api/session", b'{"version":1,"version":2}', raw=True)[0], 400)
+            self.assertEqual(self.request("/api/session", b'{"version":"\xff"}', raw=True)[0], 400)
+            wire.assert_not_called()
+        _, _, raw = self.request("/api/bootstrap")
+        self.assertEqual(json.loads(raw)["dataset"], load_demo().to_dict())
 
 
 if __name__ == "__main__":

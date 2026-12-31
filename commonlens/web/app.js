@@ -23,6 +23,7 @@ const optionKeys = [
   "relevance_floor",
 ];
 const state = {
+  version: null,
   dataset: null,
   original: null,
   custom: false,
@@ -32,8 +33,9 @@ const state = {
   sequence: 0,
   feedback: [],
 };
-let controller, inspector, toastTimer, datasetImport;
+let controller, inspector, toastTimer, datasetImport, saving, savedWork;
 const feedbackKey = "commonlens.feedback.v1";
+const sessionLimit = 5_000_000;
 
 function node(tag, className, text) {
   const item = document.createElement(tag);
@@ -64,7 +66,7 @@ async function api(path, body, signal) {
       : {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
+          body: typeof body === "string" ? body : JSON.stringify(body),
           signal,
         },
   );
@@ -85,19 +87,22 @@ function settings() {
   options.min_ratings = state.defaults.min_ratings;
   return options;
 }
-function request() {
+function controls() {
   const topics = [...document.querySelectorAll("#topics input:checked")].map(
     (input) => input.value,
   );
-  if (!topics.length)
-    throw new Error("Choose at least one topic before running the comparison.");
-  const result = {
+  return {
     profile_id: $("profile").value,
     k: Number($("feed-size").value),
     query: $("query").value,
     topics,
     options: settings(),
   };
+}
+function request() {
+  const result = controls();
+  if (!result.topics.length)
+    throw new Error("Choose at least one topic before running the comparison.");
   if (state.custom) result.dataset = state.dataset;
   return result;
 }
@@ -120,23 +125,55 @@ function clearResults() {
   $("comparison-detail").open = false;
   $("export-results").disabled = $("export-benchmark").disabled = true;
 }
-function useDataset(dataset, custom) {
-  inspector.reset();
+function useDataset(dataset, custom, assessments = {}, reading = null) {
+  ++state.sequence;
+  controller?.abort();
+  saving?.abort();
+  inspector.reset(assessments);
+  resetError();
   $("toast").hidden = true;
+  $("passage-status").hidden = true;
   clearResults();
+  resetSweep();
   state.dataset = dataset;
   state.custom = custom;
+  $("run").textContent = "Refresh comparison ↗";
+  $("reset-data").hidden = !custom;
+  $("empty-collection").hidden = !!dataset;
+  $("reading-comparison").hidden = !dataset;
+  for (const id of [
+    "profile",
+    "query",
+    "run",
+    "reset-settings",
+    "download-data",
+    "save-session",
+    "run-sweep",
+    "feed-size",
+    "source_cap",
+    ...optionKeys,
+  ])
+    $(id).disabled = !dataset;
   fillDataset();
+  if (reading) restoreControls(reading);
+  savedWork = dataset ? workSnapshot() : null;
 }
 function fillDataset() {
   $("profile").replaceChildren();
+  $("topics").replaceChildren();
+  if (!state.dataset) {
+    $("dataset-title").textContent = "New collection";
+    $("dataset-meta").textContent = "Add a passage to choose interests.";
+    $("data-notice").textContent = "";
+    $("query").value = "";
+    return;
+  }
   state.dataset.profiles.forEach((p) => {
     const opt = node("option", "", p.label);
     opt.value = p.id;
     $("profile").append(opt);
   });
   $("query").value = state.dataset.profiles[0].query;
-  $("topics").replaceChildren();
   [...new Set(state.dataset.items.map((x) => x.topic))]
     .sort()
     .forEach((topic, i) => {
@@ -151,13 +188,14 @@ function fillDataset() {
       input.addEventListener("change", run);
     });
   $("dataset-title").textContent = state.dataset.dataset.title;
+  const posts = state.dataset.items.length;
+  const topics = $("topics").childElementCount;
   $("dataset-meta").textContent =
-    `${state.dataset.items.length} posts · ${new Set(state.dataset.items.map((x) => x.topic)).size} topics · ${state.dataset.dataset.kind}`;
+    `${posts} ${posts === 1 ? "post" : "posts"} · ${topics} ${topics === 1 ? "topic" : "topics"} · ${state.dataset.dataset.kind}`;
   $("data-notice").textContent =
     state.dataset.dataset.kind === "synthetic"
       ? "Synthetic sandbox: every post, source, score and audience rating is fictional. These results demonstrate behavior, not real-world effectiveness."
       : "Imported dataset: annotations and source claims are supplied inputs. Review provenance and missing labels before interpreting the results.";
-  $("reset-data").hidden = !state.custom;
 }
 function resetControls(keepFilters = false) {
   optionKeys.forEach((key) => {
@@ -168,13 +206,7 @@ function resetControls(keepFilters = false) {
   $("source_cap").value = state.defaults.source_cap;
   if (!keepFilters) $("feed-size").value = "12";
 }
-async function run() {
-  const sequence = ++state.sequence;
-  controller?.abort();
-  controller = new AbortController();
-  resetError();
-  $("run").disabled = true;
-  $("run").textContent = "Comparing…";
+function resetSweep() {
   $("sweep-output").replaceChildren(
     node(
       "p",
@@ -182,13 +214,32 @@ async function run() {
       "Run a sweep to inspect the relevance–diversity trade-off.",
     ),
   );
+}
+function present(result) {
+  state.result = result;
+  render();
+  $("export-results").disabled = $("export-benchmark").disabled = false;
+}
+async function run(addedId) {
+  const sequence = ++state.sequence;
+  controller?.abort();
+  controller = new AbortController();
+  resetError();
+  $("run").disabled = true;
+  $("run").textContent = "Comparing…";
+  resetSweep();
+  $("passage-status").hidden = typeof addedId !== "string";
   try {
-    const result = await api("/api/compare", request(), controller.signal);
+    const body = request();
+    if (typeof addedId === "string") body.added_id = addedId;
+    const { added_eligible: eligible, ...result } = await api(
+      "/api/compare",
+      body,
+      controller.signal,
+    );
     if (sequence !== state.sequence) return;
-    state.result = result;
-    render();
-    $("export-results").disabled = $("export-benchmark").disabled = false;
-    return true;
+    present(result);
+    return { eligible };
   } catch (error) {
     if (error.name !== "AbortError" && sequence === state.sequence) {
       clearResults();
@@ -673,10 +724,18 @@ function updateFeedback() {
   $("feedback-count").textContent =
     `${state.feedback.length} ${$("storage-warning").hidden ? "saved" : "in-memory"} ratings across your local datasets.`;
 }
+function encodeSession(value) {
+  const text = JSON.stringify(value);
+  if (new Blob([text]).size > sessionLimit)
+    throw new Error(
+      "Session exceeds 5 MB. Export individual assessments or use a smaller collection.",
+    );
+  return text;
+}
 function download(name, object) {
-  const blob = new Blob([JSON.stringify(object, null, 2)], {
-    type: "application/json",
-  });
+  const text =
+    typeof object === "string" ? object : JSON.stringify(object, null, 2);
+  const blob = new Blob([text], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = node("a");
   a.href = url;
@@ -697,10 +756,227 @@ function exportResult() {
     });
 }
 
+function readingSettings() {
+  return {
+    ...controls(),
+    displayed: { left: $("left-policy").value, right: $("right-policy").value },
+  };
+}
+function restoreControls(reading) {
+  $("profile").value = reading.profile_id;
+  $("query").value = reading.query;
+  $("feed-size").value = reading.k;
+  $("source_cap").value = reading.options.source_cap;
+  $("left-policy").value = reading.displayed.left;
+  $("right-policy").value = reading.displayed.right;
+  for (const key of optionKeys) {
+    $(key).value = reading.options[key];
+    $(key + "-value").textContent = pct(reading.options[key]);
+  }
+  for (const input of document.querySelectorAll("#topics input"))
+    input.checked = reading.topics.includes(input.value);
+}
+// Dataset changes happen only at explicit replacement or addition. Compare
+// editable content on demand, including query drafts and notes on hidden items.
+function workSnapshot() {
+  return JSON.stringify([readingSettings(), inspector.assessments()]);
+}
+function confirmDiscard() {
+  return (
+    !state.dataset ||
+    savedWork === workSnapshot() ||
+    window.confirm(
+      "Replace this collection and discard unsaved changes? Cancel to save your session first.",
+    )
+  );
+}
+function beginImport() {
+  datasetImport?.abort();
+  datasetImport = new AbortController();
+  resetError();
+  return datasetImport.signal;
+}
+async function openSession(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = "";
+  const signal = beginImport();
+  try {
+    if (!file.size || file.size > sessionLimit)
+      throw new Error("Choose a nonempty CommonLens session file up to 5 MB.");
+    // Send raw JSON to the loopback validator so duplicate keys are detectable.
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(
+      await file.arrayBuffer(),
+    );
+    if (signal.aborted) return;
+    const { session, comparison } = await api("/api/session", text, signal);
+    if (signal.aborted || !confirmDiscard()) return;
+    useDataset(session.dataset, true, session.assessments, session.settings);
+    present(comparison);
+    toast("Session opened. Feeds recalculated from your saved settings.");
+  } catch (error) {
+    if (!signal.aborted) showError("Could not open session. " + error.message);
+  }
+}
+async function saveSession() {
+  const snapshot = workSnapshot();
+  const envelope = {
+    format: "commonlens-session",
+    schema_version: 1,
+    version: state.version,
+    dataset: state.dataset,
+    settings: readingSettings(),
+    assessments: inspector.assessments(),
+  };
+  saving = new AbortController();
+  const { signal } = saving;
+  $("save-session").disabled = true;
+  resetError();
+  try {
+    const { session, comparison } = await api(
+      "/api/session",
+      encodeSession(envelope),
+      signal,
+    );
+    if (signal.aborted) return;
+    download("commonlens-session.json", encodeSession(session));
+    savedWork = snapshot;
+    // A typed query can be saved before Enter. Show the same comparison that
+    // reopening will produce, unless the reader has since edited the controls.
+    if (
+      snapshot === workSnapshot() &&
+      state.result?.request.query !== comparison.request.query
+    ) {
+      resetSweep();
+      present(comparison);
+    }
+    toast("Download requested. Check your downloads for the session file.");
+  } catch (error) {
+    if (!signal.aborted) showError("Could not save session. " + error.message);
+  } finally {
+    if (!signal.aborted) $("save-session").disabled = false;
+  }
+}
+function setupPassages() {
+  const dialog = $("passage-dialog");
+  const form = $("passage-form");
+  const topic = $("passage-topic");
+  const include = $("include-topic");
+  const submit = $("passage-submit");
+  const error = $("passage-error");
+  const status = $("passage-status");
+  function interestChoice() {
+    const name = topic.value.trim();
+    const profile = state.dataset?.profiles.find(
+      (p) => p.id === $("profile").value,
+    );
+    const known = profile && Object.hasOwn(profile.interests, name);
+    $("interest-choice").hidden = known || (profile && !name);
+    include.checked = false;
+    include.required = !profile;
+    $("interest-label").textContent = profile
+      ? "Include this topic in the feed and select equal interest in all topics. Otherwise keep my current profile and filters."
+      : "Use this topic as my starting interest (required).";
+  }
+  topic.oninput = interestChoice;
+  function clearForm() {
+    form.reset();
+    form.inert = false;
+    submit.disabled = false;
+    error.hidden = true;
+    error.textContent = "";
+    $("passage-extra").open = false;
+    $("passage-topics").replaceChildren();
+  }
+  dialog.onclose = () => {
+    if (!dialog.open) clearForm();
+  };
+  $("add-passage").onclick = () => {
+    datasetImport?.abort();
+    clearForm();
+    const topics = new Set(state.dataset?.items.map((post) => post.topic));
+    $("passage-topics").replaceChildren(
+      ...[...topics].sort().map((name) => {
+        const option = node("option");
+        option.value = name;
+        return option;
+      }),
+    );
+    interestChoice();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  };
+  $("passage-cancel").onclick = () => dialog.close();
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const signal = beginImport();
+    const passage = Object.fromEntries(new FormData(form));
+    passage.published_at += "T00:00:00Z";
+    submit.disabled = true;
+    form.inert = true;
+    error.hidden = true;
+    try {
+      const added = await api(
+        "/api/passage",
+        {
+          dataset: state.dataset,
+          passage,
+          include_topic: include.checked,
+        },
+        signal,
+      );
+      if (signal.aborted || !dialog.open) return;
+      const reading = state.dataset && readingSettings();
+      if (reading && added.profile_id) {
+        reading.profile_id = added.profile_id;
+        const name = added.dataset.items.find(
+          (p) => p.id === added.item_id,
+        ).topic;
+        if (!reading.topics.includes(name)) reading.topics.push(name);
+      }
+      useDataset(added.dataset, true, inspector.assessments(), reading);
+      savedWork = null;
+      dialog.close();
+      status.hidden = false;
+      status.textContent = "Passage added to this collection.";
+      const refreshed = await run(added.item_id);
+      if (refreshed) {
+        if (!refreshed.eligible)
+          status.textContent +=
+            " Outside the current filters. Check the topic, starting interests and minimum relevance.";
+        else if (
+          !["left-policy", "right-policy"].some((id) => {
+            const policy = $(id).value;
+            const feed =
+              policy === "baseline"
+                ? state.result.baseline
+                : state.result.runs[policy];
+            return feed.items.some((post) => post.id === added.item_id);
+          })
+        )
+          status.textContent +=
+            " Eligible, but outside the displayed feeds. Try more posts per feed or a different source limit.";
+      }
+    } catch (exc) {
+      if (signal.aborted) return;
+      error.textContent = exc.message;
+      error.hidden = false;
+      error.scrollIntoView({ block: "nearest" });
+    } finally {
+      if (!signal.aborted) {
+        submit.disabled = false;
+        form.inert = false;
+      }
+    }
+  };
+}
+
 async function init() {
   try {
     const bootstrap = await api("/api/bootstrap");
     inspector = createInspector(bootstrap.provider);
+    state.version = bootstrap.version;
     state.original = bootstrap.dataset;
     state.dataset = structuredClone(state.original);
     state.policies = bootstrap.policies;
@@ -737,6 +1013,27 @@ async function init() {
     $("right-policy").value = "commonlens";
     fillDataset();
     resetControls();
+    savedWork = workSnapshot();
+    for (const id of [
+      "new-collection",
+      "add-passage",
+      "save-session",
+      "open-session",
+    ])
+      $(id).disabled = false;
+    $("new-collection").onclick = () => {
+      if (!confirmDiscard()) return;
+      datasetImport?.abort();
+      useDataset(null, true);
+      resetControls();
+      $("left-policy").value = "engagement";
+      $("right-policy").value = "commonlens";
+      $("add-passage").focus();
+    };
+    setupPassages();
+    $("save-session").onclick = saveSession;
+    $("open-session").onclick = () => $("session-file").click();
+    $("session-file").onchange = openSession;
     $("settings-toggle").addEventListener("click", () => {
       const expanded = $("settings-panel").classList.toggle("open");
       $("settings-toggle").setAttribute("aria-expanded", String(expanded));
@@ -819,6 +1116,7 @@ async function init() {
       render();
     });
     $("reset-data").addEventListener("click", () => {
+      if (!confirmDiscard()) return;
       datasetImport?.abort();
       useDataset(structuredClone(state.original), false);
       run();
@@ -827,10 +1125,7 @@ async function init() {
       const file = event.target.files[0];
       if (!file) return;
       event.target.value = "";
-      datasetImport?.abort();
-      datasetImport = new AbortController();
-      const { signal } = datasetImport;
-      resetError();
+      const signal = beginImport();
       try {
         if (file.size > 1500000)
           throw new Error(
@@ -845,7 +1140,7 @@ async function init() {
           payload = { format: "json", dataset: JSON.parse(text) };
         else throw new Error("Choose a .json or .csv file.");
         const imported = await api("/api/import", payload, signal);
-        if (signal.aborted) return;
+        if (signal.aborted || !confirmDiscard()) return;
         useDataset(imported.dataset, true);
         if (await run()) toast("Dataset imported into this local session.");
       } catch (error) {
@@ -891,7 +1186,7 @@ async function init() {
       } catch (error) {
         if (sequence === state.sequence) showError(error);
       } finally {
-        $("run-sweep").disabled = false;
+        $("run-sweep").disabled = !state.dataset;
       }
     });
     await run();

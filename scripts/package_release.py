@@ -35,7 +35,7 @@ INCLUDE = (
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", default=str(ROOT.parent / "commonlens-v0.3.0.zip"))
+    parser.add_argument("--output", default=str(ROOT.parent / "commonlens-v0.4.0.zip"))
     args = parser.parse_args()
     destination = Path(args.output).resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)

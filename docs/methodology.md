@@ -105,6 +105,8 @@ The [evaluation](evaluation.md) pairs v0.2 assessments with fresh scans of the s
 
 An exact span establishes where the quoted words appear. A category match means at least one retained finding has the expected category. Both checks can pass even if the explanation misreads a speaker. Count completed empty scans of benign cases separately from abstentions, failures and skips. Keep uncertain references visible and report flags on them separately. The [coverage table](coverage.md#inspection-coverage) describes agreement with unreviewed expectations. Independent interpretations and [reader outcomes](research_protocol.md) require separate evidence.
 
+The [Workshop letters](coverage.md#workshop-letters) keep two questions separate. Fresh explicit cases check the same four mechanisms in new settings. Broader cases ask about relationships a contextual model could interpret. The word “contextual” on a group never identifies an analyzer run. A paired comparison uses only the IDs attempted by both methods on the same text versions. Within reviewer comparisons, a benign judgment covers only the specified question. Several readings of one item add judgments without adding texts. Missing judgments contribute no decisions. Disagreement stays visible.
+
 ## Simulation
 
 The simulator holds the original interest distribution fixed for click propensity while updating the recommender's estimated topic interests. It allows repeated exposure across rounds and has no creator adaptation or network formation. A session is abandoned with probability 0.2. Otherwise sampling weights combine original interest, a 0.25 engagement-proxy term, a 0.05 floor and rank discount `(rank + 1)^0.3`.
