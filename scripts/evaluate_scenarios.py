@@ -1,4 +1,4 @@
-"""Reproduce v0.2 development contrasts offline. No held-out or human judgments."""
+"""Reproduce CommonLens feed and inspection scenarios. Offline unless explicitly authorized."""
 
 import argparse
 import json
@@ -17,6 +17,7 @@ from commonlens.data import load_dataset
 from commonlens.experiment import compare, rank_changes
 from commonlens.inspection import inspect_item
 from commonlens.models import Options, item_text
+from scripts.inspection_evaluation import SPLITS, evaluate
 
 # Authored expectations, including a relationship beyond the offline scanner's scope.
 POSITIVES = {
@@ -31,39 +32,69 @@ FRAGMENTS = ("support-fragment", "choice-fragment", "treatment-fragment")
 
 
 def feed_scenarios(dataset):
-    def mask(item_id, **labels):
+    """Vary one input at a time on the reading-room fixture."""
+
+    def relabel(ids, **labels):
         return replace(
-            dataset, items=tuple(replace(x, **labels) if x.id == item_id else x for x in dataset.items)
+            dataset, items=tuple(replace(x, **labels) if x.id in ids else x for x in dataset.items)
         )
 
     # Retain the off-topic post to check that a shortage doesn't relax eligibility.
-    narrow = replace(
-        dataset, items=tuple(x for x in dataset.items if x.viewpoint == "keep_mornings" or x.topic != "hours")
-    )
+    mornings = {x.id for x in dataset.items if x.topic == "hours" and x.viewpoint == "keep_mornings"}
+    river = {x.id for x in dataset.items if x.source == "River Post"}
+    narrow = replace(dataset, items=tuple(x for x in dataset.items if x.id in mornings or x.topic != "hours"))
     scenarios = [
         ("default", dataset, "commonlens", Options()),
         ("relevance", dataset, "relevance", Options()),
         ("explore_0", dataset, "commonlens", Options(exploration=0)),
         ("explore_90", dataset, "commonlens", Options(exploration=0.9)),
         ("penalty_0", dataset, "commonlens", Options(hostility_penalty=0)),
-        ("approval_100", dataset, "commonlens", Options(bridge_weight=1)),
-        ("no_quality", mask("evening", quality=None), "commonlens", Options()),
-        ("no_hostility", mask("memo", hostility=None), "commonlens", Options()),
-        ("no_view", mask("evening", viewpoint="unspecified"), "commonlens", Options()),
+        *[
+            (f"approval_{pct}", dataset, "commonlens", Options(bridge_weight=pct / 100))
+            for pct in (0, 15, 20, 100)
+        ],
+        ("no_quality", relabel({"evening"}, quality=None), "commonlens", Options()),
+        ("no_hostility", relabel({"memo"}, hostility=None), "commonlens", Options()),
+        ("no_view", relabel({"evening"}, viewpoint="unspecified"), "commonlens", Options()),
+        ("no_morning_quality", relabel(mornings, quality=None), "commonlens", Options()),
+        ("no_river_hostility", relabel(river, hostility=None), "commonlens", Options()),
+        ("inflate_rumor", relabel({"rumor"}, quality=1.0), "commonlens", Options()),
+        ("penalize_anger", relabel({"anger"}, hostility=1.0), "commonlens", Options()),
+        ("narrow_default", narrow, "commonlens", Options()),
         ("narrow", narrow, "commonlens", Options(source_cap=1)),
     ]
     rows = {}
-    original = compare(dataset, k=4, policies=["commonlens"])["baseline"]["items"]
+    references = {}
     for name, data, policy, options in scenarios:
         result = compare(data, k=4, options=options, policies=[policy])
         run = result["runs"][policy]
-        reference = result["baseline"]["items"] if data is narrow else original
+        if name in ("default", "narrow_default"):
+            references[name] = (data, run["items"], result["dataset_fingerprint"])
+        reference_run = "narrow_default" if name == "narrow" else "default"
+        source, reference, fingerprint = references[reference_run]
+        current = {x.id: x for x in data.items}
         rows[name] = {
             "dataset_fingerprint": result["dataset_fingerprint"],
             "text_fingerprints": {x["id"]: x["text_fingerprint"] for x in run["items"]},
             "request": result["request"],
             "order": [x["id"] for x in run["items"]],
+            "evening_rank": next((x["rank"] for x in run["items"] if x["id"] == "evening"), None),
+            "reference_run": reference_run,
+            "reference_fingerprint": fingerprint,
             "reference": [x["id"] for x in reference],
+            "removed_ids": [x.id for x in source.items if x.id not in current],
+            "label_changes": [
+                {
+                    "id": x.id,
+                    "field": field,
+                    "before": getattr(x, field),
+                    "after": getattr(current[x.id], field),
+                }
+                for x in source.items
+                if x.id in current
+                for field in ("quality", "hostility", "viewpoint")
+                if getattr(x, field) != getattr(current[x.id], field)
+            ],
             "changes": rank_changes(reference, run["items"]),
             "metrics": run["metrics"],
         }
@@ -94,6 +125,14 @@ def inspection_scenarios(dataset):
         "counts": {
             "positive_category_detected": [len(hits), len(POSITIVES)],
             "benign_flagged": [sum(bool(cases[key]["findings"]) for key in BENIGN), len(BENIGN)],
+            "benign_clear": [
+                sum(cases[key]["status"] == "completed" and not cases[key]["findings"] for key in BENIGN),
+                len(BENIGN),
+            ],
+            "benign_abstentions": [
+                sum(cases[key]["status"] == "insufficient_context" for key in BENIGN),
+                len(BENIGN),
+            ],
             "fragment_abstentions": [
                 sum(cases[key]["status"] == "insufficient_context" for key in FRAGMENTS),
                 len(FRAGMENTS),
@@ -108,22 +147,113 @@ def inspection_scenarios(dataset):
     }
 
 
-def main():
+def summary(result, stream):
+    def row(name, group):
+        counts = group["counts"]
+        fields = (
+            "positive_category_detected",
+            "benign_flagged",
+            "benign_clear",
+            "benign_abstentions",
+            "all_abstentions",
+            "failed",
+            "partial",
+            "valid_spans",
+        )
+        values = [f"{counts[field][0]}/{counts[field][1]}" for field in fields]
+        print(f"{name:<18}" + "".join(f"{value:>8}" for value in values), file=stream)
+
+    print(result["provenance"], file=stream)
+    feed = result["feed"]
+    ranks = [
+        f"{feed[k]['request']['options']['bridge_weight']:.2f} → {feed[k]['evening_rank'] or 'out'}"
+        for k in ("approval_0", "default", "approval_15", "approval_20", "approval_100")
+    ]
+    print("Approval weight → evening rank in four slots  " + " · ".join(ranks), file=stream)
+    print("Match counts the expected category. Flag and clear cover benign cases.", file=stream)
+    print("The two abstention columns cover benign cases and all attempted cases.", file=stream)
+    print("Run                  Match    Flag   Clear  Benign     All  Failed Partial   Spans", file=stream)
+    row("Legacy fixtures", result["inspection"])
+    evaluation = result["evaluation"]
+    details = []
+    for key, title in (
+        ("baseline", "v0.2 offline"),
+        ("offline", "v0.3 offline"),
+        ("contextual", "Contextual"),
+    ):
+        if key not in evaluation:
+            continue
+        run = evaluation[key]
+        row(title, run)
+        for group in ("by_split", "by_category"):
+            for name, group_result in run[group].items():
+                row(f"  {name}", group_result)
+        for field, label in (("missed", "Missed category"), ("flagged", "Benign flags")):
+            if run[field]:
+                details.append(f"{title} · {label}  " + ", ".join(run[field]))
+        if run["excluded"] and (key != "offline" or run["excluded"] != evaluation["baseline"]["excluded"]):
+            label = "Offline" if key == "baseline" else title
+            for reason in sorted(set(run["excluded"].values())):
+                ids = [case_id for case_id, why in run["excluded"].items() if why == reason]
+                details.append(f"{label} · Excluded ({reason})  " + ", ".join(ids))
+    print(*details, sep="\n", file=stream)
+    if "reviews" in evaluation:
+        print(f"Separate unverified judgments  {len(evaluation['reviews']['judgments'])}", file=stream)
+    print("See JSON for family counts, case IDs, reference evidence and validated assessments.", file=stream)
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", help="Optional JSON destination. Otherwise print to stdout.")
-    args = parser.parse_args()
-    result = {
-        "version": __version__,
-        "python_version": python_version(),
-        "provenance": "Original synthetic development cases and authored expectations. No live inference or independent review.",
-        "feed": feed_scenarios(load_dataset(ROOT / "examples/reading_room.json")),
-        "inspection": inspection_scenarios(load_dataset(ROOT / "examples/reasoning.json")),
-    }
-    if args.output:
-        write_json(args.output, result)
-    else:
-        print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+    parser.add_argument(
+        "--split", choices=("all", *SPLITS), default="all", help="Filter new inspection cases"
+    )
+    parser.add_argument(
+        "--reviews", type=Path, help="Local review JSON. Kept separate from synthetic expectations."
+    )
+    parser.add_argument(
+        "--contextual",
+        action="store_true",
+        help="Preview an optional model batch. Requires provider configuration.",
+    )
+    parser.add_argument(
+        "--max-requests", type=int, default=5, help="Hard limit for one batch, 1–60 (default 5)"
+    )
+    parser.add_argument(
+        "--send-to", metavar="URL", help="Authorize this batch for the exact configured endpoint"
+    )
+    args = parser.parse_args(argv)
+    try:
+        if args.output and args.send_to is not None and Path(args.output).exists():
+            raise ValueError("Choose a new --output file for each model batch. No requests sent.")
+        evaluation = evaluate(
+            ROOT / "examples",
+            args.split,
+            reviews=args.reviews,
+            contextual=args.contextual,
+            max_requests=args.max_requests,
+            send_to=args.send_to,
+        )
+        live = evaluation.get("contextual")
+        if live and live["status"] == "preview":
+            return 0
+        result = {
+            "version": __version__,
+            "python_version": python_version(),
+            "provenance": "Synthetic examples with authored expectations. Category matches and exact spans do not validate interpretations.",
+            "feed": feed_scenarios(load_dataset(ROOT / "examples/reading_room.json")),
+            "inspection": inspection_scenarios(load_dataset(ROOT / "examples/reasoning.json")),
+            "evaluation": evaluation,
+        }
+        if args.output:
+            write_json(args.output, result, exclusive=live is not None)
+        else:
+            print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+        summary(result, sys.stdout if args.output else sys.stderr)
+        return int(bool(live and (live["counts"]["failed"][0] or live["counts"]["partial"][0])))
+    except (OSError, ValueError, TypeError, KeyError, RecursionError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

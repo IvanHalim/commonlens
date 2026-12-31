@@ -128,6 +128,15 @@ function createInspector(provider) {
       $("inspection-export").disabled = $("inspection-clear").disabled = true;
   }
 
+  function confirmReplacement() {
+    return (
+      !results.has(item.id) ||
+      window.confirm(
+        "Replace this assessment, including your reviews and notes? Cancel to keep it or export it first.",
+      )
+    );
+  }
+
   async function analyze(contextual = false, file = null) {
     if (!dialog.open || pending) return;
     if (
@@ -136,6 +145,8 @@ function createInspector(provider) {
     )
       return;
     resetConsent();
+    // Confirm before spending a request. Validate imports before asking to replace anything.
+    if (!file && !confirmReplacement()) return;
     $("inspection-error").hidden = true;
     busy(true);
     $("inspection-status").textContent = file ? "Checking file…" : "Analyzing…";
@@ -158,6 +169,7 @@ function createInspector(provider) {
       }
       const result = await api("/api/inspect", body, controller.signal);
       if (!controller.signal.aborted && dialog.open) {
+        if (file && !confirmReplacement()) return;
         results.set(item.id, result.assessment);
         setLanguage(result.assessment.language);
       }

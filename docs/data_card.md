@@ -33,11 +33,15 @@ The data intentionally includes a concentrated source for attention-grabbing pos
 - Training or evaluating a real-world truth, ideology or toxicity classifier.
 - Reporting the supplied panel scores as collected human ratings.
 
+## Additional fixtures
+
+The [reading room](../examples/reading_room.json) and [reasoning](../examples/reasoning.json) corpora and [authored assessment](../examples/roll.assessment.json) are original synthetic development fixtures separate from the unchanged 60-post demo. The [coverage table](coverage.md) documents their intended contrasts and limitations.
+
+The [noticeboard](../examples/inspection_cases.json) adds 54 original, machine-authored fictional passages. The [manifest](../examples/inspection_manifest.json) contains machine-authored expectations, rationales, quotes and family assignments. All references are unreviewed. The 37 development items include a request for external verification and one Indonesian passage as separate scope checks. The remaining 17 items belong to six families reserved until the scanner was frozen. The [v0.2 snapshot](../examples/inspection_v02.json) records prior analyzer output on these same texts. See the [evaluation guide](evaluation.md) for exposure and reproduction details. No ratings or interpretations were collected from research participants.
+
 ## Licensing
 
-The additional [reading room](../examples/reading_room.json) and [reasoning](../examples/reasoning.json) corpora and [authored assessment](../examples/roll.assessment.json) are original synthetic development fixtures under the same CC0 dedication below. They are separate from the unchanged 60-post demo. The [coverage table](coverage.md) documents their construction, intended contrasts and limitations. No ratings or interpretations were collected from research participants.
-
-To the extent permitted by law, the contributors dedicate the original text and numeric fixtures in `commonlens/data/demo.json`, their text source in `scripts/build_demo.py`, and the derived sample CSV to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). No third-party dataset is included. All other code and documentation are under the MIT license in `LICENSE`.
+To the extent permitted by law, the contributors dedicate the original text and numeric fixtures in `commonlens/data/demo.json`, their text source in `scripts/build_demo.py`, the derived sample CSV and the additional fixtures above to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). No third-party dataset is included. All other code and documentation are under the MIT license in `LICENSE`.
 
 Imported datasets are not covered by this dedication. Their source rights and terms remain applicable.
 

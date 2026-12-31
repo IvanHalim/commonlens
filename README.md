@@ -4,7 +4,7 @@
 
 CommonLens helps readers explore relevant perspectives, understand how a feed was selected and examine language that may restrict judgment. You choose your interests and how much to explore. The app never infers a political identity.
 
-**Version 0.2 runs offline with Python 3.10+ and no runtime dependencies.** The demo offers five ranking policies, a shared baseline, optional reasoning inspection, JSON/CSV imports and four executable walkthroughs. All demo posts, sources, annotations and audience ratings are fictional. An optional model connection is off by default.
+**Version 0.3 runs offline with Python 3.10+ and no runtime dependencies.** The demo offers five ranking policies, a shared baseline, optional reasoning inspection, JSON/CSV imports and four executable walkthroughs. All demo posts, sources, annotations and audience ratings are fictional. An optional model connection is off by default.
 
 ## Run it
 
@@ -42,7 +42,7 @@ python -m commonlens inspect roll --data examples/reasoning.json
 python -m commonlens inspect roll --data examples/reasoning.json --import-assessment examples/roll.assessment.json
 ```
 
-The first example highlights a headline that casts questions as a sign of corruption. The offline scan misses an indirect condition across two paragraphs in `roll`. Importing the separate authored example shows one tentative reading and the supporting words. A finding concerns the supplied wording. It cannot establish truth, intent or effects on a reader.
+Choose a new output file for each scan. The first example highlights a headline that casts questions as a sign of corruption. The offline scan misses an indirect condition across two paragraphs in `roll`. Importing the separate authored example shows one tentative reading and the supporting words. A finding concerns the supplied wording. It cannot establish truth, intent or effects on a reader.
 
 The [rubric, JSON format and provider guide](docs/inspection.md) describe all three questions, review commands and limits. If you configure a compatible Chat Completions endpoint, the dialog or `inspect ITEM --contextual` previews the destination and fields. Only explicit opt-in sends the item's title and body, rubric, model ID and generation settings to that provider. Live model quality is unevaluated.
 
@@ -77,6 +77,20 @@ Comparison JSON includes the requested runs and a default CommonLens baseline on
 Keep the normalized dataset with your results. The dataset fingerprint identifies the input but cannot reconstruct it. [Sample outputs](examples/results/) use the demo defaults. The scenario script reproduces [the fixture measurements](docs/coverage.md) and includes the separate inspection provenance. Ranking is deterministic. Model responses can vary.
 
 The simulation models reinforcement of topic interests under an explicitly specified click rule. It does not model political beliefs or predict what real people will do. Vary assumptions and seeds before interpreting a simulated difference.
+
+### Compare inspection versions
+
+The scenario command above runs 18 feed variations, the original 13 inspection examples and 54 new [synthetic passages](examples/inspection_cases.json). It prints a summary and saves the validated assessments, settings and per-family counts. The [reference judgments](examples/inspection_manifest.json) are machine-authored and unreviewed.
+
+On development cases the scanner found the expected category in 10 of 14 positives, up from 2. Two benign flags became abstentions. **Both versions missed all six positives in the reserved families.** See the [full counts and counterexamples](docs/coverage.md#inspection-coverage) before interpreting the changes.
+
+The [evaluation guide](docs/evaluation.md) explains how to check the v0.2 snapshot, import separate judgments and preview an optional model batch. With the [provider environment](docs/inspection.md#optional-contextual-adapter) configured, the following command shows the destination, model, fields and selected items without transmitting anything.
+
+```bash
+python scripts/evaluate_scenarios.py --contextual --split reserved --max-requests 5
+```
+
+Only add `--send-to "$COMMONLENS_ENDPOINT" --output outputs/reserved-live.json` to authorize that batch. Use a fresh output path. No live or independently reviewed results are bundled.
 
 ## Use your own data
 
@@ -136,7 +150,7 @@ Installing the package may download build tooling; the direct `python -m commonl
 | [01 — Data and relevance](notebooks/01_data_and_relevance.ipynb) | Provenance, topic-specific perspectives, TF-IDF, explicit interests, missing labels and imports |
 | [02 — Rankers and trade-offs](notebooks/02_rankers_and_tradeoffs.ipynb) | MMR, marginal score explanations, panel approval, exposure metrics, parameter sweeps and ablations |
 | [03 — Feedback loops and research design](notebooks/03_feedback_loops_and_research_design.ipynb) | Toy feedback dynamics, sensitivity to assumptions and seeds, invariants and the boundary between simulations and human evidence |
-| [04 — Feed and inspection](notebooks/04_feed_and_inspection.ipynb) | Repetition, source families, baseline comparisons, label sensitivity, exact spans, disputes and a missed indirect condition |
+| [04 — Feed and inspection](notebooks/04_feed_and_inspection.ipynb) | Approval weights, repetition, missing ratings, exact spans, disputes and a before/after evaluation of attribution and missed concerns |
 
 To run them interactively in the virtual environment:
 
@@ -156,7 +170,7 @@ python -m unittest discover -s tests -v
 python scripts/check_notebooks.py
 ```
 
-The first command covers input validation, ranking properties, deterministic output, missing data, metric calculations, simulation invariants, CLI behavior and live HTTP integration. The second executes every notebook code cell without requiring Jupyter; it is a smoke check, not a renderer.
+The first command covers input validation, ranking properties, deterministic output, missing data, metric calculations, simulation invariants, CLI behavior and loopback HTTP integration. The second executes every notebook code cell without requiring Jupyter; it is a smoke check, not a renderer.
 
 Optional DOM integration checks use Node.js 18+ and jsdom, with the real Python ranker behind a test fetch adapter:
 
@@ -184,7 +198,7 @@ ruff format --check commonlens tests scripts
 python -m build
 ```
 
-GitHub Actions covers Python 3.10–3.13, notebook smoke checks, DOM tests, Ruff and a package build. See [validation notes](docs/validation.md) for actual local results and limits.
+GitHub Actions is configured for Python 3.10–3.13, notebook smoke checks, DOM tests, Ruff, a package build and a separate 15-minute Chromium job against the local server. See [validation notes](docs/validation.md) for actual local results and limits.
 
 ## How to read the results
 
@@ -210,7 +224,7 @@ For a real-world evaluation, use independently annotated data and independent ou
 | `commonlens/cli.py` | Command-line experiments |
 | `notebooks/` | Executable learning walkthroughs |
 | `tests/` | Behavioral and integration checks |
-| `scripts/` | Corpus/notebook builders and browser/notebook checks |
+| `scripts/` | Scenario evaluation, corpus and notebook builders, browser and notebook checks |
 
 ## Future work
 

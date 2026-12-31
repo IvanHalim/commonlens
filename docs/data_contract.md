@@ -105,6 +105,12 @@ Keep inspection results in separate [versioned JSON sidecars](inspection.md#json
 
 The loopback API accepts `POST /api/inspect` with JSON containing `item_id`, optionally a custom `dataset` and the ranked item's `text_fingerprint`. To validate an import include `assessment`. For a scan, omit that field and supply the declared `language` (English by default). Only a contextual request uses `contextual: true` and requires a current fingerprint and `consent` matching the destination shown in `GET /api/bootstrap`. The response wraps the sidecar in `assessment`. Check its status even on HTTP 200.
 
+### Evaluation files
+
+[Noticeboard passages](../examples/inspection_cases.json) use the same dataset contract. [Manifest v1](../examples/inspection_manifest.json) is a separate UTF-8 JSON object with integer `schema_version` 1, `origin` of `machine_authored_synthetic`, `review_status` of `unreviewed` and one row per item in `cases`. Each row contains `id`, `family`, `language`, `split`, `category`, `expectation`, `rationale` and `evidence`. Each family belongs to one split, either `development` or `reserved`. The expectation, category and quotation rules also apply to [external judgments](evaluation.md#importing-judgments). The script stores those separately. Neither the manifest nor the review file is a source of ranking annotations or model context.
+
+The [v0.2 snapshot](../examples/inspection_v02.json) records `commit`, `python_version`, `dataset_fingerprint`, `manifest_fingerprint` and validated v1 `assessments` keyed by item ID. The manifest digest uses SHA-256 over UTF-8 bytes of Python's `json.dumps(manifest, sort_keys=True, ensure_ascii=False)`. It always covers the full file, even if the [scenario report](evaluation.md#reading-the-report) includes only the selected rows. Keep both inputs alongside the report. A text fingerprint uses only the exact title, two newlines and the body.
+
 ## Annotation guidance
 
 Keep these dimensions separate:

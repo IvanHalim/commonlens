@@ -439,6 +439,7 @@ Each contribution is a term at one greedy selection step. Earlier choices determ
 
 The final slot now adds a new supplied position. Read its supporting words before deciding how useful that was."""),
         code("""last = exploring["items"][-1]
+print("Left the top four •", by_id["annex"].body)
 print(last["id"], "•", last["body"])
 show_table(["Term at rank 4", "Contribution"],
            [[key, round(value, 4)] for key, value in last["components"].items()])
@@ -448,21 +449,55 @@ print("Supplied evidence label", last["quality"])"""),
 
 The lone proposal for a funded evening trial accepts the morning count. It prioritizes unmet demand. Both fictional panels assign it low approval. Their lowest supported mean contributes to a ranking bonus. This gives no confidence interval or estimate of public opinion.
 
-Find what happens when we raise the approval weight to 1 or remove one supplied label. Compare a missing hostility label on `memo` with a zero penalty on all items."""),
+Compare five approval weights. When does the late trial leave the top four? Check that each run uses the same corpus and eligible pool. Repeated wording and the unsupported call for closure are separate limits of this example."""),
         code("""from scripts.evaluate_scenarios import feed_scenarios
 
 cases = feed_scenarios(room)
 print(by_id["evening"].body)
 print("Panel inputs", by_id["evening"].ratings)
-show_table(["Case", "Ranked IDs", "Known positions", "Selected hostility labels"],
-           [[name, ", ".join(run["order"]), run["metrics"]["available_perspectives"],
-             run["metrics"]["count"] - run["metrics"]["selected"]["missing"]["hostility"]]
-            for name, run in cases.items()])
-narrow = cases["narrow"]["metrics"]
-print("Narrow pool", narrow["candidate_count"], "eligible,", narrow["count"],
-      "selected,", narrow["shortfall"], "unfilled")
-print("Covered", narrow["unique_perspectives"], "of", narrow["available_perspectives"], "positions")"""),
-        markdown(r"""The `no_quality` and `no_view` cases hide the evening proposal's respective labels. Losing its position label also shrinks the coverage denominator. In `narrow` only the morning proposal and the unrelated orchard post remain in the corpus. A cap of one per exact source leaves a vacancy. Full coverage of one known position offers little choice.
+weights = ["approval_0", "default", "approval_15", "approval_20", "approval_100"]
+rows = []
+for name in weights:
+    run = cases[name]
+    assert run["dataset_fingerprint"] == room.fingerprint()
+    assert run["metrics"]["eligible"] == eligible
+    rows.append([run["request"]["options"]["bridge_weight"], run["evening_rank"] or "Outside top four",
+                 ", ".join(run["order"]), round(run["metrics"]["mean_relevance"], 3),
+                 run["metrics"]["selected"]["repeated"]])
+show_table(["Approval weight", "Evening rank", "Ranked IDs", "Relevance", "Extra copies"], rows)"""),
+        markdown(r"""At .15 the trial is still third. At .20 a third version of the register story makes the feed and the trial disappears. The relevance proxy rises. What might a reader interested in late access lose?
+
+### Who is missing a rating?
+
+Hide quality for the entire morning position or hostility for one publisher. Compare the missing share of all eligible posts with the missing share in the four selections. Then try two deliberately questionable ratings while keeping every word of each post fixed. These changes test reliance on supplied inputs. They have no independent validation."""),
+        code("""rows = []
+for name in ("no_quality", "no_view", "no_morning_quality", "no_hostility", "no_river_hostility",
+             "inflate_rumor", "penalize_anger"):
+    run = cases[name]
+    edits = run["label_changes"]
+    field = edits[0]["field"]
+    pool, feed = (run["metrics"][key] for key in ("eligible", "selected"))
+    rows.append([name, field, ", ".join(e["id"] for e in edits),
+                 f'{pool["missing"][field]}/{pool["count"]}', f'{feed["missing"][field]}/{feed["count"]}',
+                 ", ".join(run["order"])])
+show_table(["Run", "Field", "Edited IDs", "Missing in pool", "Missing in feed", "Ranked IDs"], rows)
+print("One exact edit", cases["penalize_anger"]["label_changes"])
+print("Original fingerprint", cases["penalize_anger"]["reference_fingerprint"])
+print("Changed fingerprint", cases["penalize_anger"]["dataset_fingerprint"])"""),
+        markdown(r"""Hiding quality for five of ten eligible posts leaves only one missing label in the selected four. The weak closure argument enters at rank four. Hiding the evening trial's perspective also reduces the number of known positions. Compare the two runs that mask hostility. One hides four ratings and the other hides one, yet both produce the same order.
+
+### How can a feed cover every position and offer no alternative?
+
+Remove every eligible position except the morning proposals. Retain the unrelated orchard post. Then change only the exact-source cap. The smaller corpus has its own TF-IDF vocabulary, so compare cap effects within that corpus."""),
+        code("""print("Removed from corpus", cases["narrow_default"]["removed_ids"])
+assert cases["narrow"]["reference_fingerprint"] == cases["narrow"]["dataset_fingerprint"]
+for name in ("narrow_default", "narrow"):
+    run = cases[name]
+    m = run["metrics"]
+    print("Cap", run["request"]["options"]["source_cap"], "•", run["order"])
+    print(m["candidate_count"], "eligible,", m["count"], "selected,", m["shortfall"], "unfilled")
+    print("Covered", m["unique_perspectives"], "of", m["available_perspectives"], "positions")"""),
+        markdown(r"""Even with a vacancy the unrelated post stays out. All three selected posts under the strict cap carry the same text under different names.
 
 ## 5. Inspect words separately from ranking
 
@@ -538,6 +573,61 @@ evaluation = inspection_scenarios(texts)
 show_table(["Development check", "Count", "Denominator"],
            [[key, *counts] for key, counts in evaluation["counts"].items()])
 print("Missed examples", evaluation["missed"])"""),
+        markdown(r"""## 8. Compare two scanner versions on the same passages
+
+Keep the original regression examples above separate from this new collection. Both the new passages and their expectations are machine-authored. Families keep related paraphrases and counterexamples together. Development examples informed the scanner. The reserved set allows a separate look at other families, without supplying independent human judgments.
+
+The evaluator checks the corpus and manifest fingerprints against the frozen v0.2 results, validates the original evidence and runs today's scanner on the same wording. The default path works offline. Read each count against its own denominator. Flagged benign cases, completed empty scans and abstentions answer different questions."""),
+        code("""from scripts.inspection_evaluation import evaluate
+
+comparison = evaluate(examples)
+before, after = comparison["baseline"], comparison["offline"]
+print("Corpus fingerprint", comparison["dataset_fingerprint"])
+print("Manifest fingerprint", comparison["manifest_fingerprint"])
+print("Outside the counts", after["excluded"])
+
+def fraction(counts):
+    n, total = counts
+    return f"{n}/{total}" if total else "—"
+
+rows = []
+for split in ("development", "reserved"):
+    old, new = (run["by_split"][split]["counts"] for run in (before, after))
+    for metric in ("positive_category_detected", "benign_flagged", "benign_clear", "benign_abstentions",
+                   "all_abstentions", "failed", "partial", "valid_spans"):
+        rows.append([split, metric, fraction(old[metric]), fraction(new[metric])])
+show_table(["Family split", "Check", "v0.2", "Current"], rows)"""),
+        markdown(r"""### Examine two changed decisions and two remaining misses
+
+Both versions miss all six expected categories on the reserved cases. We looked at these families after freezing the scanner. They are now exposed. A future test of generalization needs fresh families.
+
+Read the entire passage before looking at the reference rationale. Which speaker owns each assertion? Does a nearby negation concern this assertion or another subject? A matched category and an exact quote still leave room for a mistaken interpretation."""),
+        code("""collection = load_dataset(examples / "inspection_cases.json")
+references = {case["id"]: case for case in comparison["manifest"]["cases"]}
+print("Changed status or findings", comparison["changed"])
+print("Missed category", after["missed"])
+print("Flagged benign cases", after["flagged"])
+
+for key in ("note-13", "note-22", "note-26", "note-42"):
+    ref = references[key]
+    print(key, "•", ref["family"], "•", ref["split"])
+    print(item_text(collection.item(key)))
+    print("Reference", ref["expectation"], ref["category"], "•", ref["rationale"])
+    for result in (before, after):
+        report = result["assessments"][key]
+        print(report["version"], report["status"], "•", report["limitations"][0])
+        for finding in report["findings"]:
+            print(finding["status"], finding["explanation"], [s["quote"] for s in finding["spans"]])
+            print(finding["limitations"][0])"""),
+        markdown(r"""In `note-13`, the treasurer's absence is in a separate paragraph. The current scanner makes a tentative observation about disagreement. In `note-22`, the writer attributes the accusation to a contractor and objects. The earlier flag becomes an abstention. That removes one false flag without adding a completed benign decision. In `note-26`, the negation concerns the rain, but it shares a paragraph with the attack. Both versions abstain.
+
+In the reserved case `note-42`, the condition on a ride appears in a different paragraph from the offer. Both versions finish with no findings. Compare that outcome with the abstention on `note-26`. What would a reader need to see to understand the difference?
+
+### What further evidence would help?
+
+Ask independent readers to mark who is speaking, quote relevant wording and explain alternative readings without seeing scanner output. Keep disagreement visible. The evaluation script can import those judgments separately. A new label on a synthetic file cannot establish independence.
+
+With permission to send the passages, a bounded provider run could test whether a contextual model catches indirect links without flagging more benign examples. Review the destination, model, fields and request count first. Compare the same cases and examine refusals and invalid output alongside findings. This notebook makes no such requests. Reader understanding and longer-term effects need a separate study."""),
         markdown(r"""## Try another comparison
 
 1. Keep the candidate filters fixed and compare two smaller exploration changes. Which changed placements survive?

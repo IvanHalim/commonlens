@@ -1,4 +1,4 @@
-"""Optional browser integration checks. Install commonlens[browser] and Chromium."""
+"""Exercise the local app with Playwright and Chromium using synthetic data."""
 
 import argparse
 import json
@@ -78,8 +78,17 @@ def main():
             page.locator("#import-file").set_input_files(str(ROOT / "examples/import_example.csv"))
             expect(page.locator("#dataset-meta")).to_contain_text("6 posts")
             expect(page.locator(".post")).to_have_count(12)
+            # A rejected upload must leave the previous dataset and results intact.
+            page.locator("#import-file").set_input_files(
+                {"name": "incomplete.json", "mimeType": "application/json", "buffer": b'{"schema_version":1}'}
+            )
+            expect(page.locator("#error")).to_be_visible()
+            expect(page.locator("#error")).to_contain_text("dataset metadata is required")
+            expect(page.locator("#dataset-meta")).to_contain_text("6 posts")
+            expect(page.locator(".post")).to_have_count(12)
             page.locator("#import-file").set_input_files(str(ROOT / "examples/reading_room.json"))
             expect(page.locator("#dataset-meta")).to_contain_text("11 posts")
+            expect(page.locator("#error")).to_be_hidden()
             page.locator(".advanced summary").click()
             page.locator("#feed-size").select_option("4")
             expect(page.locator(".post")).to_have_count(8)
@@ -120,6 +129,11 @@ def main():
             assert page.locator("#inspection img").count() == 0
             page.locator(".observation select").select_option("disputed")
             page.locator(".observation textarea").fill("<img> Check attribution.")
+            with page.expect_event("dialog") as confirmation:
+                page.once("dialog", lambda dialog: dialog.dismiss())
+                page.locator("#scan").click()
+            assert "Replace this assessment" in confirmation.value.message
+            expect(page.locator(".observation textarea")).to_have_value("<img> Check attribution.")
             with page.expect_download() as download_info:
                 page.locator("#inspection-export").click()
             with tempfile.TemporaryDirectory() as temp:
@@ -135,7 +149,13 @@ def main():
                 target.write_text(json.dumps(sidecar))
                 page.locator("#sidecar").set_input_files(str(target))
                 expect(page.locator("#inspection-error")).to_be_visible()
+                expect(page.locator("#inspection-error")).to_contain_text("stale text fingerprint")
                 expect(page.locator(".observation select")).to_have_value("disputed")
+                expect(page.locator(".observation textarea")).to_have_value("<img> Check attribution.")
+                expect(page.locator("#passage mark")).to_have_text("Disagreement proves disloyalty")
+                page.locator("#inspection-clear").click()
+                expect(page.locator("#inspection-error")).to_be_hidden()
+                expect(page.locator("#inspection-export")).to_be_disabled()
             page.keyboard.press("Escape")
             expect(opener).to_be_focused()
             page.locator("#reset-data").click()
@@ -164,6 +184,13 @@ def main():
                 page.screenshot(
                     path=str(Path(args.screenshots) / "mobile-inspection.png"), animations="disabled"
                 )
+            page.locator("#language").select_option("other")
+            page.locator("#scan").click()
+            expect(page.locator("#observations")).to_contain_text("Unsupported language")
+            expect(page.locator("#inspection-status")).to_have_text("Not analyzed.")
+            expect(page.locator("#contextual")).to_be_disabled()
+            expect(page.locator("#passage mark")).to_have_count(0)
+            assert page.locator("#inspection").evaluate("el => el.scrollWidth <= el.clientWidth")
             page.locator("#inspection-close").click()
             page.locator("#settings-toggle").click()
             expect(page.locator("#settings-panel")).to_be_visible()
@@ -181,7 +208,8 @@ def main():
         thread.join(timeout=2)
     print(
         "PASS browser: comparison, explanations, ratings, exports, sweep, imports, text safety, "
-        "empty state, keyboard, mobile layout, inspection, notes, sidecar round-trip and stale evidence"
+        "empty state, keyboard, mobile layout, inspection, notes, sidecar round-trip, "
+        "rejected uploads, stale evidence and unsupported language"
     )
 
 

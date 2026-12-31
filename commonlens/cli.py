@@ -24,6 +24,13 @@ def inspection_command(args) -> int:
     if editing != (args.finding is not None) or (editing and not args.import_assessment):
         raise ValueError("use --import-assessment and --finding ID with --review or --note")
 
+    # Check before any model request. Only an explicit edit can update a saved assessment.
+    in_place = False
+    if args.output and Path(args.output).exists():
+        in_place = editing and Path(args.output).samefile(args.import_assessment)
+        if not in_place:
+            raise ValueError("inspection output already exists. Choose a new --output path")
+
     if args.import_assessment:
         if args.language is not None:
             raise ValueError("an imported assessment already declares its language")
@@ -63,7 +70,7 @@ def inspection_command(args) -> int:
             consent=args.send_to,
         )
     if args.output:
-        write_json(args.output, result)
+        write_json(args.output, result, exclusive=not in_place)
     else:
         print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
     return int(result["status"] in ("failed", "partial", "not_analyzed"))
@@ -85,7 +92,7 @@ def main(argv: list[str] | None = None) -> int:
     inspect = sub.add_parser("inspect", help="Inspect one item or validate a JSON inspection file")
     inspect.add_argument("item_id")
     inspect.add_argument("--data", help="JSON/CSV corpus (defaults to the demo)")
-    inspect.add_argument("--output", help="Save the assessment as JSON instead of printing it")
+    inspect.add_argument("--output", help="Save to a new JSON file or edit the imported assessment in place")
     method = inspect.add_mutually_exclusive_group()
     method.add_argument(
         "--import-assessment", metavar="FILE", help="Validate a sidecar without running an analyzer"
@@ -181,9 +188,9 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
-def write_json(path: str, data: dict):
+def write_json(path: str, data: dict, *, exclusive: bool = False):
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(
-        json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8"
-    )
+    content = json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+    with destination.open("x" if exclusive else "w", encoding="utf-8") as handle:
+        handle.write(content)

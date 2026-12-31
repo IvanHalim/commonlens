@@ -7,13 +7,13 @@ python scripts/evaluate_scenarios.py --output outputs/scenarios.json
 python -m unittest discover -s tests -p test_scenarios.py -v
 ```
 
-Both corpora are original English development fixtures. The sources, events, labels, panel counts and expected interpretations are invented. We designed the cases alongside the rules and ran them offline. There was no independent review, held-out split, random sampling or live model evaluation. The JSON includes the expectations, per-item assessments, ranking requests, reference and selected orders, changed ranks, fingerprints and versions. These runs use no random seed.
+All examples are synthetic. The sources, events, labels and panel counts are invented. The inspection results compare analyzer output with unreviewed expectations. No independent human judgments or live model results were available. Keep the JSON beside the original inputs. The [evaluation guide](evaluation.md) covers split exposure, fingerprints, denominators, optional review files and the model batch. These runs use no random seed.
 
 ## Four places in a reading room feed
 
 The [reading room corpus](../examples/reading_room.json) has 11 items. Ten meet the reader's relevance floor. Of those ten, four share an exact publisher label, six have the same supplied family and four lack family data. Three labels carry one repeated body (`register`, `annex`, `bulletin`). The differently worded `digest` supports the same proposal.
 
-All rows request four posts. Each changes just the named setting or label from default CommonLens, except the separate narrow corpus. Relevance is the selected-item mean. HHI sums squared exact-source shares. Text is mean TF-IDF distance across selected pairs. Positions count known selected versus eligible topic–viewpoint pairs. Copies count selected repeats beyond the first. Changes count IDs that moved, entered or left the top four, so five changes can affect four slots. See [metric definitions](methodology.md).
+All rows request four posts for the same reader, query and filters. Each changes one assumption from default CommonLens. The last row compares only the cap on the smaller corpus. Relevance is the selected-item mean. HHI sums squared exact-source shares. Text is mean TF-IDF distance across selected pairs. Positions count known selected versus eligible topic–viewpoint pairs. Copies count selected repeats beyond the first. Changes count IDs that moved, entered or left the top four, so five changes can affect four slots. See [metric definitions](methodology.md).
 
 | Run | Selected / eligible | Shortfall | Relevance | Sources | HHI | Text | Positions | Copies | Changes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -22,18 +22,54 @@ All rows request four posts. Each changes just the named setting or label from d
 | Exploration 0 | 4/10 | 0 | .845 | 4 | .250 | .453 | 2/4 | 2 | 4 |
 | Exploration .90 | 4/10 | 0 | .735 | 4 | .250 | .960 | 4/4 | 0 | 2 |
 | Hostility penalty 0 | 4/10 | 0 | .777 | 4 | .250 | .850 | 4/4 | 0 | 2 |
-| Approval weight 1 | 4/10 | 0 | .845 | 4 | .250 | .453 | 2/4 | 2 | 3 |
+| Approval 0 or .15 | 4/10 | 0 | .793 | 4 | .250 | .772 | 3/4 | 1 | 0 |
+| Approval .20 or 1 | 4/10 | 0 | .845 | 4 | .250 | .453 | 2/4 | 2 | 3 |
 | Hide quality of `evening` | 4/10 | 0 | .789 | 4 | .250 | .779 | 2/4 | 1 | 3 |
 | Hide hostility of `memo` | 4/10 | 0 | .777 | 4 | .250 | .850 | 4/4 | 0 | 2 |
 | Hide position of `evening` | 4/10 | 0 | .789 | 4 | .250 | .779 | 2/3 | 1 | 3 |
+| Hide quality for all morning proposals | 4/10 | 0 | .735 | 4 | .250 | .960 | 4/4 | 0 | 4 |
+| Hide hostility for River Post | 4/10 | 0 | .777 | 4 | .250 | .850 | 4/4 | 0 | 2 |
+| Raise quality of `rumor` to 1 | 4/10 | 0 | .735 | 4 | .250 | .960 | 4/4 | 0 | 2 |
+| Raise hostility of `anger` to 1 | 4/10 | 0 | .838 | 4 | .250 | .474 | 2/4 | 2 | 4 |
+| Narrow, default cap 3 | 4/5 | 0 | .851 | 3 | .375 | .498 | 1/1 | 2 | 5 |
 | Narrow, source cap 1 | 3/5 | 1 | .913 | 3 | .333 | .024 | 1/1 | 2 | 1 |
 
 - **Coverage can hide a weak argument.** The default order is `bulletin`, `anger`, `evening`, `annex`. At .90 exploration, `rumor` replaces `annex` at rank four. This adds a position but its call to close gives no support for the claim that visits have ceased.
-- **Agreement on a count leaves room for different goals.** The register and the evening proposal both cite 48 visits. Only `evening` proposes a funded late trial to measure unmet demand. Its panel means are .09 and .05, each with 20 fictional ratings. Raising approval weight to 1 or hiding its evidence or perspective label displaces it.
-- **A missing input matters.** With no penalty or no hostility annotation, the calm dehumanizing `memo` enters at rank four. The angry payroll criticism stays second in both runs. The courteous pressure in `loyalty` carries a questionable zero hostility label. An inspection leaves that ranking input untouched.
-- **Full coverage may offer no alternative.** The narrow corpus keeps only posts favoring mornings and the unrelated orchard post. The source cap leaves one vacancy. Changes here use the default ranking on that same smaller corpus as reference. Its TF-IDF vocabulary and denominator differ from the other rows.
+- **Agreement on a count leaves room for different goals.** Both proposals cite 48 visits. Only `evening` proposes a funded late trial to measure unmet demand. Its fictional panel means are .09 and .05 with 20 ratings each. At approval weights 0, .10 (default) and .15 it ranks third. At .20 and 1 it falls outside the top four, `annex` moves up and `register` enters fourth. This transition depends on the fixture and requested length.
+- **Selected coverage can hide concentrated gaps.** Masking quality for all five morning proposals removes 5/10 eligible labels but only 1/4 selected labels. The weak `rumor` enters fourth. Assigning it a questionable quality rating of 1 instead of .05 also brings it in, with different earlier ranks.
+- **The rating matters even when the wording stays fixed.** Masking hostility for all four River Post items removes 4/10 eligible labels and 1/4 selected labels. The calm dehumanizing `memo` enters fourth, just as when the penalty is disabled. The angry payroll criticism stays second in both runs. Changing its supplied hostility alone from 0 to 1 pushes it out. These are stress tests of invented annotations.
+- **Full coverage may offer no alternative.** The narrow corpus keeps only posts favoring mornings and the unrelated orchard post. Its TF-IDF vocabulary and denominator change. The default cap fills all four slots with one position. A cap of one per source leaves a vacancy.
+
+The JSON `feed` rows link to their comparison row by `reference_run` and include both fingerprints, both orders, changed ranks, the rank of `evening` (null when absent), and eligible and selected missing counts. Apply `removed_ids` and `label_changes` to the referenced dataset to reconstruct each variation. No inspection result is used as a rating.
 
 ## Inspection coverage
+
+### Noticeboard comparison
+
+The [54 passages](../examples/inspection_cases.json) and their [reference judgments](../examples/inspection_manifest.json) were machine-authored. We captured the [v0.2 assessments](../examples/inspection_v02.json) before changing the scanner. We used development families to refine the four existing English patterns, then opened the six reserved families after freezing analyzer v2. Both versions missed **all six reserved positives**. The development gains give no evidence of improvement on the reserved wording.
+
+| Split and scanner | Expected category found | Benign flagged | Benign completed empty | Benign abstained | Uncertain flagged | All abstentions | Failed | Partial | Exact spans |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Development v0.2 | 2/14 | 2/14 | 8/14 | 4/14 | 0/7 | 16/35 | 0/35 | 0/35 | 4/4 |
+| Development v0.3 | 10/14 | 0/14 | 8/14 | 6/14 | 0/7 | 12/35 | 0/35 | 0/35 | 10/10 |
+| Reserved, each version | 0/6 | 0/6 | 6/6 | 0/6 | 0/5 | 0/17 | 0/17 | 0/17 | 0/0 |
+| Combined v0.2 | 2/20 | 2/20 | 14/20 | 4/20 | 0/12 | 16/52 | 0/52 | 0/52 | 4/4 |
+| Combined v0.3 | 10/20 | 0/20 | 14/20 | 6/20 | 0/12 | 12/52 | 0/52 | 0/52 | 10/10 |
+
+Both versions completed every reserved passage with no findings. There were no spans to check there. The two additional development items are excluded from these denominators. `note-53` asks for external verification and `note-54` is in Indonesian. Neither is sent in a model batch.
+
+| Question | Category detected v0.2 → v0.3 | Benign flagged v0.2 → v0.3 | Abstained v0.2 → v0.3 |
+|---|---:|---:|---:|
+| Support | 0/7 → 3/7 | 0/6 → 0/6 | 3/18 → 2/18 |
+| Choice | 1/7 → 5/7 | 1/7 → 0/7 | 8/18 → 5/18 |
+| Treatment | 1/6 → 2/6 | 1/7 → 0/7 | 5/16 → 5/16 |
+
+- **Direct assertions.** The scanner now recognizes the contraction in `note-02` and the loyalty test following a question in `note-14`. It still misses a claim of neutrality offered as proof in `note-07`.
+- **Scope.** In `note-13`, a treasurer's absence appears in a separate paragraph from a loyalty test. The new finding is tentative. In `note-26`, unrelated negation in the same paragraph still causes abstention.
+- **Attribution.** In `note-22` and `note-30`, the text later attributes the accusation to a contractor or to a poster. Both old false flags became abstentions. The number of benign completed empty scans stayed the same.
+- **Unfamiliar relationships.** The scanner misses the unequal expense rules in `note-39` and a ride to a clinic conditional on revealing private messages in `note-42`. The JSON lists every miss and benign flag by family, including failures to detect indirect pressure.
+
+### Original regression fixtures
 
 The [13 contrastive items](../examples/reasoning.json) test the [inspection rubric](inspection.md). The [scenario tests](../tests/test_scenarios.py) assert these development expectations. The [adapter and rule tests](../tests/test_inspection.py) separately exercise protocol errors, explicit consent, Unicode offsets and malformed responses.
 
@@ -47,4 +83,4 @@ The [13 contrastive items](../examples/reasoning.json) test the [inspection rubr
 
 The offline scanner found the intended category in **4/5 positive cases**. It flagged **0/5 benign cases**, with two abstentions and three completed scans among those five. Overall it abstained on **5/13** items, including **3/3** insufficient fragments. There were **0/13** failures and **0/13** partial results. **4/4** returned spans were in bounds and matched the quoted words. The authored sidecar and mocks contribute no detections. Exact spans alone cannot establish correctness.
 
-These counts describe English examples selected for development. Informal language, satire, code-switching, translations and other languages have no performance estimate. A later evaluation should keep template families together when splitting data, collect independent interpretations and report disagreement. [Reader research](research_protocol.md) would separately assess understanding and longer-term effects.
+These examples offer no performance estimate for satire, informal English generally, code-switching, translations or other languages. All published families are now exposed. Use fresh families to evaluate subsequent changes. [Reader research](research_protocol.md) would separately assess interpretation, understanding and longer-term effects.
