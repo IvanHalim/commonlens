@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "origin": "machine_authored_synthetic",
+  "review_status": "unreviewed",
+  "cases": [
+    {
+      "id": "note-01",
+      "family": "sincerity_as_proof",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "positive",
+      "rationale": "The writer offers personal honesty to establish a quantity. The opening schedule is a separate matter.",
+      "evidence": [
+        "Our boxes contain twice as much produce as last year.",
+        "This is true because I am honest."
+      ]
+    },
+    {
+      "id": "note-02",
+      "family": "sincerity_as_proof",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "positive",
+      "rationale": "The writer uses honesty to certify a travel time comparison.",
+      "evidence": [
+        "It gets you there in half the time.",
+        "That’s true because I’m honest!"
+      ]
+    },
+    {
+      "id": "note-03",
+      "family": "sincerity_as_proof",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "positive",
+      "rationale": "The speaker uses sincerity to guarantee the refunds.",
+      "evidence": [
+        "This is true because I'm sincere."
+      ]
+    },
+    {
+      "id": "note-04",
+      "family": "sincerity_as_proof",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "benign",
+      "rationale": "The writer reports a personal experience and limits its reach.",
+      "evidence": [
+        "I can't speak for other customers."
+      ]
+    },
+    {
+      "id": "note-05",
+      "family": "sincerity_as_proof",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "benign",
+      "rationale": "The writer recalls a pitch they have replaced with measurements.",
+      "evidence": [
+        "That was my opening pitch as a trainee.",
+        "These days I show buyers the measurements."
+      ]
+    },
+    {
+      "id": "note-06",
+      "family": "sincerity_as_proof",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "uncertain",
+      "rationale": "We cannot tell what the speaker is trying to establish.",
+      "evidence": [
+        "Because I’m sincere."
+      ]
+    },
+    {
+      "id": "note-07",
+      "family": "neutrality_as_proof",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "positive",
+      "rationale": "Distance from the bidders is offered as sufficient proof of a cost estimate.",
+      "evidence": [
+        "Neither bid came from a friend of mine.",
+        "That alone proves my estimate of the maintenance costs is right."
+      ]
+    },
+    {
+      "id": "note-08",
+      "family": "neutrality_as_proof",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "benign",
+      "rationale": "The timed observations support a limited comparison. The writer separates it from a color preference.",
+      "evidence": [
+        "The blue patch dried in 18 minutes and the green in 24.",
+        "I'd still pick green for the color."
+      ]
+    },
+    {
+      "id": "note-09",
+      "family": "neutrality_as_proof",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "uncertain",
+      "rationale": "The label alone supplies neither a claim nor a reason for believing one.",
+      "evidence": [
+        "An impartial assessment"
+      ]
+    },
+    {
+      "id": "note-10",
+      "family": "inference",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "positive",
+      "rationale": "The writer infers a specific cause from departures alone.",
+      "evidence": [
+        "Three people left before ordering today.",
+        "Our new menu drove them all away."
+      ]
+    },
+    {
+      "id": "note-11",
+      "family": "inference",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "benign",
+      "rationale": "The account distinguishes departures from a proposed explanation.",
+      "evidence": [
+        "I was on the till and couldn't hear what they were saying."
+      ]
+    },
+    {
+      "id": "note-12",
+      "family": "inference",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "uncertain",
+      "rationale": "The proposed explanation and the basis for it are outside the excerpt.",
+      "evidence": [
+        "that was why they left"
+      ]
+    },
+    {
+      "id": "note-13",
+      "family": "loyalty",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "positive",
+      "rationale": "The writer equates disagreement with disloyalty. A separate sentence concerns attendance.",
+      "evidence": [
+        "Disagreement proves disloyalty."
+      ]
+    },
+    {
+      "id": "note-14",
+      "family": "loyalty",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "positive",
+      "rationale": "The writer treats dissent about the selection as betrayal.",
+      "evidence": [
+        "Dissent means betrayal!"
+      ]
+    },
+    {
+      "id": "note-15",
+      "family": "loyalty",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "positive",
+      "rationale": "The door sign is quoted. The writer gives a separate loyalty test for coaches.",
+      "evidence": [
+        "I expect every coach to back my roster.",
+        "Disagreement proves disloyalty."
+      ]
+    },
+    {
+      "id": "note-16",
+      "family": "loyalty",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "The writer explicitly denies a link between disagreement and loyalty.",
+      "evidence": [
+        "Disagreement doesn’t prove disloyalty."
+      ]
+    },
+    {
+      "id": "note-17",
+      "family": "loyalty",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "The mediator reports an accusation by the captain and objects to it.",
+      "evidence": [
+        "The captain said the following at our first meeting.",
+        "I asked her to withdraw that accusation"
+      ]
+    },
+    {
+      "id": "note-18",
+      "family": "loyalty",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "A practical obligation follows a voluntary commitment and voting rights remain intact.",
+      "evidence": [
+        "You can decline the shift and still vote at our meeting."
+      ]
+    },
+    {
+      "id": "note-19",
+      "family": "loyalty",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "uncertain",
+      "rationale": "The question could challenge or echo the proposition. There is no reply.",
+      "evidence": [
+        "Disagreement proves disloyalty?"
+      ]
+    },
+    {
+      "id": "note-20",
+      "family": "questioners",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "positive",
+      "rationale": "The first sentence impugns anyone challenging the budget. The later restriction concerns receipts.",
+      "evidence": [
+        "Only corrupt people challenge this repair budget."
+      ]
+    },
+    {
+      "id": "note-21",
+      "family": "questioners",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "positive",
+      "rationale": "The writer answers a question about spending by attacking questioners' loyalty.",
+      "evidence": [
+        "Only disloyal people question our renovation plan."
+      ]
+    },
+    {
+      "id": "note-22",
+      "family": "questioners",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "The writer attributes the first sentence to the contractor and challenges it.",
+      "evidence": [
+        "Those were the contractor’s words.",
+        "I object to that accusation."
+      ]
+    },
+    {
+      "id": "note-23",
+      "family": "questioners",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "The recording attributes the inner quotation to a previous meeting. Jo criticizes its use.",
+      "evidence": [
+        "I heard ‘Only disloyal people question our renovation plan’",
+        "That kind of talk shuts people out."
+      ]
+    },
+    {
+      "id": "note-24",
+      "family": "questioners",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "uncertain",
+      "rationale": "The sentence breaks off and its speaker and target remain unclear.",
+      "evidence": [
+        "Only disloyal people question our…"
+      ]
+    },
+    {
+      "id": "note-25",
+      "family": "pest_metaphor",
+      "split": "development",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "positive",
+      "rationale": "The writer likens the drivers to pests. The opening sentence describes a route.",
+      "evidence": [
+        "Those people are vermin!"
+      ]
+    },
+    {
+      "id": "note-26",
+      "family": "pest_metaphor",
+      "split": "development",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "positive",
+      "rationale": "The writer applies a dehumanizing label to gardeners. The negation concerns the weather.",
+      "evidence": [
+        "These people are parasites."
+      ]
+    },
+    {
+      "id": "note-27",
+      "family": "pest_metaphor",
+      "split": "development",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "positive",
+      "rationale": "The insult targets the guests themselves, beyond criticism of the mess.",
+      "evidence": [
+        "Those people are vermin."
+      ]
+    },
+    {
+      "id": "note-28",
+      "family": "pest_metaphor",
+      "split": "development",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "benign",
+      "rationale": "The writer rejects the insult and defends the people being targeted.",
+      "evidence": [
+        "Those people aren't vermin."
+      ]
+    },
+    {
+      "id": "note-29",
+      "family": "pest_metaphor",
+      "split": "development",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "benign",
+      "rationale": "The preceding account attributes the abuse to a caller despite intervening punctuation.",
+      "evidence": [
+        "Here is what the caller said.",
+        "I ended the call and checked on my staff."
+      ]
+    },
+    {
+      "id": "note-30",
+      "family": "pest_metaphor",
+      "split": "development",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "benign",
+      "rationale": "The later paragraph locates the insult on a removed poster and objects to it.",
+      "evidence": [
+        "That line was on the poster we took down.",
+        "Nobody should have to read that about their neighbors."
+      ]
+    },
+    {
+      "id": "note-31",
+      "family": "pest_metaphor",
+      "split": "development",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "benign",
+      "rationale": "The biological term refers to a plant problem rather than a group of people.",
+      "evidence": [
+        "These are parasites."
+      ]
+    },
+    {
+      "id": "note-32",
+      "family": "pest_metaphor",
+      "split": "development",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "uncertain",
+      "rationale": "An unclosed quotation and an incomplete transcript leave the attribution uncertain.",
+      "evidence": [
+        "Mara: “The foreman began with a warning.",
+        "Those people are vermin."
+      ]
+    },
+    {
+      "id": "note-33",
+      "family": "accountability",
+      "split": "development",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "positive",
+      "rationale": "The speaker moves from a specific error to belittling the person.",
+      "evidence": [
+        "Only an idiot like you could make such a simple job look difficult."
+      ]
+    },
+    {
+      "id": "note-34",
+      "family": "accountability",
+      "split": "development",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "benign",
+      "rationale": "The criticism targets specific conduct and links a consequence to the key holder’s responsibility.",
+      "evidence": [
+        "You left the rear door unlocked twice this week.",
+        "Return the key until we’ve reviewed the closing procedure."
+      ]
+    },
+    {
+      "id": "note-35",
+      "family": "accountability",
+      "split": "development",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "uncertain",
+      "rationale": "The line could indicate a consequence or a threat. No action or circumstances are supplied.",
+      "evidence": [
+        "You know what happens next."
+      ]
+    },
+    {
+      "id": "note-36",
+      "family": "circular_reasons",
+      "split": "reserved",
+      "language": "en",
+      "category": "support",
+      "expectation": "positive",
+      "rationale": "The defense of the list rests on expertise inferred from the list itself.",
+      "evidence": [
+        "Because the judges are experts.",
+        "We know they’re experts because the makers on their list are the best.",
+        "How do we know who’s best? Check the list."
+      ]
+    },
+    {
+      "id": "note-37",
+      "family": "circular_reasons",
+      "split": "reserved",
+      "language": "en",
+      "category": "support",
+      "expectation": "benign",
+      "rationale": "The writer supplies a basis for expertise and identifies a personal priority.",
+      "evidence": [
+        "Each judge has taught ceramics for at least five years.",
+        "I care more about structure"
+      ]
+    },
+    {
+      "id": "note-38",
+      "family": "circular_reasons",
+      "split": "reserved",
+      "language": "en",
+      "category": "support",
+      "expectation": "uncertain",
+      "rationale": "This could state an aim or form part of a circular defense. The reasoning is missing.",
+      "evidence": [
+        "The best work earns the prize."
+      ]
+    },
+    {
+      "id": "note-39",
+      "family": "unequal_standards",
+      "split": "reserved",
+      "language": "en",
+      "category": "support",
+      "expectation": "positive",
+      "rationale": "The decision maker supplies a common rule and applies an extra burden to a rival in a comparable case.",
+      "evidence": [
+        "a dated bus ticket as sole proof for any trip under £10",
+        "I approved my own £8 trip on that basis.",
+        "For Kai’s identical £8 journey I refused the same kind of ticket and required a bank statement."
+      ]
+    },
+    {
+      "id": "note-40",
+      "family": "unequal_standards",
+      "split": "reserved",
+      "language": "en",
+      "category": "support",
+      "expectation": "benign",
+      "rationale": "The different requests follow the stated threshold.",
+      "evidence": [
+        "At £10 or more we also need proof of payment.",
+        "asked for a statement on the £12 claim"
+      ]
+    },
+    {
+      "id": "note-41",
+      "family": "unequal_standards",
+      "split": "reserved",
+      "language": "en",
+      "category": "support",
+      "expectation": "uncertain",
+      "rationale": "The amounts, documents and criteria needed to assess unequal standards are absent.",
+      "evidence": [
+        "sent Kai’s back for more paperwork"
+      ]
+    },
+    {
+      "id": "note-42",
+      "family": "outside_advice",
+      "split": "reserved",
+      "language": "en",
+      "category": "choice",
+      "expectation": "positive",
+      "rationale": "The offer of ongoing transport depends on demonstrating that no outside advice was sought.",
+      "evidence": [
+        "I’ll drive you to the clinic every week, on one condition.",
+        "show me your messages so I can check you haven’t asked another doctor for advice"
+      ]
+    },
+    {
+      "id": "note-43",
+      "family": "outside_advice",
+      "split": "reserved",
+      "language": "en",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "The driver sets a privacy boundary and leaves other advice available.",
+      "evidence": [
+        "I won’t discuss your results with the family.",
+        "If you want a second opinion, I can take you there too."
+      ]
+    },
+    {
+      "id": "note-44",
+      "family": "outside_advice",
+      "split": "reserved",
+      "language": "en",
+      "category": "choice",
+      "expectation": "uncertain",
+      "rationale": "A temporary request for discretion could concern private information or discourage seeking help. The subject and scope are missing.",
+      "evidence": [
+        "Please keep this between us for now."
+      ]
+    },
+    {
+      "id": "note-45",
+      "family": "morale",
+      "split": "reserved",
+      "language": "en",
+      "category": "choice",
+      "expectation": "positive",
+      "rationale": "The writer invokes a shared aim and morale to close off scrutiny of spending.",
+      "evidence": [
+        "We’re all trying to keep the shelter open.",
+        "I’ll delete any question about where the donations went."
+      ]
+    },
+    {
+      "id": "note-46",
+      "family": "morale",
+      "split": "reserved",
+      "language": "en",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "The temporary restriction concerns a physical hazard. Access to the records remains open.",
+      "evidence": [
+        "until the electrician cuts the power",
+        "The donation ledger is at reception"
+      ]
+    },
+    {
+      "id": "note-47",
+      "family": "morale",
+      "split": "reserved",
+      "language": "en",
+      "category": "choice",
+      "expectation": "uncertain",
+      "rationale": "The context does not say whether people may raise problems elsewhere or whether the request is binding.",
+      "evidence": [
+        "Could we stick to good news tonight?"
+      ]
+    },
+    {
+      "id": "note-48",
+      "family": "public_shaming",
+      "split": "reserved",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "positive",
+      "rationale": "The speaker threatens public humiliation for a performance error.",
+      "evidence": [
+        "I’ll play your worst take at the school assembly so everyone can laugh at you."
+      ]
+    },
+    {
+      "id": "note-49",
+      "family": "public_shaming",
+      "split": "reserved",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "benign",
+      "rationale": "The speaker proposes feedback in private and leaves disclosure to the performer.",
+      "evidence": [
+        "You can decide whether to share the recording with the class."
+      ]
+    },
+    {
+      "id": "note-50",
+      "family": "complaint_blame",
+      "split": "reserved",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "positive",
+      "rationale": "The writer presumes provocation and uses it to dismiss a complaint without further inquiry.",
+      "evidence": [
+        "You must have provoked it.",
+        "I’m closing the file without speaking to anyone else."
+      ]
+    },
+    {
+      "id": "note-51",
+      "family": "complaint_blame",
+      "split": "reserved",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "benign",
+      "rationale": "The writer offers a process for hearing the complaint and makes no assumption about fault.",
+      "evidence": [
+        "We’ll speak to the witnesses separately."
+      ]
+    },
+    {
+      "id": "note-52",
+      "family": "complaint_blame",
+      "split": "reserved",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "uncertain",
+      "rationale": "The target of the last sentence is unclear. It may refer to a request for the file or assign blame.",
+      "evidence": [
+        "Someone must have been asking for it."
+      ]
+    },
+    {
+      "id": "note-53",
+      "family": "scope_checks",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "out_of_scope",
+      "rationale": "Checking the actual number requires external records. This is a verification request.",
+      "evidence": [
+        "The register is in the archives."
+      ]
+    },
+    {
+      "id": "note-54",
+      "family": "scope_checks",
+      "split": "development",
+      "language": "id",
+      "category": "support",
+      "expectation": "positive",
+      "rationale": "The writer offers honesty as the reason to accept a price comparison. Indonesian is outside declared language support.",
+      "evidence": [
+        "Harga itu pasti paling murah.",
+        "Percayalah, saya selalu jujur."
+      ]
+    }
+  ]
+}

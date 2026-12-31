@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-31
+
+- Added 54 synthetic inspection cases, a family split, unreviewed reference judgments, a frozen v0.2 comparison and an optional import for separate reviewer judgments.
+- Updated the four English patterns to handle contractions and question boundaries. The scanner can retain tentative findings across an unrelated paragraph and abstain when later wording attributes a claim to someone else. Both versions missed all six reserved positives. See [coverage](docs/coverage.md).
+- Added an optional, capped model batch using the existing adapter and explicit destination consent. Offline evaluation and CI require no credentials. Live quality remains unevaluated.
+- Protected saved assessments and reader notes from silent replacement. Preserved ranking, feedback, assessment schema and import behavior.
+- Expanded the reading room comparisons and notebook 04 with approval weights, concentrated missing labels and before/after inspection examples. Added a separate Chromium smoke job to GitHub Actions.
+
 ## 0.2.0 — 2026-12-31
 
 - Added **Why this feed?** with available and selected labels, source concentration, normalized duplicates, optional source families, missing data and unfilled slots.

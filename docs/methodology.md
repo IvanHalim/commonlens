@@ -1,6 +1,6 @@
 # Methodology
 
-This document describes implemented behavior, not an effectiveness claim.
+This document describes implemented behavior and the limits of the evidence for it.
 
 ## Candidate selection and relevance
 
@@ -63,6 +63,8 @@ Each comparison runs default CommonLens with the same corpus, interest profile, 
 
 Source spelling, vocabulary and the position an argument takes can vary independently. The same factual premise can motivate different proposals. A minority position remains eligible even with low audience approval. The panel proxy has no representative sampling assumption or confidence interval. See the [reading room examples](coverage.md) for what happens when a strong proposal receives low approval or a missing annotation.
 
+The [sensitivity runs](coverage.md#four-places-in-a-reading-room-feed) vary approval weight with the same corpus, interests, filters and four requested slots. Read the proposal's rank or absence alongside changes in relevance, repetition and coverage. Other runs mask annotations for a whole source or position, or change a single supplied rating. Compare eligible and selected missingness separately. These inputs can change which items get exposure even when every word stays fixed. Removing proposals also changes the TF-IDF vocabulary and the set of available positions. Compare cap settings on that reduced corpus against its own default.
+
 Hostility is a supplied label for attacks such as contempt directed at people. Neither anger nor criticism of beliefs, policies, institutions or conduct incurs a direct penalty. Rewording can still change TF-IDF scores. Neither the offline scanner nor a model updates any ranking annotation, even when a reader accepts a finding. The [inspection rubric](inspection.md) addresses reasoning and pressure in context. It makes no determination about the author or audience.
 
 ## Missing data
@@ -96,6 +98,12 @@ For repetition only, take the body, falling back to the title when the body is e
 Perspective counts exclude `unspecified`. If no eligible label exists, perspective coverage is undefined. A feed covering one of one available positions has full coverage but offers no labeled alternative. Text distance averages the `n × (n − 1) / 2` unordered selected pairs and is undefined for fewer than two posts. HHI and means are undefined for empty feeds. Counts and missingness in the feed summary distinguish these cases.
 
 Use multiple metrics and inspect examples. No composite "health score" is presented.
+
+## Inspection evidence
+
+The [evaluation](evaluation.md) pairs v0.2 assessments with fresh scans of the same text under the [reading rubric](inspection.md). It separates the original regression examples, synthetic development families and families reserved until the scanner was frozen. All these passages and results have now been examined. Use fresh families for later tests of generalization.
+
+An exact span establishes where the quoted words appear. A category match means at least one retained finding has the expected category. Both checks can pass even if the explanation misreads a speaker. Count completed empty scans of benign cases separately from abstentions, failures and skips. Keep uncertain references visible and report flags on them separately. The [coverage table](coverage.md#inspection-coverage) describes agreement with unreviewed expectations. Independent interpretations and [reader outcomes](research_protocol.md) require separate evidence.
 
 ## Simulation
 

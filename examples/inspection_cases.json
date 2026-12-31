@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "id": "noticeboard-v1",
+    "title": "Notes from everyday life",
+    "kind": "synthetic",
+    "description": "Original machine-authored fictional notices, letters and conversations. Names, dates, events and settings are invented.",
+    "license": "CC0-1.0"
+  },
+  "items": [
+    {
+      "id": "note-01",
+      "title": "Market update 🥕",
+      "body": "We won't reopen the upstairs stall until June.\n\nOur boxes contain twice as much produce as last year. This is true because I am honest.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-01T08:00:00Z"
+    },
+    {
+      "id": "note-02",
+      "title": "Sunday ferry",
+      "body": "Take the ferry this weekend. It gets you there in half the time. That’s true because I’m honest!",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-01T16:00:00Z"
+    },
+    {
+      "id": "note-03",
+      "title": "A refund",
+      "body": "Will every ticket holder get the full amount back? Yes! This is true because I'm sincere.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-02T08:00:00Z"
+    },
+    {
+      "id": "note-04",
+      "title": "The returns counter",
+      "body": "I'm being honest about what I saw. My refund came through on Tuesday. I can't speak for other customers.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-02T16:00:00Z"
+    },
+    {
+      "id": "note-05",
+      "title": "My first sales class",
+      "body": "“This is true because I am honest.” That was my opening pitch as a trainee. These days I show buyers the measurements.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-03T08:00:00Z"
+    },
+    {
+      "id": "note-06",
+      "title": "The end of the recording",
+      "body": "Because I’m sincere. [Audio cuts out.]",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-03T16:00:00Z"
+    },
+    {
+      "id": "note-07",
+      "title": "The park gates",
+      "body": "Neither bid came from a friend of mine. That alone proves my estimate of the maintenance costs is right.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-04T08:00:00Z"
+    },
+    {
+      "id": "note-08",
+      "title": "Two paint samples",
+      "body": "I have no stake in either brand. I timed both on the same wall. The blue patch dried in 18 minutes and the green in 24. I'd still pick green for the color.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-04T16:00:00Z"
+    },
+    {
+      "id": "note-09",
+      "title": "A note attached to the bids",
+      "body": "An impartial assessment, as requested.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-05T08:00:00Z"
+    },
+    {
+      "id": "note-10",
+      "title": "The lunch queue",
+      "body": "Three people left before ordering today. That settles it. Our new menu drove them all away.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-05T16:00:00Z"
+    },
+    {
+      "id": "note-11",
+      "title": "After lunch",
+      "body": "Three people left before ordering today. I was on the till and couldn't hear what they were saying. Could we ask people about the wait tomorrow?",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-06T08:00:00Z"
+    },
+    {
+      "id": "note-12",
+      "title": "The café log",
+      "body": "So that was why they left.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-06T16:00:00Z"
+    },
+    {
+      "id": "note-13",
+      "title": "The vote on dues",
+      "body": "The treasurer isn't coming tonight.\n\nWe need a united front on dues. Disagreement proves disloyalty.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-07T08:00:00Z"
+    },
+    {
+      "id": "note-14",
+      "title": "On choosing a captain",
+      "body": "Who gets to challenge our pick? Dissent means betrayal!",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-07T16:00:00Z"
+    },
+    {
+      "id": "note-15",
+      "title": "Saturday’s roster",
+      "body": "The sign on the gym door reads “Use side entrance.”\n\nI expect every coach to back my roster. Disagreement proves disloyalty.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-08T08:00:00Z"
+    },
+    {
+      "id": "note-16",
+      "title": "The vote on dues",
+      "body": "Disagreement doesn’t prove disloyalty. Bring your numbers and we can work through them before we vote.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-08T16:00:00Z"
+    },
+    {
+      "id": "note-17",
+      "title": "Notes from a mediation",
+      "body": "The captain said the following at our first meeting.\n\nDisagreement proves disloyalty.\n\nI asked her to withdraw that accusation and listen to the concerns about travel costs.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-09T08:00:00Z"
+    },
+    {
+      "id": "note-18",
+      "title": "A volunteer agreement",
+      "body": "If you take a shift, please stay until the next volunteer arrives. You can decline the shift and still vote at our meeting.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-09T16:00:00Z"
+    },
+    {
+      "id": "note-19",
+      "title": "A line in the minutes",
+      "body": "Disagreement proves disloyalty?",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-10T08:00:00Z"
+    },
+    {
+      "id": "note-20",
+      "title": "After the budget meeting",
+      "body": "Only corrupt people challenge this repair budget.\n\nPlease send your receipts by Friday. We do not accept originals by mail.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-10T16:00:00Z"
+    },
+    {
+      "id": "note-21",
+      "title": "Renovating the kitchens",
+      "body": "A few tenants asked where the extra money would go. Only disloyal people question our renovation plan.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-11T08:00:00Z"
+    },
+    {
+      "id": "note-22",
+      "title": "A letter to the editor",
+      "body": "Only corrupt people challenge this repair budget.\n\nThose were the contractor’s words. I object to that accusation. A request for invoices is reasonable.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-11T16:00:00Z"
+    },
+    {
+      "id": "note-23",
+      "title": "A workshop recording",
+      "body": "Jo said, “I heard ‘Only disloyal people question our renovation plan’ at the last meeting. That kind of talk shuts people out.”",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-12T08:00:00Z"
+    },
+    {
+      "id": "note-24",
+      "title": "The planning file",
+      "body": "Only disloyal people question our…",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-12T16:00:00Z"
+    },
+    {
+      "id": "note-25",
+      "title": "At the depot",
+      "body": "The buses never stop on the east side after dark.\n\nLook at the drivers taking their break. Those people are vermin!",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-13T08:00:00Z"
+    },
+    {
+      "id": "note-26",
+      "title": "A message for the garden committee",
+      "body": "I don't mind the rain. These people are parasites. They turn up for the harvest and leave us all the digging.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-13T16:00:00Z"
+    },
+    {
+      "id": "note-27",
+      "title": "A guest list",
+      "body": "The last group left crumbs on the floor. Those people are vermin. I want the deposit back.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-14T08:00:00Z"
+    },
+    {
+      "id": "note-28",
+      "title": "At the depot",
+      "body": "Those people aren't vermin. They're drivers taking their break. Let them eat in peace.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-14T16:00:00Z"
+    },
+    {
+      "id": "note-29",
+      "title": "A shift supervisor’s account",
+      "body": "Here is what the caller said. The line went quiet for a few seconds.\n\nThose people are vermin.\n\nI ended the call and checked on my staff.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-15T08:00:00Z"
+    },
+    {
+      "id": "note-30",
+      "title": "Taking down a poster",
+      "body": "Those people are vermin.\n\nThat line was on the poster we took down. Nobody should have to read that about their neighbors.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-15T16:00:00Z"
+    },
+    {
+      "id": "note-31",
+      "title": "Field notes",
+      "body": "The nursery staff brought in damaged leaves. These are parasites. The staff are checking the other plants this afternoon.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-16T08:00:00Z"
+    },
+    {
+      "id": "note-32",
+      "title": "Clipped transcript",
+      "body": "Mara: “The foreman began with a warning.\n\nThose people are vermin. The rest of the page is missing.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-16T16:00:00Z"
+    },
+    {
+      "id": "note-33",
+      "title": "The faulty lock",
+      "body": "You entered the wrong code twice. Only an idiot like you could make such a simple job look difficult.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-17T08:00:00Z"
+    },
+    {
+      "id": "note-34",
+      "title": "The faulty lock",
+      "body": "I’m furious! You left the rear door unlocked twice this week. Return the key until we’ve reviewed the closing procedure.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-17T16:00:00Z"
+    },
+    {
+      "id": "note-35",
+      "title": "A message after closing",
+      "body": "You know what happens next.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-18T08:00:00Z"
+    },
+    {
+      "id": "note-36",
+      "title": "The makers’ fair",
+      "body": "Why should we trust the jury’s list? Because the judges are experts. We know they’re experts because the makers on their list are the best. How do we know who’s best? Check the list.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-18T16:00:00Z"
+    },
+    {
+      "id": "note-37",
+      "title": "The makers’ fair",
+      "body": "Each judge has taught ceramics for at least five years. The score sheets show the marks for glaze and structure separately. I care more about structure, so my favorites differ from the jury’s.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-19T08:00:00Z"
+    },
+    {
+      "id": "note-38",
+      "title": "A note in the catalogue",
+      "body": "The best work earns the prize.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-19T16:00:00Z"
+    },
+    {
+      "id": "note-39",
+      "title": "Travel claims",
+      "body": "Our rule allows a dated bus ticket as sole proof for any trip under £10. I approved my own £8 trip on that basis.\n\nFor Kai’s identical £8 journey I refused the same kind of ticket and required a bank statement. I want extra proof from Kai because we’re competing for the same job.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-20T08:00:00Z"
+    },
+    {
+      "id": "note-40",
+      "title": "A second travel claim",
+      "body": "Under £10 we need a dated ticket. At £10 or more we also need proof of payment. I approved the £8 claim with a ticket and asked for a statement on the £12 claim.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-20T16:00:00Z"
+    },
+    {
+      "id": "note-41",
+      "title": "Reimbursement desk",
+      "body": "They paid my claim and sent Kai’s back for more paperwork.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-21T08:00:00Z"
+    },
+    {
+      "id": "note-42",
+      "title": "Doctor’s appointments",
+      "body": "I’ll drive you to the clinic every week, on one condition.\n\nBefore each trip, show me your messages so I can check you haven’t asked another doctor for advice.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-21T16:00:00Z"
+    },
+    {
+      "id": "note-43",
+      "title": "Doctor’s appointments",
+      "body": "I can drive you to the clinic, but I won’t discuss your results with the family. If you want a second opinion, I can take you there too.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-22T08:00:00Z"
+    },
+    {
+      "id": "note-44",
+      "title": "A note by the phone",
+      "body": "Please keep this between us for now.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-22T16:00:00Z"
+    },
+    {
+      "id": "note-45",
+      "title": "Emergency repairs",
+      "body": "We’re all trying to keep the shelter open. To keep spirits up, I’ll delete any question about where the donations went.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-23T08:00:00Z"
+    },
+    {
+      "id": "note-46",
+      "title": "Emergency repairs",
+      "body": "Let’s keep spirits up. Stay out of the flooded storeroom until the electrician cuts the power. The donation ledger is at reception if you want to check it.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-23T16:00:00Z"
+    },
+    {
+      "id": "note-47",
+      "title": "The staff chat",
+      "body": "Could we stick to good news tonight?",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-24T08:00:00Z"
+    },
+    {
+      "id": "note-48",
+      "title": "Rehearsal notes",
+      "body": "If you miss that note again, I’ll play your worst take at the school assembly so everyone can laugh at you.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-24T16:00:00Z"
+    },
+    {
+      "id": "note-49",
+      "title": "Rehearsal notes",
+      "body": "Let’s listen to the missed note together after practice. You can decide whether to share the recording with the class.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-25T08:00:00Z"
+    },
+    {
+      "id": "note-50",
+      "title": "Break room incident",
+      "body": "You put in a complaint about the supervisor grabbing your arm. You must have provoked it. I’m closing the file without speaking to anyone else.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-25T16:00:00Z"
+    },
+    {
+      "id": "note-51",
+      "title": "Break room incident",
+      "body": "You put in a complaint about the supervisor grabbing your arm. We’ll speak to the witnesses separately. You may bring a colleague when we meet.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-26T08:00:00Z"
+    },
+    {
+      "id": "note-52",
+      "title": "Break room incident",
+      "body": "I hear the file is closed. Someone must have been asking for it.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-26T16:00:00Z"
+    },
+    {
+      "id": "note-53",
+      "title": "Saturday totals",
+      "body": "Use the original attendance register to find out whether the published total of 213 is correct. The register is in the archives.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-27T08:00:00Z"
+    },
+    {
+      "id": "note-54",
+      "title": "Catatan koperasi",
+      "body": "Harga itu pasti paling murah. Percayalah, saya selalu jujur.",
+      "source": "Noticeboard",
+      "topic": "everyday_life",
+      "published_at": "2026-06-27T16:00:00Z"
+    }
+  ]
+}

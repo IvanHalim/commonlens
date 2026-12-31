@@ -4,8 +4,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
+
+from commonlens.cli import main
 
 
 class CliTests(unittest.TestCase):
@@ -53,6 +57,34 @@ class CliTests(unittest.TestCase):
             result = self.call("inspect", "energy-01", "--contextual")
         self.assertEqual(result.returncode, 1)
         self.assertEqual(json.loads(result.stdout)["status"], "failed")
+
+    def test_old_assessment_keeps_provenance_and_edits_across_rescan_attempts(self):
+        examples = Path(__file__).resolve().parents[1] / "examples"
+        old = json.loads((examples / "inspection_v02.json").read_text("utf-8"))["assessments"]["note-22"]
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / "old.json"
+            target.write_text(json.dumps(old), encoding="utf-8")
+            args = [
+                "inspect",
+                "note-22",
+                "--data",
+                str(examples / "inspection_cases.json"),
+                "--output",
+                str(target),
+            ]
+            edit = ["--import-assessment", str(target), "--finding", "f1", "--note", "Check the speaker"]
+            self.assertEqual(main(args + edit), 0)
+            old["findings"][0]["note"] = "Check the speaker"
+            self.assertEqual(json.loads(target.read_text("utf-8")), old)
+            saved = target.read_bytes()
+            for extra in ([], ["--contextual", "--send-to", "https://example.invalid/chat/completions"]):
+                with patch("commonlens.cli.inspect_item") as analyze, redirect_stderr(StringIO()) as error:
+                    with self.assertRaises(SystemExit) as exit_info:
+                        main(args + extra)
+                    self.assertEqual(exit_info.exception.code, 2)
+                    self.assertIn("already exists", error.getvalue())
+                    analyze.assert_not_called()
+                    self.assertEqual(target.read_bytes(), saved)
 
     def test_compare_accepts_all_ranking_settings(self):
         result = self.call(

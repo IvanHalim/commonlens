@@ -40,6 +40,77 @@ class FeedCases(unittest.TestCase):
         self.assertEqual((m["unique_perspectives"], m["available_perspectives"]), (1, 1))
         self.assertEqual(m["selected"]["families"], {"River Desk": 3})
         self.assertNotIn("orchard", case["order"])
+        narrow_default = self.runs["narrow_default"]
+        self.assertEqual(narrow_default["metrics"]["shortfall"], 0)
+        self.assertEqual(narrow_default["metrics"]["eligible"], m["eligible"])
+        self.assertEqual(narrow_default["order"], case["reference"])
+        self.assertEqual(narrow_default["dataset_fingerprint"], case["dataset_fingerprint"])
+
+    def test_only_approval_weight_changes_in_sweep(self):
+        default = self.runs["default"]
+        for name, weight, rank in (
+            ("approval_0", 0, 3),
+            ("default", 0.10, 3),
+            ("approval_15", 0.15, 3),
+            ("approval_20", 0.20, None),
+            ("approval_100", 1, None),
+        ):
+            with self.subTest(name=name):
+                row = self.runs[name]
+                self.assertEqual(row["dataset_fingerprint"], self.data.fingerprint())
+                request = default["request"]
+                self.assertEqual(
+                    row["request"], {**request, "options": {**request["options"], "bridge_weight": weight}}
+                )
+                self.assertEqual(row["metrics"]["eligible"], default["metrics"]["eligible"])
+                self.assertEqual(row["evening_rank"], rank)
+                if rank is None:
+                    self.assertNotIn("evening", row["order"])
+                    self.assertEqual(row["metrics"]["selected"]["repeated"], 2)
+                else:
+                    self.assertEqual(row["order"][rank - 1], "evening")
+
+    def test_edits_reconstruct_each_input_and_identify_the_reference(self):
+        datasets = {"default": self.data}
+        for name, row in self.runs.items():
+            with self.subTest(name=name):
+                source = datasets[row["reference_run"]]
+                self.assertEqual(row["reference_fingerprint"], source.fingerprint())
+                self.assertEqual(row["reference"], self.runs[row["reference_run"]]["order"])
+                items = {item.id: item for item in source.items}
+                for key in row["removed_ids"]:
+                    del items[key]
+                for edit in row["label_changes"]:
+                    key, field = edit["id"], edit["field"]
+                    self.assertEqual(getattr(items[key], field), edit["before"])
+                    items[key] = replace(items[key], **{field: edit["after"]})
+                datasets[name] = replace(source, items=tuple(items.values()))
+                self.assertEqual(row["dataset_fingerprint"], datasets[name].fingerprint())
+
+    def test_missing_labels_cluster_and_extreme_inputs_can_change_exposure(self):
+        for name, field, keys, entry in (
+            (
+                "no_river_hostility",
+                "hostility",
+                {i.id for i in self.data.items if i.source == "River Post"},
+                "memo",
+            ),
+            (
+                "no_morning_quality",
+                "quality",
+                {i.id for i in self.data.items if i.viewpoint == "keep_mornings"},
+                "rumor",
+            ),
+        ):
+            row = self.runs[name]
+            self.assertEqual({edit["id"] for edit in row["label_changes"]}, keys)
+            self.assertEqual(row["metrics"]["eligible"]["missing"][field], len(keys))
+            self.assertEqual(row["metrics"]["selected"]["missing"][field], 1)
+            self.assertNotIn(entry, row["reference"])
+            self.assertEqual(row["order"][-1], entry)
+        self.assertEqual(self.runs["inflate_rumor"]["order"], self.runs["explore_90"]["order"])
+        self.assertNotIn("anger", self.runs["penalize_anger"]["order"])
+        self.assertIn("anger", self.runs["default"]["order"])
 
     def test_agreement_and_low_approval_do_not_disqualify(self):
         order = self.runs["default"]["order"]

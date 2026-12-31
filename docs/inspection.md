@@ -18,11 +18,17 @@ A missing source limits what this passage establishes. Evidence may exist elsewh
 
 ## Offline scope
 
-The deterministic English scan uses four case-insensitive sentence patterns in [inspection.py](../commonlens/inspection.py). Examples include “This is true because I am honest”, “Disagreement proves disloyalty”, “Only corrupt people question this plan” and “Those people are vermin”. A headline match is tentative because the body may describe or criticize that framing.
+The deterministic English [scanner](../commonlens/inspection.py) still uses four case-insensitive patterns. Examples include “This is true because I am honest”, “Disagreement proves disloyalty”, “Only corrupt people question this plan” and “Those people are vermin”. Analyzer v2 also recognizes contractions such as “That’s true because I’m honest!” A question can precede a direct assertion. A question mark ending the candidate or a bare line break before a continuation leaves its meaning uncertain.
 
-The scanner can abstain on quotation marks, simple attribution or negation cues anywhere in the item, unclear sentence boundaries or a match too long to quote. Without a complete match, five or fewer whitespace-separated body words count as insufficient context. These are conservative design choices. Implicit attribution, humor, informal wording and indirect pressure across paragraphs can defeat the rules. A completed scan with zero findings offers no general assurance. Both analyzers use the declared language (default `en`) without language detection. Other declared languages skip analysis. Code-switching has no established support.
+For each possible match the scanner checks the title, the matching paragraph and cues elsewhere in the full text.
 
-The [coverage table](coverage.md#inspection-coverage) records a miss on the choir renewal notice. Compare that scan with the [authored reading](../examples/roll.assessment.json), which connects evidence across two paragraphs.
+- Recognized attribution or repudiation can block a match anywhere, even after several sentences or in a later paragraph. In `note-22` the letter writer credits the opening accusation to a contractor and objects to it. The scanner abstains on the whole item.
+- Quotation or negation cues in the title or matching paragraph also trigger abstention. Even an unrelated “I don't mind the rain” in the same paragraph blocks the match in `note-26`.
+- Across a blank line, an ordinary negation or a closed, single-line double quotation of up to 200 characters can leave a match **tentative**. In `note-13` the treasurer's absence and a loyalty test occur in separate paragraphs. Check whether the paragraphs really are independent. Unresolved quotation marks still block the match. A headline finding is always tentative because the body may challenge it.
+
+Unclear boundaries or a match too long to quote can also prompt abstention. Without a complete match, five or fewer whitespace-separated body words count as insufficient context. The scan returns at most one example per pattern and three findings overall. Implicit attribution, humor, informal wording and indirect pressure across paragraphs can defeat the rules. A completed scan with zero findings offers no general assurance. Both analyzers use the declared language (default `en`) without language detection. Other declared languages skip analysis. Code-switching has no established support.
+
+The [coverage table](coverage.md#inspection-coverage) compares both scanners on the [noticeboard cases](../examples/inspection_cases.json) and records a miss on the original choir renewal notice. Compare that scan with the [authored reading](../examples/roll.assessment.json), which connects evidence across two paragraphs.
 
 ```bash
 python -m commonlens inspect roll --data examples/reasoning.json
@@ -42,12 +48,12 @@ python -m commonlens inspect energy-01 --import-assessment outputs/energy.json \
 
 Import the reviewed file on the same post. The browser and CLI accept one UTF-8 JSON object per file up to 500,000 bytes. The fields below are required and extra keys are rejected.
 
-The CLI writes JSON to standard output unless `--output` names a file. A successful scan or abstention exits with code 0. Failed, partial or skipped analyses return the assessment with exit code 1. Invalid requests and rejected imports exit with code 2. A configured provider preview prints its disclosure to standard error without producing a result file.
+The CLI writes JSON to standard output unless `--output` names a file. Choose a new file for each scan. To edit a finding's note or review in place, explicitly name the same file for `--import-assessment` and `--output`. A successful scan or abstention exits with code 0. Failed, partial or skipped analyses return the assessment with exit code 1. Invalid requests and rejected imports exit with code 2. A configured provider preview prints its disclosure to standard error without producing a result file.
 
 | Object | Fields and constraints |
 |---|---|
 | Assessment | Integer `schema_version` 1, software `version` string, `item_id`, `text_fingerprint`, `language`, `scope`, `status`, `verification` fixed to `not_assessed`, `limitations`, `provenance`, `findings` |
-| Provenance | `analyzer` is `offline`, `contextual` or `authored`. Include `analyzer_version` and `rubric_version` (string `"1"`). Use a public `model` ID and `prompt_version` for contextual output. Both fields are empty strings for other paths. Identify authored sources in the scope and version. |
+| Provenance | `analyzer` is `offline`, `contextual` or `authored`. CommonLens v0.3 records `analyzer_version` `"2"` and `rubric_version` `"1"`. Imports retain their original versions. Contextual output includes a public `model` ID and `prompt_version` `"1"`. Both fields are empty strings for other paths. Identify authored sources in the scope and version. |
 | Finding | Assessment-local unique string `id`, `category` from the rubric, `status` of `supported` or `tentative`, `explanation`, `limitations`, one to three `spans`, `review` of `unreviewed`, `accepted` or `disputed`, and `note` (empty string allowed). Each inherits the assessment’s item, fingerprint and provenance. |
 | Span | Integer `start` inclusive and `end` exclusive plus the exact `quote`. Multiple spans can connect separate paragraphs. |
 
@@ -63,7 +69,7 @@ An assessment contains at most three findings. Each limitations list has one to 
 | `failed` | Configuration, provider or output failure |
 | `partial` | Some model findings failed validation. The valid ones remain visible alongside the failure count. |
 
-Only completed and partial assessments can contain findings. Structural validation cannot authenticate an imported attribution or verify an interpretation. Changing the review or note preserves the original evidence and explanation. Export before rescanning or changing datasets. A new analysis replaces the current item’s result in the browser. Session data is held in memory and can be cleared in the drawer. Exports contain quotes and notes that may be private.
+Only completed and partial assessments can contain findings. Structural validation cannot authenticate an imported attribution or verify an interpretation. Changing the review or note preserves the original evidence and explanation. The browser asks before rescanning or replacing an assessment with a valid import. Cancel to keep the current result. Session data stays in memory until you clear it, reload or change datasets. Export first to keep a copy. Quotes and notes in exports may be private.
 
 ## Optional contextual adapter
 
@@ -82,4 +88,6 @@ python -m commonlens inspect energy-01 --contextual --send-to "$COMMONLENS_ENDPO
 
 The adapter sends the rubric and JSON instructions as a system message, the combined text as a JSON string field in a separate user message, the model ID and generation settings. Authentication uses an HTTP header. Profiles, ratings, reader notes, other items and URL metadata stay local. Links inside the title or body remain text. Use a trusted endpoint without provider-side tools and check its retention policy. CommonLens offers no tools or file access to the model, follows no redirects and never executes emitted instructions. Untrusted wording may still influence model answers.
 
-The endpoint must accept `response_format={"type":"json_object"}` and `max_tokens=1600`. The [versioned prompt and transport](../commonlens/provider.py) expect a completed Chat Completions choice containing JSON. The model supplies unique literal quotes. CommonLens locates their offsets, rejects missing or ambiguous matches and assigns IDs and review state locally. Refused, truncated and malformed responses are failures. There is one request per action, one in flight per process, no retries or cache, a 128 KiB request ceiling, a 64 KiB response ceiling and a 20-second socket timeout with an elapsed deadline for transmission and reading. System name resolution can take longer. Results may vary between requests. Integration tests use mocks. Live model quality remains unevaluated.
+The endpoint must accept `response_format={"type":"json_object"}` and `max_tokens=1600`. The [versioned prompt and transport](../commonlens/provider.py) expect a completed Chat Completions choice containing JSON. The model supplies unique literal quotes. CommonLens locates their offsets, rejects missing or ambiguous matches and assigns IDs and review state locally. Refused, truncated and malformed responses are failures. There is one request per item, one in flight per process, no retries or cache, a 128 KiB request ceiling, a 64 KiB response ceiling and a 20-second socket timeout with an elapsed deadline for transmission and reading. System name resolution can take longer. Results may vary between requests.
+
+The [optional batch evaluation](evaluation.md) uses this same adapter with a separate preview, an explicit destination and a request cap. Each request contains only the current item's text and the shared instructions and settings. Reference expectations and external judgments stay local. Integration tests use mocks. Live model quality remains unevaluated.

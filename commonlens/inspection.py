@@ -8,7 +8,7 @@ from . import __version__
 from .models import Item, fingerprint, item_text
 from .provider import PROMPT_VERSION, RUBRIC_VERSION, ProviderError, provider_info, request_analysis
 
-ANALYZER_VERSION = "1"
+ANALYZER_VERSION = "2"
 MAX_FINDINGS = 3
 _MAX_TEXT = 200 + 2 + 12_000
 _CATEGORIES = ("support", "choice", "treatment")
@@ -103,7 +103,7 @@ def validate_assessment(item: Item, data: dict) -> dict:
 _RULES = (
     (
         "support",
-        r"(?:this|that|it) is true because I am (?:honest|sincere)",
+        r"(?:this is|(?:that|it)(?: is|['’]s)) true because I(?: am|['’]m) (?:honest|sincere)",
         "The sentence offers the speaker’s sincerity as proof of a claim. Sincerity alone cannot establish truth.",
     ),
     (
@@ -122,10 +122,23 @@ _RULES = (
         "The sentence describes people as pests rather than criticizing particular conduct.",
     ),
 )
-_AMBIGUOUS = re.compile(
-    r"""["“”‘]|(?<!\w)'|\b(?:not|never|false|satire|sarcasm|said|wrote|reported|quoted?|condemn\w*|reject\w*)\b|n['’]t\b""",
+# A report can introduce a quotation several sentences earlier or credit it later.
+# Keep these vetoes across the entire text, including the title.
+_VOICE = re.compile(
+    r"\b(?:false|satire|sarcasm|said|says?|wrote|writes?|reported|quoted?|according to|"
+    r"condemn\w*|reject\w*|disavow\w*|object to|their words|the following|"
+    r"(?:that|this|those|these) (?:line|words|phrase|statement|accusation)|"
+    r"(?:those|these) (?:are|were) [^.!?\n]{0,70}\bwords|"
+    r"(?:that|this|it) (?:is|was) (?:wrong|untrue)|disagree with (?:that|this))\b|"
+    r"(?:\bnot|\bnever|n['’]t) (?:true|so|my words|what I|say|agree|believe|think|endorse|"
+    r"accept (?:that|this|such))\b",
     re.I,
 )
+_NEGATION = re.compile(r"\b(?:not|never)\b|n['’]t\b", re.I)
+_QUOTE = re.compile(r"""["“”‘]|(?<!\w)['’]|['’](?!\w)""")
+# Only a short, closed, single-line double quotation can be set aside elsewhere.
+_CLOSED = re.compile(r'"[^"“”\n]{1,200}"|“[^"“”\n]{1,200}”')
+_BREAK = re.compile(r"\n[ \t\r]*\n")
 _OFFLINE_LIMIT = (
     "English explicit patterns only. A miss cannot rule out indirect pressure or other reasoning gaps."
 )
@@ -146,16 +159,24 @@ def _finding(number, category, spans, explanation, status, limitations):
 
 def _offline(text: str, title_length: int) -> dict:
     observations = []
-    ambiguous = _AMBIGUOUS.search(text)
+    title = text[:title_length]
+    ambiguous = _VOICE.search(text) or _QUOTE.search(_CLOSED.sub("", text))
+    guarded = _NEGATION.search(text) or _QUOTE.search(text)
     for category, pattern, explanation in _RULES:
         for match in re.finditer(rf"\b{pattern}\b", text, re.I):
             start, end = match.span()
             before, after = text[:start].rstrip(), text[end:]
+            # Keep original offsets. Only relax a veto across a blank line, never
+            # across punctuation alone. A headline can frame the entire body.
+            paragraph = _BREAK.split(text[:start])[-1] + _BREAK.split(text[start:], maxsplit=1)[0]
+            local = title + "\n" + paragraph
             if (
                 ambiguous
+                or _NEGATION.search(local)
+                or _QUOTE.search(local)
                 or end - start > 500
-                or (start not in (0, title_length + 2) and not before.endswith((".", "!")))
-                or not re.match(r"(?:[.!](?:\s|$)|\n|$)", after)
+                or (start not in (0, title_length + 2) and not before.endswith((".", "!", "?")))
+                or (end != title_length and not re.match(r"(?:[.!](?:\s|$)|$)", after))
             ):
                 return {
                     "status": "insufficient_context",
@@ -172,10 +193,12 @@ def _offline(text: str, title_length: int) -> dict:
                     category,
                     [span],
                     explanation,
-                    "tentative" if in_title else "supported",
+                    "tentative" if in_title or guarded else "supported",
                     [
                         "This concerns the headline alone. The body may describe or criticize this framing."
                         if in_title
+                        else "A separate paragraph contains negation or a quote. Check whether it changes who is speaking or what they mean."
+                        if guarded
                         else "A literal reading only. Implicit quotation or satire may change the meaning."
                     ],
                 )

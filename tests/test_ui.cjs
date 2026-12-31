@@ -58,7 +58,7 @@ test("real engine feeds, controls, explanations, feedback, sweep and export", as
     if (path === "/api/bootstrap")
       data = {
         dataset,
-        version: "0.2.0",
+        version: "0.3.0",
         policies: {
           chronological: "Chronological",
           engagement: "Engagement proxy",
@@ -262,6 +262,7 @@ test("untrusted text, offline spans and explicit single-use model consent", asyn
     fields: ["title", "body"],
   };
   const modelRequests = [];
+  let scanned;
   w.fetch = async (path, options) => {
     if (path === "/api/inspect" && JSON.parse(options.body).contextual) {
       modelRequests.push(JSON.parse(options.body));
@@ -302,6 +303,7 @@ test("untrusted text, offline spans and explicit single-use model consent", asyn
               encoding: "utf8",
             }),
           );
+    if (path === "/api/inspect") scanned = structuredClone(data.assessment);
     return { ok: true, json: async () => data };
   };
   try {
@@ -331,6 +333,29 @@ test("untrusted text, offline spans and explicit single-use model consent", asyn
       "Disagreement proves disloyalty",
     );
     assert.equal(select("#inspection img"), null);
+    const note = select(".observation textarea");
+    note.value = "Check who said this.";
+    note.dispatchEvent(new w.Event("input"));
+    let prompts = 0;
+    w.confirm = () => {
+      prompts++;
+      return false;
+    };
+    select("#scan").click();
+    select("#consent").click();
+    select("#contextual").click();
+    assert.equal(prompts, 2);
+    assert.equal(modelRequests.length, 0);
+    assert.equal(select("#consent").checked, false);
+    // A valid import would drop the unsaved note. Declining keeps the current assessment.
+    const file = JSON.stringify(scanned);
+    Object.defineProperty(select("#sidecar"), "files", {
+      value: [{ size: file.length, text: async () => file }],
+    });
+    select("#sidecar").dispatchEvent(new w.Event("change"));
+    await until(() => prompts === 3, "import replacement confirmation missing");
+    assert.equal(select(".observation textarea").value, "Check who said this.");
+    w.confirm = () => true;
     select("#consent").click();
     select("#contextual").click();
     await until(

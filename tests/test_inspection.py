@@ -17,6 +17,55 @@ ITEM = replace(
 
 
 class InspectionTests(unittest.TestCase):
+    def test_negation_scope_and_speaker_survive_paragraph_breaks(self):
+        claim = "Disagreement proves disloyalty."
+        for body in (
+            "We don't meet on Mondays.\n\nThe vote is final. " + claim,
+            claim + "\r\n\r\nDelivery is not available on Fridays.",
+            "The sign reads “Staff only”.\n\nSupport my motion. " + claim,
+        ):
+            with self.subTest(body=body):
+                item = replace(ITEM, body=body)
+                (finding,) = inspect_item(item)["findings"]
+                self.assertEqual(finding["status"], "tentative")
+                (span,) = finding["spans"]
+                self.assertEqual(item_text(item)[span["start"] : span["end"]], claim[:-1])
+                self.assertIn("paragraph", finding["limitations"][0])
+        for body in (
+            "I don't agree.\n\n" + claim,
+            claim + "\n\nThat isn't true.",
+            "We don't meet on Mondays. " + claim,  # Same paragraph remains conservative.
+            "The chair said this at noon. Then there was a pause.\n\n" + claim,
+            claim + "\n\nThose were the director’s words, and I object to them.",
+            claim + "\n\nThat line was printed on a notice we removed.",
+            "The sign reads “Staff only.\n\n" + claim + "”",
+            "The transcript begins:\n\n“Listen to me.\n\n" + claim,
+        ):
+            with self.subTest(body=body):
+                result = inspect_item(replace(ITEM, body=body))
+                self.assertEqual(result["status"], "insufficient_context")
+                self.assertEqual(result["findings"], [])
+
+    def test_contractions_questions_and_continuations(self):
+        for phrase in ("That’s true because I’m honest", "This is true because I'm sincere"):
+            item = replace(ITEM, body=f"Can I deliver? {phrase}!")
+            (finding,) = inspect_item(item)["findings"]
+            self.assertEqual(finding["category"], "support")
+            self.assertEqual(finding["spans"][0]["quote"], phrase)
+            for body in (
+                f"Are you sure? {phrase}?",
+                f"She asked, “{phrase}?”",
+                f"{phrase}\nis a poor reason to trust an estimate.",
+                f"These are the words he wrote.\n\n{phrase}.",
+            ):
+                self.assertFalse(inspect_item(replace(ITEM, body=body))["findings"])
+        for body in (
+            "Disagreement doesn’t prove disloyalty. Bring any objections.",
+            "I’m honest about my doubts. Here are my measurements.",
+            "I'm not saying it's true because I'm honest.",
+        ):
+            self.assertFalse(inspect_item(replace(ITEM, body=body))["findings"])
+
     def test_direct_assertions_and_demo_headline(self):
         for body, category in (
             ("This is true because I am honest.", "support"),

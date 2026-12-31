@@ -1,6 +1,6 @@
 # From an offline lab to a human experiment
 
-This is a proposal for future evaluation, not a study already performed.
+This document proposes a future study. No participant study has been run.
 
 ## Distinguish the questions
 
@@ -29,7 +29,11 @@ Usefulness ratings in the app are convenience feedback. Participants choose what
 
 ## Studying inspection separately
 
-First build a fresh set of contrastive passages, keeping paraphrases and related templates together in each split. Have independent readers annotate evidence, attribution and context limits while blinded to the analyzer. Record disagreements and abstentions. Compare explicit patterns and a versioned model under the same rubric, reporting errors by language, case family and quotation context. The [current examples](coverage.md) only exercise development cases.
+The [current comparisons](coverage.md#inspection-coverage) use unreviewed synthetic references. The reserved families were opened after the scanner was frozen and are now known. Independent readers could still assess those items, but future changes informed by the results need fresh test families.
+
+For a new comparison, keep paraphrases and related templates together. Freeze split assignments before tuning. Have independent readers use the [rubric](inspection.md) to annotate evidence, speaker attribution and context limits while blinded to the analyzer and reference expectations. Record disagreements, uncertainty and the collection method. The [judgment import](evaluation.md) preserves separate readings. Establish who supplied them and how they worked independently before describing them as independent review.
+
+Compare explicit patterns and a versioned model on the same cases. Report errors by language, family and quotation context, separating missed concerns, flags on benign material, abstentions and failures. Ask blinded reviewers whether the quoted words support each interpretation and whether it fairly represents the speaker. A model comparison alone cannot answer those questions.
 
 Then hold the feed fixed and randomize access to optional inspection. Ask participants to explain the strongest objection, locate its evidence and distinguish a supported inference from an unsupported one on a new passage. Measure unwarranted distrust of benign material as a possible harm. Use blinded scoring and a delayed follow-up. Do not infer resistance to manipulation from agreement with an annotation.
 

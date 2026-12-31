@@ -18,6 +18,7 @@ RUBRIC_VERSION = "1"
 PROMPT_VERSION = "1"
 TIMEOUT = 20
 MAX_RESPONSE = 65_536
+GENERATION_SETTINGS = {"max_tokens": 1600, "response_format": {"type": "json_object"}}
 _slot = BoundedSemaphore(1)
 _FIELDS = ["title and body as one text", "rubric and JSON instructions", "model ID and generation settings"]
 _ENDPOINT = re.compile(r"https?://(?:[A-Za-z0-9.-]+|\[::1\])(?::[0-9]{1,5})?/(?:v1/)?chat/completions")
@@ -159,8 +160,7 @@ def request_analysis(text: str, consent: str | None, model: str) -> dict:
                 {"role": "system", "content": _PROMPT},
                 {"role": "user", "content": json.dumps({"text": text}, ensure_ascii=False)},
             ],
-            "max_tokens": 1600,
-            "response_format": {"type": "json_object"},
+            **GENERATION_SETTINGS,
         },
         ensure_ascii=False,
     ).encode()
@@ -172,13 +172,10 @@ def request_analysis(text: str, consent: str | None, model: str) -> dict:
         raw = _post(target, body, key)
         choice = json_loads(raw.decode("utf-8"))["choices"][0]
         message = choice["message"]
-        if (
-            choice["finish_reason"] != "stop"
-            or message.get("tool_calls")
-            or message.get("refusal")
-            or message.get("function_call")
-        ):
-            raise ProviderError("Provider response was incomplete or refused.")
+        if message.get("refusal") or choice["finish_reason"] == "content_filter":
+            raise ProviderError("Provider refused the request.")
+        if choice["finish_reason"] != "stop" or message.get("tool_calls") or message.get("function_call"):
+            raise ProviderError("Provider response was incomplete or requested a tool.")
         content = message["content"]
         if not isinstance(content, str):
             raise ProviderError("Invalid provider response.")
