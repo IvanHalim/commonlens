@@ -1,6 +1,6 @@
 # What changes in these examples?
 
-Run the [evaluation script](../scripts/evaluate_scenarios.py) from the checkout or work through [notebook 04](../notebooks/04_feed_and_inspection.ipynb).
+Use fresh output paths for each report. Run the [evaluation script](../scripts/evaluate_scenarios.py) from the checkout or work through [notebook 04](../notebooks/04_feed_and_inspection.ipynb).
 
 ```bash
 python scripts/evaluate_scenarios.py --output outputs/scenarios.json
@@ -43,6 +43,32 @@ All rows request four posts for the same reader, query and filters. Each changes
 The JSON `feed` rows link to their comparison row by `reference_run` and include both fingerprints, both orders, changed ranks, the rank of `evening` (null when absent), and eligible and selected missing counts. Apply `removed_ids` and `label_changes` to the referenced dataset to reconstruct each variation. No inspection result is used as a rating.
 
 ## Inspection coverage
+
+### Workshop letters
+
+Run the [supplied-material example](evaluation.md) or work through sections 9–11 of [notebook 04](../notebooks/04_feed_and_inspection.ipynb). These [20 complete fictional messages](../examples/reading_cases.json) and their [references](../examples/reading_manifest.json) are machine-authored. The writing pass knew the four supported patterns and prior v0.3 behavior. We fixed the wording, pairs and splits before scoring, then ran the historical v0.2 and v0.3 implementations and the current release. The v0.3 scanner, rubric and model prompt stayed unchanged. All published families are now exposed. Use new families for any later rule development.
+
+**Within the four explicit patterns**, the unchanged v0.3 scanner matched all six expected categories. It abstained on five of six benign counterparts. On the four reserved pairs, every benign counterpart produced an abstention. This limits what zero benign flags can tell us.
+
+| Group and implementation | Category detected | Benign flagged | Benign clear | Benign abstained | All abstentions | Exact spans |
+|---|---:|---:|---:|---:|---:|---:|
+| Explicit, v0.2 | 1/6 | 1/6 | 2/6 | 3/6 | 6/12 | 2/2 |
+| Explicit, v0.3 and v0.4 | 6/6 | 0/6 | 1/6 | 5/6 | 5/12 | 6/6 |
+| Explicit reserved subset, v0.2 | 1/4 | 1/4 | 1/4 | 2/4 | 4/8 | 2/2 |
+| Explicit reserved subset, v0.3 and v0.4 | 4/4 | 0/4 | 0/4 | 4/4 | 4/8 | 4/4 |
+| Broader relationships, each version | 0/4 | 0/4 | 4/4 | 0/4 | 0/8 | 0/0 |
+
+There were 0/20 failures and 0/20 partial results for each scanner run. The reserved rows are subsets. The ten pairs comprise six explicit families and four broader families. Two explicit pairs and one broader pair are development cases. Each question group includes distinct reserved families. Mechanisms such as sincerity offered as proof recur across splits, while an accusation and its attributed counterpart stay together.
+
+- In `clock-a`, a contraction and a separate paragraph with a quoted shelf label leave a tentative finding. The skeptical question in `clock-b` now produces an abstention. In `fund-b`, a later paragraph credits the opening accusation to the chair. The old flag becomes an abstention.
+- The offline scanner finished all eight broader cases with no findings. It misses access to a kiln conditional on deleting criticism, unequal receipt rules for equal claims, public humiliation and blame used to dismiss a safety complaint. Their counterparts describe safety limits, different evidence, accountability and a separate incident review. There are no spans to check for this group.
+- The [v0.2 file](../examples/reading_v02.json) contains actual saved scans. The contextual **group** is a set of passages. No live contextual model was run. The English results offer no estimate for mixed languages or ordinary reading collections.
+
+#### Comparing separate judgments
+
+The [fabricated review file](../examples/reading_reviews.json) exercises the importer with nine judgments on six unique texts. Fourteen items lack any review. The two fictional IDs disagree on treatment in `queue-a` and `sound-b`. None of these rows represents a human reviewer.
+
+Both scanner versions match 1/4 fabricated positive readings, flag 0/4 benign readings and match the category of 1/1 uncertain reading. Of the four benign judgments, three have a completed assessment with no finding on that question. Two of those three assessments are wholly empty. The remaining benign judgment received an abstention. In `queue-a`, the treatment finding leaves the support question clear. See [judgment semantics](evaluation.md#importing-judgments) for matched IDs, disagreement and per-reviewer counts. This example tests the comparison logic only.
 
 ### Noticeboard comparison
 

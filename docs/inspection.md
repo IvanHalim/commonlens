@@ -1,6 +1,6 @@
 # Inspecting one item
 
-Open **Inspect reasoning** on a post, then choose a local scan, import a JSON assessment or opt in to a configured provider. Inspection never changes eligibility, scores, order or label inputs. Reader reviews and notes have no training effect.
+Open **Inspect reasoning** on a post, then choose **Check explicit patterns** for a local English scan, import a JSON assessment or opt in to **Request model interpretation** from a configured provider. Inspection never changes eligibility, scores, order or label inputs. Reader reviews and notes have no training effect.
 
 ## Reading rubric v1
 
@@ -53,7 +53,7 @@ The CLI writes JSON to standard output unless `--output` names a file. Choose a 
 | Object | Fields and constraints |
 |---|---|
 | Assessment | Integer `schema_version` 1, software `version` string, `item_id`, `text_fingerprint`, `language`, `scope`, `status`, `verification` fixed to `not_assessed`, `limitations`, `provenance`, `findings` |
-| Provenance | `analyzer` is `offline`, `contextual` or `authored`. CommonLens v0.3 records `analyzer_version` `"2"` and `rubric_version` `"1"`. Imports retain their original versions. Contextual output includes a public `model` ID and `prompt_version` `"1"`. Both fields are empty strings for other paths. Identify authored sources in the scope and version. |
+| Provenance | `analyzer` is `offline`, `contextual` or `authored`. CommonLens v0.3 and v0.4 record `analyzer_version` `"2"` and `rubric_version` `"1"`. Imports retain their original versions. Contextual output includes a public `model` ID and `prompt_version` `"1"`. Both fields are empty strings for other paths. Identify authored sources in the scope and version. |
 | Finding | Assessment-local unique string `id`, `category` from the rubric, `status` of `supported` or `tentative`, `explanation`, `limitations`, one to three `spans`, `review` of `unreviewed`, `accepted` or `disputed`, and `note` (empty string allowed). Each inherits the assessment’s item, fingerprint and provenance. |
 | Span | Integer `start` inclusive and `end` exclusive plus the exact `quote`. Multiple spans can connect separate paragraphs. |
 
@@ -69,7 +69,7 @@ An assessment contains at most three findings. Each limitations list has one to 
 | `failed` | Configuration, provider or output failure |
 | `partial` | Some model findings failed validation. The valid ones remain visible alongside the failure count. |
 
-Only completed and partial assessments can contain findings. Structural validation cannot authenticate an imported attribution or verify an interpretation. Changing the review or note preserves the original evidence and explanation. The browser asks before rescanning or replacing an assessment with a valid import. Cancel to keep the current result. Session data stays in memory until you clear it, reload or change datasets. Export first to keep a copy. Quotes and notes in exports may be private.
+Only completed and partial assessments can contain findings. Structural validation cannot authenticate an imported attribution or verify an interpretation. Changing the review or note preserves the original evidence and explanation. The browser asks before rescanning or replacing an assessment with a valid import. Cancel to keep the current result. Adding a passage keeps existing assessments. Save a [session](data_contract.md#reading-session-v1) before reloading or changing collections to preserve the current assessment for each item, including hidden items. An individual assessment export contains only the selected post’s inspection. Quotes and notes in both files may be private. Reopening a session never restores consent.
 
 ## Optional contextual adapter
 

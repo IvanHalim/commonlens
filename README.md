@@ -4,7 +4,7 @@
 
 CommonLens helps readers explore relevant perspectives, understand how a feed was selected and examine language that may restrict judgment. You choose your interests and how much to explore. The app never infers a political identity.
 
-**Version 0.3 runs offline with Python 3.10+ and no runtime dependencies.** The demo offers five ranking policies, a shared baseline, optional reasoning inspection, JSON/CSV imports and four executable walkthroughs. All demo posts, sources, annotations and audience ratings are fictional. An optional model connection is off by default.
+**Version 0.4 runs offline with Python 3.10+ and no runtime dependencies.** The demo offers five ranking policies, a shared baseline, optional reasoning inspection, JSON/CSV imports and four executable walkthroughs. All demo posts, sources, annotations and audience ratings are fictional. An optional model connection is off by default.
 
 ## Run it
 
@@ -24,12 +24,22 @@ python -m commonlens serve --port 8766
 
 The server binds only to your own computer. It is a local development application, not a public hosting server. Core features work offline after extracting the project. Optional notebook, packaging and browser-test tools require separate installation.
 
+## Read your own collection
+
+1. On **Explore feeds**, choose **New collection** to start empty. For a bulk import, use **Import JSON or CSV** in feed settings. You can try the [Workshop letters](examples/reading_cases.json), a small fictional collection.
+2. Choose **Add passage**. Paste a title and text, supply the source name, publication date and topic, then confirm the first topic as a starting interest. You can include a source link and note what you omitted. Leave ratings and perspective judgments unknown.
+3. For a new topic, keep the current profile and filters or explicitly select equal interest in all topics. If the passage falls outside the feed, check the topic filters, relevance floor and feed length.
+4. Open **Inspect reasoning** and choose **Check explicit patterns**. Dispute a finding or add a note. A configured model offers a separate, optional interpretation.
+5. Choose **Save session** and check your downloads for `commonlens-session.json`. Use **Open session** to continue after closing the tab. The app validates the complete file and recalculates the feeds.
+
+**Keep session files private.** They contain all passages, settings, assessments and notes. Work stays in memory until you request an export. Usefulness ratings stay in this browser, associated with the original dataset fingerprint. [Session limits and format](docs/data_contract.md#reading-session-v1) explain what is restored.
+
 ## Try the feed
 
 1. Choose a profile, topics and query. Open **Why this feed?** to see which posts qualified and which perspectives, sources and repeated texts the feed contains. A shortage of relevant alternatives can limit what any policy shows.
 2. Adjust **Room for discovery** or **Hostility penalty**. Compare the second feed with default CommonLens to see which posts entered, moved or left. **Restore default ranking** keeps the same interests, filters, relevance floor and feed length. **Reset settings** starts over.
 3. Open **Why this post?** to inspect the terms the ranker actually used. Supplied evidence and hostility annotations can be incorrect or missing. The hostility penalty uses only that input. Anger and criticism of a policy have no separate penalty.
-4. Open **Inspect reasoning** on a post to read its full text, scan for explicit English patterns or import an assessment. You can disagree, add a note, export or clear the result. No inspection, review or note can affect selection.
+4. Open **Inspect reasoning** on a post to read its full text, choose **Check explicit patterns** for English text or import an assessment. You can disagree, add a note, export or clear the result. No inspection, review or note can affect selection.
 5. Under **Experiments**, compare the five policies, sweep exploration weights or export local usefulness ratings. Ratings stay in browser storage until cleared and never train a model.
 
 For a small worked example, import [the reading room](examples/reading_room.json) and choose **4 posts** under **Fine-tune the experiment**. A proposed evening trial has little approval from either fictional panel. Raise the approval weight to 100% and see whether the proposal stays visible. [The measured scenarios](docs/coverage.md) also show how repetition, missing labels and a strict source cap affect coverage.
@@ -46,7 +56,7 @@ Choose a new output file for each scan. The first example highlights a headline 
 
 The [rubric, JSON format and provider guide](docs/inspection.md) describe all three questions, review commands and limits. If you configure a compatible Chat Completions endpoint, the dialog or `inspect ITEM --contextual` previews the destination and fields. Only explicit opt-in sends the item's title and body, rubric, model ID and generation settings to that provider. Live model quality is unevaluated.
 
-Uploads and the latest inspection per item stay in the current session. The local server never writes uploaded datasets or results to disk. Export assessments before replacing them, changing datasets or reloading. Keep exports private if their passages, queries or notes are sensitive. Source links open external websites only when you follow them.
+Uploads and the latest inspection per item stay in the current session. The local server never writes uploaded datasets or results to disk. Save the session or export individual assessments before replacing them, changing datasets or reloading. Keep exports private if their passages, queries or notes are sensitive. Source links open external websites only when you follow them.
 
 ## Ranking methods
 
@@ -69,28 +79,39 @@ python -m commonlens compare --data examples/reading_room.json --k 4 --explorati
 python -m commonlens compare --topic housing --query "tenant access" --output outputs/housing.json
 python -m commonlens sweep --profile curious --output outputs/sweep.csv
 python -m commonlens simulate --rounds 30 --seed 42 --output outputs/simulation.json
-python scripts/evaluate_scenarios.py --output outputs/scenarios.json
+python scripts/evaluate_scenarios.py --output outputs/noticeboard-v04.json
 ```
 
 Comparison JSON includes the requested runs and a default CommonLens baseline on the **same eligible pool**. Each run includes metrics, selected posts, score terms, text fingerprints and `changes` relative to that baseline. A null rank means the post was absent from that selection. A score term alone cannot tell you how changing its weight would change the order.
 
-Keep the normalized dataset with your results. The dataset fingerprint identifies the input but cannot reconstruct it. [Sample outputs](examples/results/) use the demo defaults. The scenario script reproduces [the fixture measurements](docs/coverage.md) and includes the separate inspection provenance. Ranking is deterministic. Model responses can vary.
+Keep the normalized dataset with your results. The dataset fingerprint identifies the input but cannot reconstruct it. The unchanged [v0.3 sample outputs](examples/results/) use the demo defaults. Under the same runtime, v0.4 reproduces those rankings and measurements with its own version stamp. The scenario script reproduces [the fixture measurements](docs/coverage.md) and includes the separate inspection provenance. Ranking is deterministic. Model responses can vary.
 
 The simulation models reinforcement of topic interests under an explicitly specified click rule. It does not model political beliefs or predict what real people will do. Vary assumptions and seeds before interpreting a simulated difference.
 
-### Compare inspection versions
+### Compare inspection results
 
-The scenario command above runs 18 feed variations, the original 13 inspection examples and 54 new [synthetic passages](examples/inspection_cases.json). It prints a summary and saves the validated assessments, settings and per-family counts. The [reference judgments](examples/inspection_manifest.json) are machine-authored and unreviewed.
-
-On development cases the scanner found the expected category in 10 of 14 positives, up from 2. Two benign flags became abstentions. **Both versions missed all six positives in the reserved families.** See the [full counts and counterexamples](docs/coverage.md#inspection-coverage) before interpreting the changes.
-
-The [evaluation guide](docs/evaluation.md) explains how to check the v0.2 snapshot, import separate judgments and preview an optional model batch. With the [provider environment](docs/inspection.md#optional-contextual-adapter) configured, the following command shows the destination, model, fields and selected items without transmitting anything.
+The scenario command above reproduces the historical 54-passage noticeboard comparison and earlier regression cases. To use supplied material and replay saved assessments offline, try this example with a new output path.
 
 ```bash
-python scripts/evaluate_scenarios.py --contextual --split reserved --max-requests 5
+python scripts/evaluate_scenarios.py \
+  --corpus examples/reading_cases.json --manifest examples/reading_manifest.json \
+  --saved examples/reading_v02.json --reviews examples/reading_reviews.json \
+  --output outputs/reading-v04.json
 ```
 
-Only add `--send-to "$COMMONLENS_ENDPOINT" --output outputs/reserved-live.json` to authorize that batch. Use a fresh output path. No live or independently reviewed results are bundled.
+The 20 Workshop letters and their references are machine-authored. The nine reviewer judgments are **fabricated test cases**. The unchanged v0.3 scanner found 6/6 explicit concerns but abstained on 5/6 benign counterparts. It missed all four broader contextual concerns. [Coverage](docs/coverage.md#workshop-letters) explains the difference.
+
+For your own collection, pair the exported dataset with an [evaluation manifest](docs/evaluation.md#supplied-material). You can omit both `--saved` and `--reviews`. To replay assessments without spending more model requests, point `--saved` at a session, report or checkpoint. The [evaluation guide](docs/evaluation.md) explains the comparison rules and independent review requirements.
+
+With a [provider configured](docs/inspection.md#optional-contextual-adapter), preview an eight-item batch without transmitting passages.
+
+```bash
+python scripts/evaluate_scenarios.py \
+  --corpus examples/reading_cases.json --manifest examples/reading_manifest.json \
+  --group contextual --contextual --max-requests 8
+```
+
+After reviewing the destination and selection, add `--send-to "$COMMONLENS_ENDPOINT" --output outputs/letters-live.json` only to authorize that batch. Use a fresh path for each run. No live results or independent reviewer judgments are bundled.
 
 ## Use your own data
 
@@ -102,7 +123,7 @@ python -m commonlens serve --data examples/import_example.csv
 
 Or use **Import JSON or CSV** in the sidebar. On narrow screens, expand **Adjust feed settings** first.
 
-The browser accepts files up to 1.5 MB; the local API and CLI limit dataset/request size to 2 MB. All loaders limit a corpus to 1,000 posts. Inspection files have a separate 500 KB limit.
+Browser dataset imports accept up to 1.5 MB. Ordinary API requests and CLI datasets have a 2 MB limit. A collection holds up to 1,000 posts. Individual assessment imports accept up to 500 KB and sessions up to 5 MB, including a normalized collection of at most 1.5 MB.
 
 Required CSV columns:
 
@@ -150,7 +171,7 @@ Installing the package may download build tooling; the direct `python -m commonl
 | [01 — Data and relevance](notebooks/01_data_and_relevance.ipynb) | Provenance, topic-specific perspectives, TF-IDF, explicit interests, missing labels and imports |
 | [02 — Rankers and trade-offs](notebooks/02_rankers_and_tradeoffs.ipynb) | MMR, marginal score explanations, panel approval, exposure metrics, parameter sweeps and ablations |
 | [03 — Feedback loops and research design](notebooks/03_feedback_loops_and_research_design.ipynb) | Toy feedback dynamics, sensitivity to assumptions and seeds, invariants and the boundary between simulations and human evidence |
-| [04 — Feed and inspection](notebooks/04_feed_and_inspection.ipynb) | Approval weights, repetition, missing ratings, exact spans, disputes and a before/after evaluation of attribution and missed concerns |
+| [04 — Feed and inspection](notebooks/04_feed_and_inspection.ipynb) | Feed sensitivity, exact spans, saved sessions, paired scanner comparisons and conflicting review judgments |
 
 To run them interactively in the virtual environment:
 
@@ -219,6 +240,7 @@ For a real-world evaluation, use independently annotated data and independent ou
 | `commonlens/ranking.py` | Five policies and score explanations |
 | `commonlens/metrics.py`, `experiment.py` | Exposure measurements, comparisons and sweeps |
 | `commonlens/inspection.py`, `provider.py` | Validated assessments, offline scan and optional contextual request |
+| `commonlens/session.py` | Single-passage additions, validation and session reconstruction |
 | `commonlens/simulation.py` | Explicitly hypothetical topic-feedback model |
 | `commonlens/server.py`, `web/` | Local HTTP API and responsive browser interface |
 | `commonlens/cli.py` | Command-line experiments |
@@ -232,5 +254,5 @@ Collect independent relevance and interpretation judgments on held-out examples.
 
 Contributions should include falsifiable questions and reproducible comparisons. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**License:** code and documentation are MIT. The original synthetic corpus is dedicated under CC0-1.0; see [data licensing](docs/data_card.md). Imported material retains its own rights.
+Code and documentation use the MIT license. See [data licensing](docs/data_card.md) for the CC0 dedication of original synthetic fixtures. Imported material retains its own rights.
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-31
+
+- Added **New collection**, **Add passage**, **Save session** and **Open session** to Explore feeds. Sessions preserve settings, assessments and reader notes. The app validates them before replacement and recalculates rankings locally.
+- Renamed the offline action **Check explicit patterns** and labeled model interpretation separately. The five ranking policies, analyzer v2, rubric v1 and prompt v1 are unchanged.
+- Extended scenario evaluation to supplied corpora and manifests, replayable assessments and opt-in batches with interruption checkpoints. Use a fresh output path for each report.
+- Added per-question and per-reviewer counts, paired comparisons, missing coverage and disagreement details. Fabricated test judgments stay separate from synthetic references.
+- Added the [Workshop letters](docs/coverage.md#workshop-letters), extended notebook 04 and expanded Python, DOM and browser tests. Live model quality and independent interpretation quality remain unevaluated.
+
 ## 0.3.0 — 2026-12-31
 
 - Added 54 synthetic inspection cases, a family split, unreviewed reference judgments, a frozen v0.2 comparison and an optional import for separate reviewer judgments.

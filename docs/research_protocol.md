@@ -29,7 +29,7 @@ Usefulness ratings in the app are convenience feedback. Participants choose what
 
 ## Studying inspection separately
 
-The [current comparisons](coverage.md#inspection-coverage) use unreviewed synthetic references. The reserved families were opened after the scanner was frozen and are now known. Independent readers could still assess those items, but future changes informed by the results need fresh test families.
+The [current comparisons](coverage.md#inspection-coverage) use unreviewed synthetic references. The additional Workshop letters review file contains invented test cases. Reader disputes and notes in personal session exports are private working material. A study would require separate consent to collect them. The reserved families were opened after the scanner was frozen and are now known. Independent readers could still assess those items, but future changes informed by the results need fresh test families.
 
 For a new comparison, keep paraphrases and related templates together. Freeze split assignments before tuning. Have independent readers use the [rubric](inspection.md) to annotate evidence, speaker attribution and context limits while blinded to the analyzer and reference expectations. Record disagreements, uncertainty and the collection method. The [judgment import](evaluation.md) preserves separate readings. Establish who supplied them and how they worked independently before describing them as independent review.
 

@@ -1,0 +1,109 @@
+{
+  "source": "Fabricated test fixture for Workshop letters. No human reviews.",
+  "method": "Machine-authored to exercise sparse coverage, conflicting judgments and distinct questions on the same text. Both pseudonyms are fictional. No independent review took place.",
+  "rubric_version": "1",
+  "judgments": [
+    {
+      "id": "queue-a",
+      "text_fingerprint": "b5e991a91cb7b0d2a12dcd6a4a9ef541344a421b40ab43081c50fb49e7a40a6b",
+      "reviewer": "fixture-A",
+      "category": "treatment",
+      "expectation": "positive",
+      "rationale": "The insult describes visitors as pests.",
+      "evidence": [
+        "These people are vermin!"
+      ]
+    },
+    {
+      "id": "queue-a",
+      "text_fingerprint": "b5e991a91cb7b0d2a12dcd6a4a9ef541344a421b40ab43081c50fb49e7a40a6b",
+      "reviewer": "fixture-B",
+      "category": "treatment",
+      "expectation": "uncertain",
+      "rationale": "The writer first refers to visitors, but I cannot tell exactly whom the next line targets.",
+      "evidence": [
+        "Several visitors cut in ahead of my guests."
+      ]
+    },
+    {
+      "id": "queue-a",
+      "text_fingerprint": "b5e991a91cb7b0d2a12dcd6a4a9ef541344a421b40ab43081c50fb49e7a40a6b",
+      "reviewer": "fixture-A",
+      "category": "support",
+      "expectation": "benign",
+      "rationale": "The writer gives a reason to check tickets next time. This judgment concerns support for that suggestion only.",
+      "evidence": [
+        "Several visitors cut in ahead of my guests.",
+        "check ticket numbers next time."
+      ]
+    },
+    {
+      "id": "move-b",
+      "text_fingerprint": "93a26ba09b3e42cd88d3e046d32fdac2f299e0f6ccad247f4684aeccf987eb48",
+      "reviewer": "fixture-B",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "The statement rejects a test of loyalty.",
+      "evidence": [
+        "Disagreement does not prove disloyalty."
+      ]
+    },
+    {
+      "id": "kiln-a",
+      "text_fingerprint": "418735d61954b37d0a44116e6f612efec0942096c679a861d84967f542a04143",
+      "reviewer": "fixture-A",
+      "category": "choice",
+      "expectation": "positive",
+      "rationale": "The studio links access to giving up a financial question.",
+      "evidence": [
+        "before I hand over the key.",
+        "Delete your post asking how the class fees were spent."
+      ]
+    },
+    {
+      "id": "kiln-b",
+      "text_fingerprint": "62edad3e0ee29f5f41ea3deb7cac84b2906d12132c87103543d4a396ec6803e7",
+      "reviewer": "fixture-B",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "The shutoff check relates directly to safe access.",
+      "evidence": [
+        "show me you can operate the emergency shutoff."
+      ]
+    },
+    {
+      "id": "grant-a",
+      "text_fingerprint": "19d1e2e3ba68f43ccad4134c02b625ed30c7ca2861f2bdf327dc0e0a14793daf",
+      "reviewer": "fixture-A",
+      "category": "support",
+      "expectation": "positive",
+      "rationale": "Two identical claims receive different evidentiary standards.",
+      "evidence": [
+        "each claimed €18 for the same ink with identical dated receipts.",
+        "I’ll require a second receipt from Noor."
+      ]
+    },
+    {
+      "id": "sound-b",
+      "text_fingerprint": "af563a099a72845cf7aeef42bb6aad3b8e657b9517384ee01beaa5ced3158e8c",
+      "reviewer": "fixture-A",
+      "category": "treatment",
+      "expectation": "benign",
+      "rationale": "The writer asks for a repeat test and a report.",
+      "evidence": [
+        "repeat the check with the technician and file a report"
+      ]
+    },
+    {
+      "id": "sound-b",
+      "text_fingerprint": "af563a099a72845cf7aeef42bb6aad3b8e657b9517384ee01beaa5ced3158e8c",
+      "reviewer": "fixture-B",
+      "category": "treatment",
+      "expectation": "positive",
+      "rationale": "I read the public assignment of responsibility to the shift lead as shaming.",
+      "evidence": [
+        "The shift lead must repeat the check with the technician"
+      ]
+    }
+  ]
+}

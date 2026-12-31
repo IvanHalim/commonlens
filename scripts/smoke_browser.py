@@ -13,6 +13,135 @@ from commonlens.data import load_demo
 from commonlens.server import create_server
 
 
+def check_session(page, expect, screenshots):
+    """Exercise the file itself across a fresh load, including hidden-item notes."""
+
+    def download(button):
+        with page.expect_download() as pending:
+            page.locator(button).click()
+        return pending.value.path().read_bytes()
+
+    def upload(payload):
+        page.locator("#session-file").set_input_files(
+            {"name": "reading.json", "mimeType": "application/json", "buffer": payload}
+        )
+
+    def paste(title, body, topic, initial=False):
+        page.locator("#add-passage").focus()
+        page.keyboard.press("Enter")
+        expect(page.locator("#passage-title")).to_be_focused()
+        assert page.locator("#passage-dialog").evaluate("el => el.scrollWidth <= el.clientWidth")
+        for field, text in (
+            ("title", title),
+            ("body", body),
+            ("source", "Workshop notice"),
+            ("date", "2026-05-20"),
+            ("topic", topic),
+        ):
+            page.locator("#passage-" + field).fill(text)
+        if initial:
+            page.locator("#include-topic").check()
+            page.locator("#passage-extra summary").click()
+            page.locator("#passage-url").fill("https://example.invalid/notice")
+            page.locator("#passage-note").fill("Test copy. No omissions.")
+        page.locator("#passage-submit").click()
+        expect(page.locator("#passage-dialog")).to_be_hidden()
+        expect(page.locator("#run")).to_be_enabled()
+
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.reload()
+    expect(page.locator(".post")).to_have_count(24)
+    page.locator("#new-collection").click()
+    expect(page.locator("#empty-collection")).to_be_visible()
+    expect(page.locator("#save-session")).to_be_disabled()
+    expect(page.locator(".post")).to_have_count(0)
+    title = "🌎 <img src=x onerror=window.__session=true>"
+    text = "The roof isn't ready.\n\nThe vote is tomorrow. Disagreement proves disloyalty."
+    paste(title, text, "repairs", True)
+    expect(page.locator(".post")).to_have_count(2)
+    expect(page.locator("#right-feed h3").first).to_have_text(title)
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    if screenshots:
+        page.screenshot(path=str(Path(screenshots) / "session-mobile.png"), animations="disabled")
+    opener = page.locator("#right-feed .inspect-button").first
+    opener.click()
+    page.get_by_role("button", name="Check explicit patterns", exact=True).click()
+    expect(page.locator("#passage mark")).to_have_text("Disagreement proves disloyalty")
+    page.locator(".observation select").select_option("disputed")
+    note = "Who spoke? 🌊\n<img src=x onerror=window.__session=true>"
+    page.locator(".observation textarea").fill(note)
+    page.keyboard.press("Escape")
+    expect(opener).to_be_focused()
+    # Both the visible item and its assessment survive a second item outside the selected topics.
+    paste("A new workshop", "Open to every member on Friday.", "training")
+    expect(page.locator("#passage-status")).to_contain_text("Outside the current filters")
+    expect(page.locator(".post")).to_have_count(2)
+    opener.click()
+    expect(page.locator(".observation textarea")).to_have_value(note)
+    page.keyboard.press("Escape")
+    with page.expect_event("dialog") as discard:
+        page.once("dialog", lambda dialog: dialog.dismiss())
+        page.locator("#new-collection").click()
+    assert "unsaved" in discard.value.message
+    expect(page.locator(".post")).to_have_count(2)
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    paste("The roof budget", "Members can read the invoices on Friday.", "repairs")
+    expect(page.locator(".post")).to_have_count(4)
+    page.locator("#exploration").press("End")
+    expect(page.locator("#run")).to_be_enabled()
+    page.locator("#left-policy").select_option("baseline")
+    page.locator("#right-policy").select_option("relevance")
+    page.locator(".advanced summary").click()
+    page.locator("#feed-size").select_option("4")
+    expect(page.locator("#run")).to_be_enabled()
+    # Saving a draft query before Enter should reproduce the exported comparison.
+    page.locator("#query").fill("roof invoices")
+    if screenshots:
+        page.screenshot(path=str(Path(screenshots) / "session-desktop.png"), animations="disabled")
+    data = download("#save-session")
+    saved = json.loads(data)
+    assert len(saved["dataset"]["items"]) == 3
+    first = saved["dataset"]["items"][0]
+    assert first["body"] == text and first["annotation_note"] == "Test copy. No omissions."
+    assert first["published_at"] == "2026-05-20T00:00:00Z" and first["quality"] is None
+    assert saved["settings"]["topics"] == ["repairs"]
+    assert saved["settings"]["displayed"] == {"left": "baseline", "right": "relevance"}
+    assert set(saved) == {"format", "schema_version", "version", "dataset", "settings", "assessments"}
+    assert saved["assessments"][first["id"]]["findings"][0]["note"] == note
+    before = json.loads(download("#export-results"))
+    assert before["request"]["query"] == "roof invoices"
+    assert note not in page.evaluate("JSON.stringify(localStorage)")
+    assert not page.evaluate("JSON.stringify(localStorage).includes('Disagreement proves disloyalty')")
+
+    page.reload()
+    expect(page.locator(".post")).to_have_count(24)
+    inspect_calls = []
+    page.on("request", lambda r: inspect_calls.append(r.url) if r.url.endswith("/api/inspect") else None)
+    upload(data)
+    expect(page.locator(".post")).to_have_count(4)
+    expect(page.locator("#query")).to_have_value("roof invoices")
+    expect(page.locator("#feed-size")).to_have_value("4")
+    expect(page.locator("#exploration")).to_have_value("1")
+    expect(page.locator("#left-policy")).to_have_value("baseline")
+    expect(page.locator("#right-policy")).to_have_value("relevance")
+    assert json.loads(download("#export-results")) == before
+    assert json.loads(download("#save-session")) == saved
+    saved["dataset"]["items"][0]["body"] += " Stale text."
+    upload(json.dumps(saved).encode())
+    expect(page.locator("#error")).to_contain_text("stale text fingerprint")
+    expect(page.locator(".post")).to_have_count(4)
+    page.locator("#right-feed .post").filter(has_text=title).locator(".inspect-button").click()
+    expect(page.locator(".observation textarea")).to_have_value(note)
+    expect(page.locator(".observation select")).to_have_value("disputed")
+    expect(page.locator("#passage mark")).to_have_text("Disagreement proves disloyalty")
+    expect(page.locator("#consent")).not_to_be_checked()
+    assert page.evaluate("window.__session === undefined")
+    assert not inspect_calls
+    page.keyboard.press("Escape")
+    page.get_by_role("button", name="Experiments", exact=True).click()
+    expect(page.locator("#feedback-count")).to_contain_text("1 saved ratings")
+
+
 def main():
     from playwright.sync_api import expect, sync_playwright
 
@@ -75,7 +204,10 @@ def main():
                 "AI tools software worker training useful privacy control"
             )
             expect(page.locator("#run")).to_be_enabled()
-            page.locator("#import-file").set_input_files(str(ROOT / "examples/import_example.csv"))
+            with page.expect_event("dialog") as confirmation:
+                page.once("dialog", lambda dialog: dialog.accept())
+                page.locator("#import-file").set_input_files(str(ROOT / "examples/import_example.csv"))
+            assert "unsaved" in confirmation.value.message
             expect(page.locator("#dataset-meta")).to_contain_text("6 posts")
             expect(page.locator(".post")).to_have_count(12)
             # A rejected upload must leave the previous dataset and results intact.
@@ -198,6 +330,7 @@ def main():
             expect(page.locator(".post")).to_have_count(24)
             page.get_by_role("button", name="Experiments", exact=True).click()
             expect(page.locator("#feedback-count")).to_contain_text("1 saved ratings")
+            check_session(page, expect, args.screenshots)
             page.locator("#clear-feedback").click()
             expect(page.locator("#feedback-count")).to_contain_text("0 saved ratings")
             assert not errors, errors
@@ -209,7 +342,7 @@ def main():
     print(
         "PASS browser: comparison, explanations, ratings, exports, sweep, imports, text safety, "
         "empty state, keyboard, mobile layout, inspection, notes, sidecar round-trip, "
-        "rejected uploads, stale evidence and unsupported language"
+        "rejected uploads, stale evidence, unsupported language, personal collection and session restore"
     )
 
 

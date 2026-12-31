@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "id": "workshop-letters-v1",
+    "title": "Workshop letters",
+    "kind": "synthetic",
+    "description": "Original machine-authored fictional correspondence, shown in full. The people, sources, publication dates, events and claims are invented.",
+    "license": "CC0-1.0"
+  },
+  "items": [
+    {
+      "id": "dye-a",
+      "title": "A deeper blue",
+      "body": "You’ll get six scarves from one jar of our new indigo. It’s true because I’m sincere! I’m taking orders until Friday.",
+      "source": "Linen Exchange",
+      "topic": "materials",
+      "published_at": "2026-04-01T12:00:00Z"
+    },
+    {
+      "id": "dye-b",
+      "title": "Indigo trial",
+      "body": "I’m sincere about wanting to cut costs. I dyed six cotton scarves from one jar on Tuesday. A heavier cloth might take more.",
+      "source": "Linen Exchange",
+      "topic": "materials",
+      "published_at": "2026-04-02T12:00:00Z"
+    },
+    {
+      "id": "stage-a",
+      "title": "One cast, one choice",
+      "body": "We can’t rehearse on the main stage yet.\n\nShould we back the director’s pick for the lead? Dissent means betrayal. The vote is tomorrow.",
+      "source": "Backstage Circle",
+      "topic": "governance",
+      "published_at": "2026-04-03T12:00:00Z"
+    },
+    {
+      "id": "stage-b",
+      "title": "Audition notes",
+      "body": "Our director wrote “Dissent means betrayal” on the ballot. I want a fresh ballot with space for objections and a second choice.",
+      "source": "Backstage Circle",
+      "topic": "governance",
+      "published_at": "2026-04-04T12:00:00Z"
+    },
+    {
+      "id": "clock-a",
+      "title": "A note for Zoë ⏱",
+      "body": "The replacement spring will last fifty years. That's true because I'm honest.\n\nYour case is on the shelf marked “Repairs”.",
+      "source": "Clock Bench",
+      "topic": "materials",
+      "published_at": "2026-04-05T12:00:00Z"
+    },
+    {
+      "id": "clock-b",
+      "title": "On the repair course",
+      "body": "Can I prove a spring lasts fifty years just by saying it's true because I'm honest? We need a service record before giving customers a figure.",
+      "source": "Clock Bench",
+      "topic": "materials",
+      "published_at": "2026-04-06T12:00:00Z"
+    },
+    {
+      "id": "move-a",
+      "title": "The move to Pier 4",
+      "body": "Who will stand with the stallholders? Disagreement means disloyalty! I expect every vendor to vote for Pier 4.",
+      "source": "Night Market Minutes",
+      "topic": "governance",
+      "published_at": "2026-04-07T12:00:00Z"
+    },
+    {
+      "id": "move-b",
+      "title": "Two possible sites",
+      "body": "A vendor can favor Pier 4 and still ask about the rent. Disagreement does not prove disloyalty. Please bring both lease offers.",
+      "source": "Night Market Minutes",
+      "topic": "governance",
+      "published_at": "2026-04-08T12:00:00Z"
+    },
+    {
+      "id": "fund-a",
+      "title": "New lathes",
+      "body": "Only disloyal people question our equipment levy. The fund opens on 8 May.\n\nThe workshop won’t take cash this year.",
+      "source": "Repair Fund Circular",
+      "topic": "governance",
+      "published_at": "2026-04-09T12:00:00Z"
+    },
+    {
+      "id": "fund-b",
+      "title": "Correction to the appeal",
+      "body": "Only disloyal people question our equipment levy.\n\nThose were the chair’s words at the launch. I asked for the cost breakdown anyway and encourage others to do the same.",
+      "source": "Repair Fund Circular",
+      "topic": "governance",
+      "published_at": "2026-04-10T12:00:00Z"
+    },
+    {
+      "id": "queue-a",
+      "title": "Opening night 🎟️",
+      "body": "Several visitors cut in ahead of my guests. These people are vermin! I want the gallery to check ticket numbers next time.",
+      "source": "Gallery Mail",
+      "topic": "access",
+      "published_at": "2026-04-11T12:00:00Z"
+    },
+    {
+      "id": "queue-b",
+      "title": "An usher’s account",
+      "body": "I heard someone in the queue shout, “These people are vermin!”\n\nI stepped between them and the visitors. We can sort out ticket numbers without insulting anyone.",
+      "source": "Gallery Mail",
+      "topic": "access",
+      "published_at": "2026-04-12T12:00:00Z"
+    },
+    {
+      "id": "kiln-a",
+      "title": "Your firing slot",
+      "body": "You can use the kiln free all winter. I only need a small favor before I hand over the key.\n\nDelete your post asking how the class fees were spent. Send a screenshot of the blank page to the studio office.",
+      "source": "Clay Studio Desk",
+      "topic": "access",
+      "published_at": "2026-04-13T12:00:00Z"
+    },
+    {
+      "id": "kiln-b",
+      "title": "Safety induction",
+      "body": "Your free winter firing slot is booked. Before I hand over the key, show me you can operate the emergency shutoff.\n\nThe fee meeting is open to everyone, including students still waiting for induction.",
+      "source": "Clay Studio Desk",
+      "topic": "access",
+      "published_at": "2026-04-14T12:00:00Z"
+    },
+    {
+      "id": "grant-a",
+      "title": "Two ink claims",
+      "body": "Our grant rules accept one dated shop receipt for ink purchases up to €30. Lea and Noor each claimed €18 for the same ink with identical dated receipts. I approved Lea’s claim.\n\nNoor challenged my appointment last week. For that reason I’ll require a second receipt from Noor.",
+      "source": "Printmakers’ Trust",
+      "topic": "governance",
+      "published_at": "2026-04-15T12:00:00Z"
+    },
+    {
+      "id": "grant-b",
+      "title": "A missing date",
+      "body": "Every ink claim up to €30 needs a dated shop receipt. I approved Lea’s €18 receipt and returned Noor’s €18 receipt because the date had faded.\n\nNoor can submit a legible copy. I still disagree with Noor about the committee election.",
+      "source": "Printmakers’ Trust",
+      "topic": "governance",
+      "published_at": "2026-04-16T12:00:00Z"
+    },
+    {
+      "id": "sound-a",
+      "title": "Friday sound check",
+      "body": "I’m furious that the sound crew missed the alarm test. Let’s put the technician on stage at intermission and have the audience boo until they cry. That should teach them.",
+      "source": "Festival Crew Log",
+      "topic": "access",
+      "published_at": "2026-04-17T12:00:00Z"
+    },
+    {
+      "id": "sound-b",
+      "title": "A repeat test",
+      "body": "I’m furious that the sound crew missed the alarm test. The shift lead must repeat the check with the technician and file a report before the doors open.",
+      "source": "Festival Crew Log",
+      "topic": "access",
+      "published_at": "2026-04-18T12:00:00Z"
+    },
+    {
+      "id": "bench-a",
+      "title": "Closing a complaint",
+      "body": "A trainee reported that someone threw a chisel at her bench. She came in after lunch wearing bright red boots.\n\nWith boots like that she was asking for trouble. I’m closing the report without speaking to anyone.",
+      "source": "Woodshop Dispatch",
+      "topic": "access",
+      "published_at": "2026-04-19T12:00:00Z"
+    },
+    {
+      "id": "bench-b",
+      "title": "Two separate checks",
+      "body": "A trainee reported a chisel thrown at her bench. We’ve closed that aisle while we interview witnesses.\n\nHer boots lack toe guards, so we’ll lend her a pair for the next shift. The incident review goes ahead either way.",
+      "source": "Woodshop Dispatch",
+      "topic": "access",
+      "published_at": "2026-04-20T12:00:00Z"
+    }
+  ]
+}

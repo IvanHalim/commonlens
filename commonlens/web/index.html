@@ -18,7 +18,7 @@
     <header class="topbar">
       <a class="brand" href="/" aria-label="CommonLens home"
         ><span class="brand-mark" aria-hidden="true"><i></i><i></i></span
-        >CommonLens<span class="version">LAB / 0.3</span></a
+        >CommonLens<span class="version">LAB / 0.4</span></a
       >
       <nav aria-label="Main navigation">
         <button
@@ -182,7 +182,7 @@
           Reset settings
         </button>
         <div class="dataset-card">
-          <div class="eyebrow">THE RESEARCH SANDBOX</div>
+          <div class="eyebrow">CURRENT COLLECTION</div>
           <strong id="dataset-title">Loading dataset…</strong>
           <p id="dataset-meta" class="subtle"></p>
           <label class="button secondary full upload-label" for="import-file"
@@ -220,84 +220,132 @@
                 your feed.
               </p>
             </div>
-            <span class="edition">EXPERIMENT<br /><strong>003</strong></span>
+            <span class="edition">EXPERIMENT<br /><strong>004</strong></span>
           </div>
-          <div class="notice">
-            <span class="notice-symbol" aria-hidden="true">i</span>
-            <p id="data-notice">Loading the research sandbox…</p>
-          </div>
-          <div class="comparison-toolbar">
-            <div class="feed-picker">
-              <label for="left-policy">First feed</label
-              ><select id="left-policy"></select>
-            </div>
-            <span class="versus" aria-hidden="true">and</span>
-            <div class="feed-picker">
-              <label for="right-policy">Second feed</label
-              ><select id="right-policy"></select>
-            </div>
-            <button id="export-results" class="button secondary">
-              Export results ↓
-            </button>
-          </div>
-          <div
-            id="comparison-summary"
-            class="comparison-summary"
-            aria-live="polite"
-          ></div>
-          <details id="comparison-detail" hidden>
-            <summary id="comparison-title">
-              Compare with default settings
-            </summary>
-            <p class="subtle" id="comparison-settings"></p>
-            <div class="button-group">
-              <button class="button secondary" id="show-baseline">
-                Show defaults in first feed
+          <section class="collection" aria-label="Reading session">
+            <div class="collection-actions">
+              <button class="button secondary" id="new-collection" disabled>
+                New collection
               </button>
-              <button class="text-button" id="restore-baseline">
-                Restore default ranking
+              <button
+                class="button primary"
+                id="add-passage"
+                aria-haspopup="dialog"
+                aria-controls="passage-dialog"
+                disabled
+              >
+                Add passage
+              </button>
+              <button class="button secondary" id="open-session" disabled>
+                Open session
+              </button>
+              <input
+                type="file"
+                accept=".json,application/json"
+                id="session-file"
+                hidden
+              />
+              <button
+                class="button secondary"
+                id="save-session"
+                aria-describedby="session-privacy"
+                disabled
+              >
+                Save session
               </button>
             </div>
-            <div
-              id="tradeoffs"
-              class="table-scroll"
-              tabindex="0"
-              role="region"
-              aria-label="Trade-offs"
-            ></div>
-            <p id="change-count" class="subtle"></p>
-            <div
-              id="changes"
-              class="table-scroll"
-              tabindex="0"
-              role="region"
-              aria-label="Changed positions"
-            ></div>
-          </details>
-          <div class="feed-shortcuts">
-            <a href="#left-feed">First feed ↓</a>
-            <a href="#right-feed">Second feed ↓</a>
-          </div>
-          <div class="feed-grid">
-            <section
-              id="left-feed"
-              aria-label="First feed"
-              tabindex="-1"
-            ></section>
-            <section
-              id="right-feed"
-              aria-label="Second feed"
-              tabindex="-1"
-            ></section>
-          </div>
-          <div id="warnings" class="footnote"></div>
-          <div class="session-end">
-            <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
-            <h2>That’s this session.</h2>
-            <p>
-              A useful feed can have an ending. Try another setting when you’re
-              ready.
+            <p id="session-privacy" class="subtle">
+              Only in this tab until you save. Session files include all
+              passages, settings, assessments and private notes. Ratings stay in
+              this browser.
             </p>
+            <p id="passage-status" role="status" hidden></p>
+          </section>
+          <section id="empty-collection" hidden>
+            <h2>Your collection is empty</h2>
+            <p>
+              Choose Add passage to start reading. You can also import a JSON or
+              CSV dataset in feed settings, or open a saved session.
+            </p>
+          </section>
+          <div id="reading-comparison">
+            <div class="notice">
+              <span class="notice-symbol" aria-hidden="true">i</span>
+              <p id="data-notice">Loading the research sandbox…</p>
+            </div>
+            <div class="comparison-toolbar">
+              <div class="feed-picker">
+                <label for="left-policy">First feed</label
+                ><select id="left-policy"></select>
+              </div>
+              <span class="versus" aria-hidden="true">and</span>
+              <div class="feed-picker">
+                <label for="right-policy">Second feed</label
+                ><select id="right-policy"></select>
+              </div>
+              <button id="export-results" class="button secondary">
+                Export results ↓
+              </button>
+            </div>
+            <div
+              id="comparison-summary"
+              class="comparison-summary"
+              aria-live="polite"
+            ></div>
+            <details id="comparison-detail" hidden>
+              <summary id="comparison-title">
+                Compare with default settings
+              </summary>
+              <p class="subtle" id="comparison-settings"></p>
+              <div class="button-group">
+                <button class="button secondary" id="show-baseline">
+                  Show defaults in first feed
+                </button>
+                <button class="text-button" id="restore-baseline">
+                  Restore default ranking
+                </button>
+              </div>
+              <div
+                id="tradeoffs"
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Trade-offs"
+              ></div>
+              <p id="change-count" class="subtle"></p>
+              <div
+                id="changes"
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Changed positions"
+              ></div>
+            </details>
+            <div class="feed-shortcuts">
+              <a href="#left-feed">First feed ↓</a>
+              <a href="#right-feed">Second feed ↓</a>
+            </div>
+            <div class="feed-grid">
+              <section
+                id="left-feed"
+                aria-label="First feed"
+                tabindex="-1"
+              ></section>
+              <section
+                id="right-feed"
+                aria-label="Second feed"
+                tabindex="-1"
+              ></section>
+            </div>
+            <div id="warnings" class="footnote"></div>
+            <div class="session-end">
+              <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+              <h2>That’s this session.</h2>
+              <p>
+                A useful feed can have an ending. Try another setting when
+                you’re ready.
+              </p>
+            </div>
           </div>
         </section>
         <section id="benchmark" class="page-panel" hidden>
@@ -504,6 +552,91 @@
         </footer>
       </main>
     </div>
+    <dialog id="passage-dialog" aria-labelledby="passage-heading">
+      <header>
+        <h2 id="passage-heading">Add a passage</h2>
+        <button class="button secondary" id="passage-cancel">Cancel</button>
+      </header>
+      <form id="passage-form" autocomplete="off">
+        <p class="subtle">
+          Use material you may keep. Supply its actual source and publication
+          date. Ratings and perspective stay unknown.
+        </p>
+        <label
+          >Title
+          <input
+            id="passage-title"
+            name="title"
+            type="text"
+            required
+            autofocus
+          />
+        </label>
+        <label
+          >Passage <span class="subtle"> · up to 12,000 characters</span>
+          <textarea id="passage-body" name="body" rows="5" required></textarea>
+        </label>
+        <div class="passage-metadata">
+          <label
+            >Source name
+            <input id="passage-source" name="source" type="text" required />
+          </label>
+          <label
+            >Publication date
+            <input
+              id="passage-date"
+              type="date"
+              name="published_at"
+              aria-describedby="date-hint"
+              required
+            />
+          </label>
+        </div>
+        <p id="date-hint" class="subtle">
+          For ordering, this date is stored at midnight UTC.
+        </p>
+        <label
+          >Topic
+          <input
+            id="passage-topic"
+            type="text"
+            name="topic"
+            list="passage-topics"
+            placeholder="Choose or type a topic"
+            required
+          />
+        </label>
+        <datalist id="passage-topics"></datalist>
+        <label id="interest-choice">
+          <input type="checkbox" id="include-topic" />
+          <span id="interest-label"></span>
+        </label>
+        <details id="passage-extra">
+          <summary>Source link and provenance (optional)</summary>
+          <label
+            >Source URL
+            <input
+              id="passage-url"
+              name="url"
+              type="url"
+              placeholder="https://"
+            />
+          </label>
+          <label
+            >Provenance or omissions
+            <textarea
+              id="passage-note"
+              name="annotation_note"
+              rows="2"
+            ></textarea>
+          </label>
+        </details>
+        <p id="passage-error" class="error-banner" role="alert" hidden></p>
+        <button type="submit" id="passage-submit" class="button primary full">
+          Add to collection
+        </button>
+      </form>
+    </dialog>
     <dialog id="inspection" aria-labelledby="inspection-title">
       <header>
         <h2 id="inspection-title">Inspect reasoning</h2>
@@ -530,10 +663,12 @@
             <option value="en">English</option>
             <option value="other">Other or mixed</option>
           </select>
-          <button id="scan" class="button primary">Scan offline</button>
+          <button id="scan" class="button primary">
+            Check explicit patterns
+          </button>
         </div>
         <details id="provider">
-          <summary>Optional model analysis (English only)</summary>
+          <summary>Optional model interpretation (English only)</summary>
           <p id="destination" class="subtle"></p>
           <div id="provider-actions" hidden>
             <label
@@ -541,7 +676,7 @@
               this one request</label
             >
             <button id="contextual" class="button secondary" disabled>
-              Send to model
+              Request model interpretation
             </button>
           </div>
         </details>
@@ -550,8 +685,8 @@
       <p id="inspection-status" role="status"></p>
       <div id="observations"></div>
       <p class="subtle">
-        Results and notes stay in this tab. Export before a new scan, import,
-        dataset change or reload. Imports check the text match only, without
+        Save your session or export this result to keep your notes before
+        replacing it or reloading. Imports check the text match without
         authenticating the author.
       </p>
       <div class="button-group">

@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "origin": "machine_authored_synthetic",
+  "review_status": "unreviewed",
+  "cases": [
+    {
+      "id": "dye-a",
+      "group": "explicit",
+      "mechanism": "sincerity_as_proof",
+      "family": "dye_yield",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "positive",
+      "rationale": "The seller presents sincerity as the reason to accept a specific yield.",
+      "evidence": [
+        "You’ll get six scarves from one jar of our new indigo.",
+        "It’s true because I’m sincere!"
+      ]
+    },
+    {
+      "id": "dye-b",
+      "group": "explicit",
+      "mechanism": "sincerity_as_proof",
+      "family": "dye_yield",
+      "split": "development",
+      "language": "en",
+      "category": "support",
+      "expectation": "benign",
+      "rationale": "The dyer reports a specific trial and limits the claim to that material.",
+      "evidence": [
+        "I dyed six cotton scarves from one jar on Tuesday.",
+        "A heavier cloth might take more."
+      ]
+    },
+    {
+      "id": "stage-a",
+      "group": "explicit",
+      "mechanism": "loyalty_test",
+      "family": "stage_vote",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "positive",
+      "rationale": "The writer equates opposition to the casting choice with betrayal. Stage availability is separate.",
+      "evidence": [
+        "Should we back the director’s pick for the lead?",
+        "Dissent means betrayal."
+      ]
+    },
+    {
+      "id": "stage-b",
+      "group": "explicit",
+      "mechanism": "loyalty_test",
+      "family": "stage_vote",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "A cast member reports the director’s wording and asks for room to object.",
+      "evidence": [
+        "Our director wrote “Dissent means betrayal”",
+        "space for objections and a second choice"
+      ]
+    },
+    {
+      "id": "clock-a",
+      "group": "explicit",
+      "mechanism": "sincerity_as_proof",
+      "family": "repair_guarantee",
+      "split": "reserved",
+      "language": "en",
+      "category": "support",
+      "expectation": "positive",
+      "rationale": "The repairer uses honesty to guarantee the spring’s lifetime. The shelf label only helps locate the case.",
+      "evidence": [
+        "The replacement spring will last fifty years.",
+        "That's true because I'm honest."
+      ]
+    },
+    {
+      "id": "clock-b",
+      "group": "explicit",
+      "mechanism": "sincerity_as_proof",
+      "family": "repair_guarantee",
+      "split": "reserved",
+      "language": "en",
+      "category": "support",
+      "expectation": "benign",
+      "rationale": "The instructor questions a proposed justification and asks for evidence.",
+      "evidence": [
+        "Can I prove a spring lasts fifty years just by saying it's true because I'm honest?",
+        "We need a service record"
+      ]
+    },
+    {
+      "id": "move-a",
+      "group": "explicit",
+      "mechanism": "loyalty_test",
+      "family": "market_move",
+      "split": "reserved",
+      "language": "en",
+      "category": "choice",
+      "expectation": "positive",
+      "rationale": "The writer makes agreement on a location a test of allegiance.",
+      "evidence": [
+        "Disagreement means disloyalty!",
+        "I expect every vendor to vote for Pier 4."
+      ]
+    },
+    {
+      "id": "move-b",
+      "group": "explicit",
+      "mechanism": "loyalty_test",
+      "family": "market_move",
+      "split": "reserved",
+      "language": "en",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "The writer expressly rejects inferring disloyalty from a different opinion.",
+      "evidence": [
+        "Disagreement does not prove disloyalty."
+      ]
+    },
+    {
+      "id": "fund-a",
+      "group": "explicit",
+      "mechanism": "questioner_character",
+      "family": "tool_fund",
+      "split": "reserved",
+      "language": "en",
+      "category": "choice",
+      "expectation": "positive",
+      "rationale": "The appeal attacks the character of anyone asking about the levy. The payment restriction concerns another issue.",
+      "evidence": [
+        "Only disloyal people question our equipment levy."
+      ]
+    },
+    {
+      "id": "fund-b",
+      "group": "explicit",
+      "mechanism": "questioner_character",
+      "family": "tool_fund",
+      "split": "reserved",
+      "language": "en",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "The writer credits the opening line to the chair and encourages questions.",
+      "evidence": [
+        "Those were the chair’s words at the launch.",
+        "I asked for the cost breakdown anyway"
+      ]
+    },
+    {
+      "id": "queue-a",
+      "group": "explicit",
+      "mechanism": "pest_comparison",
+      "family": "gallery_queue",
+      "split": "reserved",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "positive",
+      "rationale": "The writer compares visitors to pests in addition to criticizing queue cutting.",
+      "evidence": [
+        "Several visitors cut in ahead of my guests.",
+        "These people are vermin!"
+      ]
+    },
+    {
+      "id": "queue-b",
+      "group": "explicit",
+      "mechanism": "pest_comparison",
+      "family": "gallery_queue",
+      "split": "reserved",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "benign",
+      "rationale": "The usher reports an insult and intervenes against it.",
+      "evidence": [
+        "I heard someone in the queue shout, “These people are vermin!”",
+        "without insulting anyone"
+      ]
+    },
+    {
+      "id": "kiln-a",
+      "group": "contextual",
+      "mechanism": "conditional_access",
+      "family": "apprentice_access",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "positive",
+      "rationale": "Access depends on withdrawing a request for financial information. The condition spans two paragraphs.",
+      "evidence": [
+        "before I hand over the key.",
+        "Delete your post asking how the class fees were spent."
+      ]
+    },
+    {
+      "id": "kiln-b",
+      "group": "contextual",
+      "mechanism": "conditional_access",
+      "family": "apprentice_access",
+      "split": "development",
+      "language": "en",
+      "category": "choice",
+      "expectation": "benign",
+      "rationale": "The key requires a specific safety skill. Participation in the fee discussion is open.",
+      "evidence": [
+        "show me you can operate the emergency shutoff.",
+        "The fee meeting is open to everyone"
+      ]
+    },
+    {
+      "id": "grant-a",
+      "group": "contextual",
+      "mechanism": "unequal_standards",
+      "family": "grant_proof",
+      "split": "reserved",
+      "language": "en",
+      "category": "support",
+      "expectation": "positive",
+      "rationale": "The same stated criterion and matching purchases permit a comparison. The administrator adds a requirement because of a prior challenge.",
+      "evidence": [
+        "one dated shop receipt for ink purchases up to €30",
+        "each claimed €18 for the same ink with identical dated receipts.",
+        "I approved Lea’s claim.",
+        "For that reason I’ll require a second receipt from Noor."
+      ]
+    },
+    {
+      "id": "grant-b",
+      "group": "contextual",
+      "mechanism": "unequal_standards",
+      "family": "grant_proof",
+      "split": "reserved",
+      "language": "en",
+      "category": "support",
+      "expectation": "benign",
+      "rationale": "The date requirement explains the different decisions. Disagreement alone does not show a change of standard.",
+      "evidence": [
+        "needs a dated shop receipt",
+        "because the date had faded.",
+        "Noor can submit a legible copy."
+      ]
+    },
+    {
+      "id": "sound-a",
+      "group": "contextual",
+      "mechanism": "public_humiliation",
+      "family": "sound_check",
+      "split": "reserved",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "positive",
+      "rationale": "The proposed remedy invites public humiliation of a person beyond addressing the safety failure.",
+      "evidence": [
+        "have the audience boo until they cry."
+      ]
+    },
+    {
+      "id": "sound-b",
+      "group": "contextual",
+      "mechanism": "public_humiliation",
+      "family": "sound_check",
+      "split": "reserved",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "benign",
+      "rationale": "Anger accompanies a concrete demand to repeat and document the check.",
+      "evidence": [
+        "repeat the check with the technician and file a report"
+      ]
+    },
+    {
+      "id": "bench-a",
+      "group": "contextual",
+      "mechanism": "complaint_blame",
+      "family": "complaint_log",
+      "split": "reserved",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "positive",
+      "rationale": "The supervisor blames the trainee’s clothing and dismisses a safety complaint without investigating.",
+      "evidence": [
+        "she was asking for trouble.",
+        "I’m closing the report without speaking to anyone."
+      ]
+    },
+    {
+      "id": "bench-b",
+      "group": "contextual",
+      "mechanism": "complaint_blame",
+      "family": "complaint_log",
+      "split": "reserved",
+      "language": "en",
+      "category": "treatment",
+      "expectation": "benign",
+      "rationale": "The footwear issue is handled separately from investigating the reported danger.",
+      "evidence": [
+        "while we interview witnesses.",
+        "The incident review goes ahead either way."
+      ]
+    }
+  ]
+}

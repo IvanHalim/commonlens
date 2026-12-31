@@ -27,6 +27,12 @@ if p['path']=='/api/sweep':
  r={'rows':sweep(d,b.get('profile_id'),b.get('k',12),o,b.get('query'),b.get('topics'))}
 elif p['path']=='/api/import':
  r={'dataset':(parse_csv(b['text']) if b['format']=='csv' else parse_dataset(b['dataset'])).to_dict()}
+elif p['path']=='/api/session':
+ from commonlens.session import session_request
+ r=session_request(b)
+elif p['path']=='/api/passage':
+ from commonlens.session import passage_request
+ r=passage_request(b)
 elif p['path']=='/api/inspect':
  from commonlens.server import inspect_request
  assert not b.get("contextual")
@@ -34,6 +40,44 @@ elif p['path']=='/api/inspect':
 else:
  r=compare(d,b.get('profile_id'),b.get('k',12),o,b.get('query'),b.get('topics'))
 print(json.dumps(r))`;
+
+const bootstrap = {
+  dataset,
+  version: "0.4.0",
+  policies: {
+    chronological: "Chronological",
+    engagement: "Engagement proxy",
+    relevance: "Relevance only",
+    diversity: "Text diversity (MMR)",
+    commonlens: "CommonLens",
+  },
+  defaults: {
+    exploration: 0.35,
+    evidence_weight: 0.15,
+    hostility_penalty: 0.25,
+    bridge_weight: 0.1,
+    relevance_floor: 0.05,
+    source_cap: 3,
+    min_ratings: 5,
+  },
+};
+
+const provider = {
+  ready: true,
+  destination: "https://example.invalid/chat/completions",
+  model: "test",
+  fields: ["title", "body"],
+};
+function execute(path, body) {
+  return JSON.parse(
+    execFileSync(python, ["-c", bridge], {
+      cwd: root,
+      input: JSON.stringify({ path, body }),
+      encoding: "utf8",
+      maxBuffer: 5_000_000,
+    }),
+  );
+}
 
 async function until(predicate, message) {
   for (let i = 0; i < 100; i++) {
@@ -54,37 +98,10 @@ test("real engine feeds, controls, explanations, feedback, sweep and export", as
   window.addEventListener("error", (event) => errors.push(event.message));
   window.structuredClone = structuredClone;
   window.fetch = async (path, options) => {
-    let data;
-    if (path === "/api/bootstrap")
-      data = {
-        dataset,
-        version: "0.3.0",
-        policies: {
-          chronological: "Chronological",
-          engagement: "Engagement proxy",
-          relevance: "Relevance only",
-          diversity: "Text diversity (MMR)",
-          commonlens: "CommonLens",
-        },
-        defaults: {
-          exploration: 0.35,
-          evidence_weight: 0.15,
-          hostility_penalty: 0.25,
-          bridge_weight: 0.1,
-          relevance_floor: 0.05,
-          source_cap: 3,
-          min_ratings: 5,
-        },
-      };
-    else
-      data = JSON.parse(
-        execFileSync(python, ["-c", bridge], {
-          cwd: root,
-          input: JSON.stringify({ path, body: JSON.parse(options.body) }),
-          encoding: "utf8",
-          maxBuffer: 5_000_000,
-        }),
-      );
+    const data =
+      path === "/api/bootstrap"
+        ? bootstrap
+        : execute(path, JSON.parse(options.body));
     return { ok: true, json: async () => data };
   };
   const downloads = [];
@@ -255,12 +272,6 @@ test("untrusted text, offline spans and explicit single-use model consent", asyn
     this.open = true;
   };
   w.HTMLElement.prototype.scrollIntoView = function () {};
-  const provider = {
-    ready: true,
-    destination: "https://example.invalid/chat/completions",
-    model: "test",
-    fields: ["title", "body"],
-  };
   const modelRequests = [];
   let scanned;
   w.fetch = async (path, options) => {
@@ -273,36 +284,8 @@ test("untrusted text, offline spans and explicit single-use model consent", asyn
     }
     const data =
       path === "/api/bootstrap"
-        ? {
-            dataset: malicious,
-            provider,
-            policies: {
-              chronological: "Chronological",
-              engagement: "Engagement proxy",
-              relevance: "Relevance only",
-              diversity: "Text diversity (MMR)",
-              commonlens: "CommonLens",
-            },
-            defaults: {
-              exploration: 0.35,
-              evidence_weight: 0.15,
-              hostility_penalty: 0.25,
-              bridge_weight: 0.1,
-              relevance_floor: 0.05,
-              source_cap: 3,
-              min_ratings: 5,
-            },
-          }
-        : JSON.parse(
-            execFileSync(python, ["-c", bridge], {
-              cwd: root,
-              input: JSON.stringify({
-                path,
-                body: { ...JSON.parse(options.body), dataset: malicious },
-              }),
-              encoding: "utf8",
-            }),
-          );
+        ? { ...bootstrap, dataset: malicious, provider }
+        : execute(path, { ...JSON.parse(options.body), dataset: malicious });
     if (path === "/api/inspect") scanned = structuredClone(data.assessment);
     return { ok: true, json: async () => data };
   };
@@ -369,6 +352,181 @@ test("untrusted text, offline spans and explicit single-use model consent", asyn
     assert.equal(select("#consent").checked, false);
     assert.equal(select("#contextual").disabled, true);
     assert.equal(w.__xss, undefined);
+  } finally {
+    w.close();
+  }
+});
+
+test("session restore ignores late results, preserves notes, clears consent and keeps ratings local", async () => {
+  const dom = new JSDOM(html, {
+    url: "http://127.0.0.1:8765",
+    runScripts: "outside-only",
+  });
+  const w = dom.window,
+    get = (css) => w.document.querySelector(css);
+  Object.assign(w, { structuredClone, TextDecoder, Blob });
+  w.HTMLElement.prototype.scrollIntoView = function () {};
+  w.HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  w.HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+    this.dispatchEvent(new w.Event("close"));
+  };
+  w.HTMLAnchorElement.prototype.click = function () {};
+  let download;
+  w.URL.createObjectURL = (file) => {
+    download = file;
+    return "blob:test";
+  };
+  w.URL.revokeObjectURL = () => {};
+  const item = {
+    ...dataset.items[0],
+    title: "🦊 <img src=x>",
+    body: "A story.\n\nDisagreement proves disloyalty.",
+  };
+  const collection = execute("/api/import", {
+    format: "json",
+    dataset: {
+      ...dataset,
+      items: [item],
+      profiles: [
+        { id: "reader", label: "Reader", interests: { [item.topic]: 1 } },
+      ],
+    },
+  }).dataset;
+  const inspections = [],
+    late = [];
+  let hold = false;
+  w.fetch = async (path, options) => {
+    if (path === "/api/bootstrap")
+      return {
+        ok: true,
+        json: async () => ({ ...bootstrap, provider, dataset: collection }),
+      };
+    const body = JSON.parse(options.body);
+    if (path === "/api/inspect") inspections.push(body);
+    const data = execute(
+      path,
+      path === "/api/session" ? body : { ...body, dataset: collection },
+    );
+    if (hold && path !== "/api/session")
+      await new Promise((resolve) => late.push(resolve));
+    return { ok: true, json: async () => data };
+  };
+  const open = (file) => {
+    const input = get("#session-file");
+    Object.defineProperty(input, "files", {
+      configurable: true,
+      value: [file],
+    });
+    input.dispatchEvent(new w.Event("change"));
+  };
+  try {
+    w.eval(source);
+    await until(() => get(".inspect-button"), "missing feed");
+    get(".rating-button").click();
+    const ratings = w.localStorage.getItem("commonlens.feedback.v1");
+    get(".inspect-button").click();
+    assert.equal(get("#scan").textContent.trim(), "Check explicit patterns");
+    get("#scan").click();
+    await until(() => get(".observation textarea"), "missing note");
+    const note = "Check 👀 </textarea><img src=x>\nNew paragraph";
+    get(".observation textarea").value = note;
+    get(".observation textarea").dispatchEvent(new w.Event("input"));
+    get("#consent").click();
+    get("#inspection-close").click();
+    // A failed download keeps unsaved-change protection active.
+    const createURL = w.URL.createObjectURL;
+    w.URL.createObjectURL = () => {
+      throw new Error("Download blocked");
+    };
+    get("#save-session").click();
+    await until(() => !get("#error").hidden, "missing save failure");
+    assert.match(get("#error").textContent, /Download blocked/);
+    let prompts = 0;
+    w.confirm = () => {
+      prompts++;
+      return false;
+    };
+    get("#new-collection").click();
+    assert.equal(prompts, 1);
+    assert.ok(get(".inspect-button"));
+    w.URL.createObjectURL = createURL;
+    get("#save-session").click();
+    await until(() => download, "missing session download");
+    const file = JSON.parse(await download.text());
+    assert.equal(file.assessments[item.id].findings[0].note, note);
+    assert.deepEqual(Object.keys(file).sort(), [
+      "assessments",
+      "dataset",
+      "format",
+      "schema_version",
+      "settings",
+      "version",
+    ]);
+    assert.doesNotMatch(
+      await download.text(),
+      /example\.invalid|consent|feedback/,
+    );
+    get("#query").value = "new draft";
+    open(new Blob([new Uint8Array([255])]));
+    await until(() => !get("#error").hidden, "missing UTF-8 failure");
+    open({ size: 5_000_001 });
+    assert.match(get("#error").textContent, /5 MB/);
+    assert.equal(prompts, 1);
+    open(download);
+    await until(() => prompts === 2, "missing replacement warning");
+    assert.equal(get("#query").value, "new draft");
+    w.confirm = () => true;
+    // Simulate a transport that still delivers obsolete results after abort.
+    hold = true;
+    get("#relevance_floor").value = "1";
+    get("#run").click();
+    get(".inspect-button").click();
+    get("#scan").click();
+    assert.equal(late.length, 2);
+    get("#inspection-close").click();
+    open(download);
+    await until(
+      () => get("#relevance_floor").value === "0.05",
+      "session load did not apply",
+    );
+    get(".inspect-button").click();
+    late.forEach((resolve) => resolve());
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(get(".post h3").textContent, item.title);
+    assert.equal(get(".observation textarea").value, note);
+    assert.equal(get("img"), null);
+    assert.equal(get("#consent").checked, false);
+    assert.equal(get("#contextual").disabled, true);
+    assert.deepEqual(
+      inspections.map((x) => x.contextual),
+      [false, false],
+    );
+    assert.equal(get(".rating-button").getAttribute("aria-pressed"), "true");
+    assert.equal(w.localStorage.getItem("commonlens.feedback.v1"), ratings);
+    assert.equal(w.localStorage.length, 1);
+
+    // Reopening the form must not revive an addition the reader canceled.
+    get("#inspection-close").click();
+    get("#add-passage").click();
+    get("#passage-title").value = "Canceled draft";
+    get("#passage-body").value = "Text from the canceled request.";
+    get("#passage-source").value = item.source;
+    get("#passage-date").value = "2026-12-31";
+    get("#passage-topic").value = item.topic;
+    get("#passage-submit").click();
+    assert.equal(late.length, 3);
+    get("#passage-cancel").click();
+    get("#add-passage").click();
+    get("#passage-title").value = "Current draft";
+    late.at(-1)();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(get("#passage-dialog").open, true);
+    assert.equal(get("#passage-submit").disabled, false);
+    assert.equal(get("#passage-title").value, "Current draft");
+    assert.match(get("#dataset-meta").textContent, /^1 post ·/);
   } finally {
     w.close();
   }

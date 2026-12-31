@@ -17,7 +17,7 @@ from commonlens.data import load_dataset
 from commonlens.experiment import compare, rank_changes
 from commonlens.inspection import inspect_item
 from commonlens.models import Options, item_text
-from scripts.inspection_evaluation import SPLITS, evaluate
+from scripts.inspection_evaluation import GROUPS, RUNS, SPLITS, evaluate, replace_checkpoint
 
 # Authored expectations, including a relationship beyond the offline scanner's scope.
 POSITIVES = {
@@ -158,7 +158,7 @@ def summary(result, stream):
             "all_abstentions",
             "failed",
             "partial",
-            "valid_spans",
+            "valid_spans" if "valid_spans" in counts else "benign_empty",
         )
         values = [f"{counts[field][0]}/{counts[field][1]}" for field in fields]
         print(f"{name:<18}" + "".join(f"{value:>8}" for value in values), file=stream)
@@ -175,36 +175,71 @@ def summary(result, stream):
     print("Run                  Match    Flag   Clear  Benign     All  Failed Partial   Spans", file=stream)
     row("Legacy fixtures", result["inspection"])
     evaluation = result["evaluation"]
+    mixed = len(evaluation.get("saved", {}).get("methods", [])) > 1
     details = []
     for key, title in (
         ("baseline", "v0.2 offline"),
-        ("offline", "v0.3 offline"),
+        ("offline", f"v{__version__} offline"),
+        ("saved", "Saved (mixed)" if mixed else "Saved"),
         ("contextual", "Contextual"),
     ):
         if key not in evaluation:
             continue
         run = evaluation[key]
         row(title, run)
-        for group in ("by_split", "by_category"):
-            for name, group_result in run[group].items():
+        for group in ("by_group", "by_split", "by_category"):
+            for name, group_result in run.get(group, {}).items():
                 row(f"  {name}", group_result)
         for field, label in (("missed", "Missed category"), ("flagged", "Benign flags")):
             if run[field]:
-                details.append(f"{title} · {label}  " + ", ".join(run[field]))
-        if run["excluded"] and (key != "offline" or run["excluded"] != evaluation["baseline"]["excluded"]):
+                details.append(f"{title} · {label}  " + json.dumps(run[field]))
+        if run["excluded"] and (
+            key != "offline" or run["excluded"] != evaluation.get("baseline", {}).get("excluded")
+        ):
             label = "Offline" if key == "baseline" else title
             for reason in sorted(set(run["excluded"].values())):
                 ids = [case_id for case_id, why in run["excluded"].items() if why == reason]
-                details.append(f"{label} · Excluded ({reason})  " + ", ".join(ids))
-    print(*details, sep="\n", file=stream)
+                details.append(f"{label} · Excluded ({reason})  " + json.dumps(ids))
+    if "paired_reference" in evaluation:
+        row("Offline matched", evaluation["paired_reference"]["offline"])
+    if details:
+        print(*details, sep="\n", file=stream)
     if "reviews" in evaluation:
-        print(f"Separate unverified judgments  {len(evaluation['reviews']['judgments'])}", file=stream)
+        review = evaluation["review_comparison"]
+        print(
+            f"Unverified judgments {review['judgments']} · distinct texts {review['unique_texts']} · "
+            f"disagreements {len(review['disagreements'])}",
+            file=stream,
+        )
+        print("Source as supplied", json.dumps(evaluation["reviews"]["source"]), file=stream)
+        print(
+            "Review counts apply per question. Empty counts wholly empty completed benign scans.", file=stream
+        )
+        print(
+            "Run                  Match    Flag   Clear  Benign     All  Failed Partial   Empty", file=stream
+        )
+        for key, run in review["runs"].items():
+            row(key, run)
+        if "paired" in review:
+            paired = review["paired"]
+            print(
+                f"Shared reviewed IDs {len(paired['ids'])} · unmatched {len(paired['unmatched_ids'])}",
+                file=stream,
+            )
+            if paired["unmatched_ids"]:
+                for key, run in paired["runs"].items():
+                    row(f"  Matched {key}", run)
     print("See JSON for family counts, case IDs, reference evidence and validated assessments.", file=stream)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", help="Optional JSON destination. Otherwise print to stdout.")
+    parser.add_argument("--output", type=Path, help="New JSON destination. Required for live checkpoints.")
+    parser.add_argument("--corpus", type=Path, help="Supplied dataset JSON or CSV. Pair with --manifest.")
+    parser.add_argument("--manifest", type=Path, help="Reference manifest for --corpus")
+    parser.add_argument("--group", choices=GROUPS, help="Select one evaluation group in a grouped manifest")
+    parser.add_argument("--saved", type=Path, help="Re-score saved assessments offline")
+    parser.add_argument("--saved-run", choices=RUNS, help="Run to extract from a previous scenario report")
     parser.add_argument(
         "--split", choices=("all", *SPLITS), default="all", help="Filter new inspection cases"
     )
@@ -224,11 +259,19 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
     try:
-        if args.output and args.send_to is not None and Path(args.output).exists():
-            raise ValueError("Choose a new --output file for each model batch. No requests sent.")
+        if args.send_to is not None and not args.output:
+            raise ValueError("Provide a new --output file to checkpoint this batch. No requests sent.")
+        if args.output and args.output.exists():
+            raise ValueError("Choose a new --output file to preserve prior work. No requests sent.")
         evaluation = evaluate(
             ROOT / "examples",
             args.split,
+            corpus=args.corpus,
+            manifest=args.manifest,
+            group=args.group,
+            saved=args.saved,
+            saved_run=args.saved_run,
+            checkpoint=args.output,
             reviews=args.reviews,
             contextual=args.contextual,
             max_requests=args.max_requests,
@@ -240,16 +283,27 @@ def main(argv=None):
         result = {
             "version": __version__,
             "python_version": python_version(),
-            "provenance": "Synthetic examples with authored expectations. Category matches and exact spans do not validate interpretations.",
+            "provenance": (
+                f"Reference manifest · {evaluation['manifest']['origin']} · unreviewed. "
+                "Category matches and exact spans do not validate interpretations."
+            ),
             "feed": feed_scenarios(load_dataset(ROOT / "examples/reading_room.json")),
             "inspection": inspection_scenarios(load_dataset(ROOT / "examples/reasoning.json")),
             "evaluation": evaluation,
         }
-        if args.output:
-            write_json(args.output, result, exclusive=live is not None)
+        if live:
+            replace_checkpoint(args.output, result)
+        elif args.output:
+            write_json(str(args.output), result, exclusive=True)
         else:
             print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
         summary(result, sys.stdout if args.output else sys.stderr)
+        if live and live["status"] == "interrupted":
+            print(
+                "Interrupted. Completed assessments are saved. Check excluded IDs before any further calls.",
+                file=sys.stderr,
+            )
+            return 130
         return int(bool(live and (live["counts"]["failed"][0] or live["counts"]["partial"][0])))
     except (OSError, ValueError, TypeError, KeyError, RecursionError) as exc:
         parser.error(str(exc))
