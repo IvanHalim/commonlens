@@ -25,7 +25,15 @@ Have reviewers evaluate source provenance and annotation rubrics before the stud
 
 Report the randomized comparison, effect estimates, uncertainty, attrition and missing outcomes. Account for repeated observations per participant and multiple comparisons. Do not treat every clicked post as an independent participant. Include relevance loss and the number of participants who stop reading.
 
-Usefulness ratings in the v0.1 app are convenience feedback: participants choose what to inspect, know the policy labels and can encounter a post more than once. Exported ratings are suitable for exploration and qualitative review, not causal claims.
+Usefulness ratings in the app are convenience feedback. Participants choose what to inspect, know the policy labels and can encounter a post more than once. Reviews of individual findings are similarly self-selected. Neither supplies independent labels or estimates of causal effects.
+
+## Studying inspection separately
+
+First build a fresh set of contrastive passages, keeping paraphrases and related templates together in each split. Have independent readers annotate evidence, attribution and context limits while blinded to the analyzer. Record disagreements and abstentions. Compare explicit patterns and a versioned model under the same rubric, reporting errors by language, case family and quotation context. The [current examples](coverage.md) only exercise development cases.
+
+Then hold the feed fixed and randomize access to optional inspection. Ask participants to explain the strongest objection, locate its evidence and distinguish a supported inference from an unsupported one on a new passage. Measure unwarranted distrust of benign material as a possible harm. Use blinded scoring and a delayed follow-up. Do not infer resistance to manipulation from agreement with an annotation.
+
+Exposure and short reading tasks cannot establish an echo chamber, reduced polarization or prevention of harmful radicalization. Those outcomes would need separate longitudinal designs, consent, independent outcome measures and safeguards. Avoid classifying participants by ideology or psychological risk.
 
 ## Failure modes to investigate
 

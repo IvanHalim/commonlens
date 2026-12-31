@@ -6,7 +6,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from .data import Dataset
-from .models import Item, Options, Profile, timestamp
+from .models import Item, Options, Profile, fingerprint, timestamp
 from .text import Tfidf, cosine
 
 POLICIES = {
@@ -39,6 +39,7 @@ class RankedItem:
     def to_dict(self, rank: int) -> dict:
         return {
             **self.item.to_dict(),
+            "text_fingerprint": fingerprint(self.item),
             "rank": rank,
             "score": self.score,
             "relevance": self.relevance,

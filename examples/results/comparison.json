@@ -1,5 +1,6 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "python_version": "3.12.16",
   "dataset": {
     "id": "commonlens-fictional-v1",
     "title": "The CommonLens sandbox",
@@ -13,10 +14,832 @@
     ]
   },
   "dataset_fingerprint": "8462e24822408328a89613003f5799f536759a2c2ba36935747c367be61ae561",
+  "baseline": {
+    "label": "Default CommonLens",
+    "metrics": {
+      "count": 12,
+      "candidate_count": 60,
+      "shortfall": 0,
+      "available_perspectives": 15,
+      "available_sources": 8,
+      "eligible": {
+        "count": 60,
+        "sources": {
+          "Civic Ledger": 5,
+          "Common Ground Review": 5,
+          "Field Notebook": 5,
+          "Local Dispatch": 5,
+          "Method Review": 5,
+          "Open Workshop": 10,
+          "Signal Daily": 15,
+          "Working Notes": 10
+        },
+        "families": {},
+        "perspectives": [
+          {
+            "topic": "ai_work",
+            "viewpoint": "adoption",
+            "count": 4
+          },
+          {
+            "topic": "ai_work",
+            "viewpoint": "conditional_adoption",
+            "count": 4
+          },
+          {
+            "topic": "ai_work",
+            "viewpoint": "worker_protection",
+            "count": 4
+          },
+          {
+            "topic": "digital_privacy",
+            "viewpoint": "privacy_first",
+            "count": 4
+          },
+          {
+            "topic": "digital_privacy",
+            "viewpoint": "useful_personalization",
+            "count": 4
+          },
+          {
+            "topic": "digital_privacy",
+            "viewpoint": "user_control",
+            "count": 4
+          },
+          {
+            "topic": "energy",
+            "viewpoint": "firm_supply",
+            "count": 4
+          },
+          {
+            "topic": "energy",
+            "viewpoint": "mixed_grid",
+            "count": 4
+          },
+          {
+            "topic": "energy",
+            "viewpoint": "renewable_first",
+            "count": 4
+          },
+          {
+            "topic": "housing",
+            "viewpoint": "build_more",
+            "count": 4
+          },
+          {
+            "topic": "housing",
+            "viewpoint": "combined_policy",
+            "count": 4
+          },
+          {
+            "topic": "housing",
+            "viewpoint": "tenant_protection",
+            "count": 4
+          },
+          {
+            "topic": "urban_mobility",
+            "viewpoint": "car_access",
+            "count": 4
+          },
+          {
+            "topic": "urban_mobility",
+            "viewpoint": "mixed_network",
+            "count": 4
+          },
+          {
+            "topic": "urban_mobility",
+            "viewpoint": "transit_first",
+            "count": 4
+          }
+        ],
+        "repeated": 0,
+        "duplicates": [],
+        "missing": {
+          "quality": 0,
+          "hostility": 0,
+          "viewpoint": 0,
+          "source_family": 60,
+          "ratings": 0
+        }
+      },
+      "selected": {
+        "count": 12,
+        "sources": {
+          "Civic Ledger": 1,
+          "Common Ground Review": 2,
+          "Field Notebook": 3,
+          "Local Dispatch": 1,
+          "Method Review": 2,
+          "Open Workshop": 1,
+          "Working Notes": 2
+        },
+        "families": {},
+        "perspectives": [
+          {
+            "topic": "ai_work",
+            "viewpoint": "conditional_adoption",
+            "count": 1
+          },
+          {
+            "topic": "ai_work",
+            "viewpoint": "worker_protection",
+            "count": 1
+          },
+          {
+            "topic": "digital_privacy",
+            "viewpoint": "privacy_first",
+            "count": 1
+          },
+          {
+            "topic": "digital_privacy",
+            "viewpoint": "useful_personalization",
+            "count": 1
+          },
+          {
+            "topic": "digital_privacy",
+            "viewpoint": "user_control",
+            "count": 1
+          },
+          {
+            "topic": "energy",
+            "viewpoint": "firm_supply",
+            "count": 1
+          },
+          {
+            "topic": "energy",
+            "viewpoint": "mixed_grid",
+            "count": 1
+          },
+          {
+            "topic": "housing",
+            "viewpoint": "combined_policy",
+            "count": 1
+          },
+          {
+            "topic": "housing",
+            "viewpoint": "tenant_protection",
+            "count": 1
+          },
+          {
+            "topic": "urban_mobility",
+            "viewpoint": "car_access",
+            "count": 1
+          },
+          {
+            "topic": "urban_mobility",
+            "viewpoint": "mixed_network",
+            "count": 1
+          },
+          {
+            "topic": "urban_mobility",
+            "viewpoint": "transit_first",
+            "count": 1
+          }
+        ],
+        "repeated": 0,
+        "duplicates": [],
+        "missing": {
+          "quality": 0,
+          "hostility": 0,
+          "viewpoint": 0,
+          "source_family": 12,
+          "ratings": 0
+        }
+      },
+      "mean_relevance": 0.5447307011454307,
+      "unique_sources": 7,
+      "source_hhi": 0.16666666666666666,
+      "source_evenness": 0.75,
+      "unique_topics": 5,
+      "unique_perspectives": 12,
+      "perspective_coverage": 0.8,
+      "perspective_annotation_coverage": 1.0,
+      "text_diversity": 0.9740780571304335,
+      "mean_quality": 0.8558333333333333,
+      "quality_annotation_coverage": 1.0,
+      "mean_hostility": 0.055,
+      "hostility_annotation_coverage": 1.0,
+      "mean_bridge_proxy": 0.6583333333333333,
+      "source_distribution": {
+        "Civic Ledger": 1,
+        "Common Ground Review": 2,
+        "Field Notebook": 3,
+        "Local Dispatch": 1,
+        "Method Review": 2,
+        "Open Workshop": 1,
+        "Working Notes": 2
+      },
+      "topic_distribution": {
+        "ai_work": 2,
+        "digital_privacy": 3,
+        "energy": 2,
+        "housing": 2,
+        "urban_mobility": 3
+      },
+      "perspective_distribution": {
+        "ai_work / conditional_adoption": 1,
+        "ai_work / worker_protection": 1,
+        "digital_privacy / privacy_first": 1,
+        "digital_privacy / useful_personalization": 1,
+        "digital_privacy / user_control": 1,
+        "energy / firm_supply": 1,
+        "energy / mixed_grid": 1,
+        "housing / combined_policy": 1,
+        "housing / tenant_protection": 1,
+        "urban_mobility / car_access": 1,
+        "urban_mobility / mixed_network": 1,
+        "urban_mobility / transit_first": 1
+      }
+    },
+    "items": [
+      {
+        "id": "energy-12",
+        "title": "A public ledger of energy trade-offs",
+        "body": "A review panel proposes publishing cost, reliability, emissions assumptions and uncertainty side by side. The panel would record minority judgments alongside its recommendation. Its process seeks a decision people can inspect without requiring unanimous agreement.",
+        "source": "Common Ground Review",
+        "topic": "energy",
+        "viewpoint": "mixed_grid",
+        "published_at": "2026-11-05T14:00:00Z",
+        "quality": 0.9,
+        "hostility": 0.02,
+        "engagement": 0.726,
+        "ratings": {
+          "panel_a": {
+            "mean": 0.82,
+            "count": 17
+          },
+          "panel_b": {
+            "mean": 0.74,
+            "count": 12
+          },
+          "panel_c": {
+            "mean": 0.78,
+            "count": 13
+          }
+        },
+        "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+        "url": "",
+        "text_fingerprint": "2d36f5993a1279d7e449e59901f777a38335d426db16f301b8f29e7ceb6fbdf6",
+        "rank": 1,
+        "score": 0.9720879280640008,
+        "relevance": 0.6432121970215398,
+        "components": {
+          "relevance": 0.41808792806400086,
+          "text_novelty": 0.175,
+          "source_novelty": 0.0875,
+          "perspective_novelty": 0.0875,
+          "evidence": 0.135,
+          "cross_audience": 0.074,
+          "hostility": -0.005
+        },
+        "explanations": [
+          "Declared relevance contributes 0.418.",
+          "Introduces a source not yet represented in this feed.",
+          "Introduces a supplied topic-specific perspective not yet represented.",
+          "Has supported approval across at least two supplied audience panels.",
+          "Evidence and hostility terms use supplied annotations, not automated fact checks."
+        ]
+      },
+      {
+        "id": "digital_privacy-06",
+        "title": "Let readers choose what the feed learns",
+        "body": "A recommender team proposes explicit topic preferences and optional feedback controls. It distinguishes a click from an endorsement and allows users to review the profile. The experiment asks whether readers feel that the resulting recommendations reflect their goals.",
+        "source": "Civic Ledger",
+        "topic": "digital_privacy",
+        "viewpoint": "user_control",
+        "published_at": "2026-11-03T13:00:00Z",
+        "quality": 0.88,
+        "hostility": 0.03,
+        "engagement": 0.838,
+        "ratings": {
+          "panel_a": {
+            "mean": 0.82,
+            "count": 17
+          },
+          "panel_b": {
+            "mean": 0.74,
+            "count": 12
+          },
+          "panel_c": {
+            "mean": 0.78,
+            "count": 13
+          }
+        },
+        "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+        "url": "",
+        "text_fingerprint": "65218c59ce6d3e55d1e5c659bbeb6208e2fc1e6f0ea148e197a929340f92e2c9",
+        "rank": 2,
+        "score": 0.9013116517632094,
+        "relevance": 0.5473885014392128,
+        "components": {
+          "relevance": 0.35580252593548833,
+          "text_novelty": 0.17200912582772104,
+          "source_novelty": 0.0875,
+          "perspective_novelty": 0.0875,
+          "evidence": 0.132,
+          "cross_audience": 0.074,
+          "hostility": -0.0075
+        },
+        "explanations": [
+          "Declared relevance contributes 0.356.",
+          "Introduces a source not yet represented in this feed.",
+          "Introduces a supplied topic-specific perspective not yet represented.",
+          "Has supported approval across at least two supplied audience panels.",
+          "Evidence and hostility terms use supplied annotations, not automated fact checks."
+        ]
+      },
+      {
+        "id": "urban_mobility-03",
+        "title": "Connect the first and last kilometre",
+        "body": "A planning workshop considers a route that combines walking, feeder buses and an accessible pickup area. Participants compare total door-to-door travel rather than speed on one segment. The proposal includes a survey of people who cannot comfortably walk far.",
+        "source": "Method Review",
+        "topic": "urban_mobility",
+        "viewpoint": "mixed_network",
+        "published_at": "2026-11-03T07:00:00Z",
+        "quality": 0.92,
+        "hostility": 0.04,
+        "engagement": 0.492,
+        "ratings": {
+          "panel_a": {
+            "mean": 0.82,
+            "count": 14
+          },
+          "panel_b": {
+            "mean": 0.74,
+            "count": 15
+          },
+          "panel_c": {
+            "mean": 0.78,
+            "count": 16
+          }
+        },
+        "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+        "url": "",
+        "text_fingerprint": "acb0a2be0626f44343740b20cf056be15e3f862fa165a52e085697ca78bc31f8",
+        "rank": 3,
+        "score": 0.8934162566151559,
+        "relevance": 0.5275384993907647,
+        "components": {
+          "relevance": 0.34290002460399704,
+          "text_novelty": 0.17351623201115884,
+          "source_novelty": 0.0875,
+          "perspective_novelty": 0.0875,
+          "evidence": 0.138,
+          "cross_audience": 0.074,
+          "hostility": -0.01
+        },
+        "explanations": [
+          "Declared relevance contributes 0.343.",
+          "Introduces a source not yet represented in this feed.",
+          "Introduces a supplied topic-specific perspective not yet represented.",
+          "Has supported approval across at least two supplied audience panels.",
+          "Evidence and hostility terms use supplied annotations, not automated fact checks."
+        ]
+      },
+      {
+        "id": "urban_mobility-08",
+        "title": "A parking plan for essential trips",
+        "body": "An accessibility group proposes permits for trips that cannot reasonably shift to transit. The plan asks for transparent eligibility and periodic review. It also supports improving transit so that dependence on a private vehicle is a choice for more people.",
+        "source": "Field Notebook",
+        "topic": "urban_mobility",
+        "viewpoint": "car_access",
+        "published_at": "2026-11-01T00:00:00Z",
+        "quality": 0.85,
+        "hostility": 0.08,
+        "engagement": 0.822,
+        "ratings": {
+          "panel_a": {
+            "mean": 0.78,
+            "count": 13
+          },
+          "panel_b": {
+            "mean": 0.82,
+            "count": 14
+          },
+          "panel_c": {
+            "mean": 0.74,
+            "count": 15
+          }
+        },
+        "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+        "url": "",
+        "text_fingerprint": "9b2b9cf32a7e8964c22c2c188592adbf66923a8d1970fdcdc964b25d9210a3fa",
+        "rank": 4,
+        "score": 0.8777843738622135,
+        "relevance": 0.5412869660356013,
+        "components": {
+          "relevance": 0.3518365279231409,
+          "text_novelty": 0.16944784593907258,
+          "source_novelty": 0.0875,
+          "perspective_novelty": 0.0875,
+          "evidence": 0.1275,
+          "cross_audience": 0.074,
+          "hostility": -0.02
+        },
+        "explanations": [
+          "Declared relevance contributes 0.352.",
+          "Introduces a source not yet represented in this feed.",
+          "Introduces a supplied topic-specific perspective not yet represented.",
+          "Has supported approval across at least two supplied audience panels.",
+          "Evidence and hostility terms use supplied annotations, not automated fact checks."
+        ]
+      },
+      {
+        "id": "digital_privacy-11",
+        "title": "Personalization people can inspect",
+        "body": "A designer proposes showing which declared interests contributed to a recommendation. The interface makes it possible to remove an interest and preview the change. The designer would evaluate whether the explanation is accurate and useful to readers.",
+        "source": "Working Notes",
+        "topic": "digital_privacy",
+        "viewpoint": "useful_personalization",
+        "published_at": "2026-11-01T06:00:00Z",
+        "quality": 0.84,
+        "hostility": 0.07,
+        "engagement": 0.638,
+        "ratings": {
+          "panel_a": {
+            "mean": 0.78,
+            "count": 16
+          },
+          "panel_b": {
+            "mean": 0.82,
+            "count": 17
+          },
+          "panel_c": {
+            "mean": 0.74,
+            "count": 12
+          }
+        },
+        "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+        "url": "",
+        "text_fingerprint": "8c04dfc5cc7f03770a05dae2dbd58f429fb11cf8fa9bce4062afc3e497b51830",
+        "rank": 5,
+        "score": 0.8643950877407881,
+        "relevance": 0.5360638517236056,
+        "components": {
+          "relevance": 0.34844150362034365,
+          "text_novelty": 0.15845358412044447,
+          "source_novelty": 0.0875,
+          "perspective_novelty": 0.0875,
+          "evidence": 0.126,
+          "cross_audience": 0.074,
+          "hostility": -0.0175
+        },
+        "explanations": [
+          "Declared relevance contributes 0.348.",
+          "Introduces a source not yet represented in this feed.",
+          "Introduces a supplied topic-specific perspective not yet represented.",
+          "Has supported approval across at least two supplied audience panels.",
+          "Evidence and hostility terms use supplied annotations, not automated fact checks."
+        ]
+      },
+      {
+        "id": "urban_mobility-10",
+        "title": "Count passengers as well as vehicles",
+        "body": "A transport volunteer proposes reporting the number of people moved by each street segment alongside vehicle counts. The argument invites public inspection of the counting method and recognizes that freight access requires a separate measure.",
+        "source": "Local Dispatch",
+        "topic": "urban_mobility",
+        "viewpoint": "transit_first",
+        "published_at": "2026-11-02T02:00:00Z",
+        "quality": 0.78,
+        "hostility": 0.06,
+        "engagement": 0.612,
+        "ratings": {
+          "panel_a": {
+            "mean": 0.88,
+            "count": 15
+          },
+          "panel_b": {
+            "mean": 0.25,
+            "count": 16
+          },
+          "panel_c": {
+            "mean": 0.3,
+            "count": 17
+          }
+        },
+        "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+        "url": "",
+        "text_fingerprint": "a00f57c1061feff03cd50eb00f16e1d99caccc6d059d7a7fdcf661e116886f76",
+        "rank": 6,
+        "score": 0.8205664333693481,
+        "relevance": 0.5464301783262165,
+        "components": {
+          "relevance": 0.3551796159120408,
+          "text_novelty": 0.16338681745730732,
+          "source_novelty": 0.0875,
+          "perspective_novelty": 0.0875,
+          "evidence": 0.11699999999999999,
+          "cross_audience": 0.025,
+          "hostility": -0.015
+        },
+        "explanations": [
+          "Declared relevance contributes 0.355.",
+          "Introduces a source not yet represented in this feed.",
+          "Introduces a supplied topic-specific perspective not yet represented.",
+          "Has supported approval across at least two supplied audience panels.",
+          "Evidence and hostility terms use supplied annotations, not automated fact checks."
+        ]
+      },
+      {
+        "id": "digital_privacy-04",
+        "title": "Collect less before securing more",
+        "body": "A privacy engineer proposes deleting fields that are unnecessary for a product's stated purpose. The review maps each remaining field to a function and a retention period. It treats data minimization as a practical design exercise.",
+        "source": "Open Workshop",
+        "topic": "digital_privacy",
+        "viewpoint": "privacy_first",
+        "published_at": "2026-11-02T11:00:00Z",
+        "quality": 0.74,
+        "hostility": 0.07,
+        "engagement": 0.668,
+        "ratings": {
+          "panel_a": {
+            "mean": 0.88,
+            "count": 15
+          },
+          "panel_b": {
+            "mean": 0.25,
+            "count": 16
+          },
+          "panel_c": {
+            "mean": 0.3,
+            "count": 17
+          }
+        },
+        "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+        "url": "",
+        "text_fingerprint": "262861789fd488a8a83e1c089ad42c96bd9986932b5862a340ce53a6b8a50887",
+        "rank": 7,
+        "score": 0.8175676387424606,
+        "relevance": 0.5512444524483865,
+        "components": {
+          "relevance": 0.3583088940914512,
+          "text_novelty": 0.16575874465100937,
+          "source_novelty": 0.0875,
+          "perspective_novelty": 0.0875,
+          "evidence": 0.111,
+          "cross_audience": 0.025,
+          "hostility": -0.0175
+        },
+        "explanations": [
+          "Declared relevance contributes 0.358.",
+          "Introduces a source not yet represented in this feed.",
+          "Introduces a supplied topic-specific perspective not yet represented.",
+          "Has supported approval across at least two supplied audience panels.",
+          "Evidence and hostility terms use supplied annotations, not automated fact checks."
+        ]
+      },
+      {
+        "id": "housing-12",
+        "title": "A neighborhood agreement with review dates",
+        "body": "Residents and a developer outline a hypothetical agreement on delivery dates, access, relocation assistance and complaint handling. Both sides would see the same progress record. The agreement leaves room to dispute whether the benefits justify the costs.",
+        "source": "Common Ground Review",
+        "topic": "housing",
+        "viewpoint": "combined_policy",
+        "published_at": "2026-11-04T09:00:00Z",
+        "quality": 0.9,
+        "hostility": 0.02,
+        "engagement": 0.724,
+        "ratings": {
+          "panel_a": {
+            "mean": 0.82,
+            "count": 17
+          },
+          "panel_b": {
+            "mean": 0.74,
+            "count": 12
+          },
+          "panel_c": {
+            "mean": 0.78,
+            "count": 13
+          }
+        },
+        "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+        "url": "",
+        "text_fingerprint": "c4e813001747b368ea8270e65b2045ec44bc419832ce97c59891c45829df1107",
+        "rank": 8,
+        "score": 0.799694899715396,
+        "relevance": 0.5414787835586942,
+        "components": {
+          "relevance": 0.3519612093131512,
+          "text_novelty": 0.15623369040224472,
+          "source_novelty": 0.0,
+          "perspective_novelty": 0.0875,
+          "evidence": 0.135,
+          "cross_audience": 0.074,
+          "hostility": -0.005
+        },
+        "explanations": [
+          "Declared relevance contributes 0.352.",
+          "Introduces a supplied topic-specific perspective not yet represented.",
+          "Has supported approval across at least two supplied audience panels.",
+          "Evidence and hostility terms use supplied annotations, not automated fact checks."
+        ]
+      },
+      {
+        "id": "ai_work-03",
+        "title": "Start with reversible tasks",
+        "body": "A research team proposes an AI writing pilot limited to drafts that a person reviews. Its plan records correction time, failure types and time saved against a manual workflow. Adoption would depend on the complete workload rather than a polished demonstration.",
+        "source": "Method Review",
+        "topic": "ai_work",
+        "viewpoint": "conditional_adoption",
+        "published_at": "2026-11-02T02:00:00Z",
+        "quality": 0.92,
+        "hostility": 0.04,
+        "engagement": 0.49,
+        "ratings": {
+          "panel_a": {
+            "mean": 0.82,
+            "count": 14
+          },
+          "panel_b": {
+            "mean": 0.74,
+            "count": 15
+          },
+          "panel_c": {
+            "mean": 0.78,
+            "count": 16
+          }
+        },
+        "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+        "url": "",
+        "text_fingerprint": "7d62bde01535299d5c2ee489e9aacf8e564c9a8f90d42989771f715d26ce79df",
+        "rank": 9,
+        "score": 0.7970077822685576,
+        "relevance": 0.52,
+        "components": {
+          "relevance": 0.338,
+          "text_novelty": 0.16950778226855764,
+          "source_novelty": 0.0,
+          "perspective_novelty": 0.0875,
+          "evidence": 0.138,
+          "cross_audience": 0.074,
+          "hostility": -0.01
+        },
+        "explanations": [
+          "Declared relevance contributes 0.338.",
+          "Introduces a supplied topic-specific perspective not yet represented.",
+          "Has supported approval across at least two supplied audience panels.",
+          "Evidence and hostility terms use supplied annotations, not automated fact checks."
+        ]
+      },
+      {
+        "id": "housing-08",
+        "title": "A lease people can understand",
+        "body": "A tenant adviser proposes a plain-language lease summary showing fees, repair duties and notice periods. The intervention addresses information asymmetry without claiming to solve housing scarcity. A trial would measure comprehension and unresolved disputes.",
+        "source": "Field Notebook",
+        "topic": "housing",
+        "viewpoint": "tenant_protection",
+        "published_at": "2026-11-02T05:00:00Z",
+        "quality": 0.85,
+        "hostility": 0.08,
+        "engagement": 0.824,
+        "ratings": {
+          "panel_a": {
+            "mean": 0.78,
+            "count": 13
+          },
+          "panel_b": {
+            "mean": 0.82,
+            "count": 14
+          },
+          "panel_c": {
+            "mean": 0.74,
+            "count": 15
+          }
+        },
+        "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+        "url": "",
+        "text_fingerprint": "4a376297bd355ccf0995d20a535c4651154196a5cb40a28a0f0cf041ad5a9216",
+        "rank": 10,
+        "score": 0.7796847245837097,
+        "relevance": 0.5339662631612041,
+        "components": {
+          "relevance": 0.34707807105478267,
+          "text_novelty": 0.16360665352892712,
+          "source_novelty": 0.0,
+          "perspective_novelty": 0.0875,
+          "evidence": 0.1275,
+          "cross_audience": 0.074,
+          "hostility": -0.02
+        },
+        "explanations": [
+          "Declared relevance contributes 0.347.",
+          "Introduces a supplied topic-specific perspective not yet represented.",
+          "Has supported approval across at least two supplied audience panels.",
+          "Evidence and hostility terms use supplied annotations, not automated fact checks."
+        ]
+      },
+      {
+        "id": "ai_work-08",
+        "title": "Reskilling needs paid time",
+        "body": "A fictional employee survey proposal asks whether training is accessible during paid hours and whether people can use the new skills in their actual roles. Its author argues that announcing a course alone does not establish that workers benefit.",
+        "source": "Field Notebook",
+        "topic": "ai_work",
+        "viewpoint": "worker_protection",
+        "published_at": "2026-11-04T19:00:00Z",
+        "quality": 0.85,
+        "hostility": 0.08,
+        "engagement": 0.82,
+        "ratings": {
+          "panel_a": {
+            "mean": 0.78,
+            "count": 13
+          },
+          "panel_b": {
+            "mean": 0.82,
+            "count": 14
+          },
+          "panel_c": {
+            "mean": 0.74,
+            "count": 15
+          }
+        },
+        "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+        "url": "",
+        "text_fingerprint": "3075919c080aa7f95e4a816380b970a525b5e6c7531f2c9b05e60c771b529ccc",
+        "rank": 11,
+        "score": 0.7747876274988713,
+        "relevance": 0.5281587206399416,
+        "components": {
+          "relevance": 0.3433031684159621,
+          "text_novelty": 0.16248445908290923,
+          "source_novelty": 0.0,
+          "perspective_novelty": 0.0875,
+          "evidence": 0.1275,
+          "cross_audience": 0.074,
+          "hostility": -0.02
+        },
+        "explanations": [
+          "Declared relevance contributes 0.343.",
+          "Introduces a supplied topic-specific perspective not yet represented.",
+          "Has supported approval across at least two supplied audience panels.",
+          "Evidence and hostility terms use supplied annotations, not automated fact checks."
+        ]
+      },
+      {
+        "id": "energy-11",
+        "title": "Price a reliable service explicitly",
+        "body": "An engineer proposes stating the reliability requirement before comparing procurement options. The argument includes reserve needs and the cost of interruptions. Readers are invited to challenge both the requirement and the assumptions used to meet it.",
+        "source": "Working Notes",
+        "topic": "energy",
+        "viewpoint": "firm_supply",
+        "published_at": "2026-11-05T01:00:00Z",
+        "quality": 0.84,
+        "hostility": 0.07,
+        "engagement": 0.636,
+        "ratings": {
+          "panel_a": {
+            "mean": 0.78,
+            "count": 16
+          },
+          "panel_b": {
+            "mean": 0.82,
+            "count": 17
+          },
+          "panel_c": {
+            "mean": 0.74,
+            "count": 12
+          }
+        },
+        "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
+        "url": "",
+        "text_fingerprint": "1da7607b6c7676ec9fd40bb335c01344c505d4e01faa096ed56fa59561feb30f",
+        "rank": 12,
+        "score": 0.7687901372828086,
+        "relevance": 0.52,
+        "components": {
+          "relevance": 0.338,
+          "text_novelty": 0.16079013728280864,
+          "source_novelty": 0.0,
+          "perspective_novelty": 0.0875,
+          "evidence": 0.126,
+          "cross_audience": 0.074,
+          "hostility": -0.0175
+        },
+        "explanations": [
+          "Declared relevance contributes 0.338.",
+          "Introduces a supplied topic-specific perspective not yet represented.",
+          "Has supported approval across at least two supplied audience panels.",
+          "Evidence and hostility terms use supplied annotations, not automated fact checks."
+        ]
+      }
+    ],
+    "policy": "commonlens",
+    "options": {
+      "exploration": 0.35,
+      "evidence_weight": 0.15,
+      "hostility_penalty": 0.25,
+      "bridge_weight": 0.1,
+      "relevance_floor": 0.05,
+      "source_cap": 3,
+      "min_ratings": 5
+    }
+  },
   "request": {
     "profile_id": "curious",
     "k": 12,
     "query": null,
+    "effective_query": "evidence trade-offs public review people practical experiment",
     "topics": null,
     "options": {
       "exploration": 0.35,
@@ -45,6 +868,177 @@
       "metrics": {
         "count": 12,
         "candidate_count": 60,
+        "shortfall": 0,
+        "available_perspectives": 15,
+        "available_sources": 8,
+        "eligible": {
+          "count": 60,
+          "sources": {
+            "Civic Ledger": 5,
+            "Common Ground Review": 5,
+            "Field Notebook": 5,
+            "Local Dispatch": 5,
+            "Method Review": 5,
+            "Open Workshop": 10,
+            "Signal Daily": 15,
+            "Working Notes": 10
+          },
+          "families": {},
+          "perspectives": [
+            {
+              "topic": "ai_work",
+              "viewpoint": "adoption",
+              "count": 4
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "conditional_adoption",
+              "count": 4
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "worker_protection",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "privacy_first",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "useful_personalization",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "user_control",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "firm_supply",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "mixed_grid",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "renewable_first",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "build_more",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "combined_policy",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "tenant_protection",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "car_access",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "mixed_network",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "transit_first",
+              "count": 4
+            }
+          ],
+          "repeated": 0,
+          "duplicates": [],
+          "missing": {
+            "quality": 0,
+            "hostility": 0,
+            "viewpoint": 0,
+            "source_family": 60,
+            "ratings": 0
+          }
+        },
+        "selected": {
+          "count": 12,
+          "sources": {
+            "Common Ground Review": 1,
+            "Local Dispatch": 2,
+            "Method Review": 1,
+            "Open Workshop": 2,
+            "Signal Daily": 4,
+            "Working Notes": 2
+          },
+          "families": {},
+          "perspectives": [
+            {
+              "topic": "ai_work",
+              "viewpoint": "adoption",
+              "count": 1
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "conditional_adoption",
+              "count": 1
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "privacy_first",
+              "count": 2
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "user_control",
+              "count": 1
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "firm_supply",
+              "count": 2
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "mixed_grid",
+              "count": 2
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "build_more",
+              "count": 1
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "tenant_protection",
+              "count": 1
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "transit_first",
+              "count": 1
+            }
+          ],
+          "repeated": 0,
+          "duplicates": [],
+          "missing": {
+            "quality": 0,
+            "hostility": 0,
+            "viewpoint": 0,
+            "source_family": 12,
+            "ratings": 0
+          }
+        },
         "mean_relevance": 0.5353532227014091,
         "unique_sources": 6,
         "source_hhi": 0.20833333333333331,
@@ -114,6 +1108,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "789f136c3cd14a3d3149fdb2ef19f4f4c4938861714442580fc173a556bb9e0f",
           "rank": 1,
           "score": 1793912400.0,
           "relevance": 0.52,
@@ -151,6 +1146,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "b410446a52e74bc0bbdbea7efc71bd3af5ae41e8425678848c550d6df8133c39",
           "rank": 2,
           "score": 1793908800.0,
           "relevance": 0.5481756710742051,
@@ -188,6 +1184,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "8a247553a4d314b5d8ae308f8e78d241dd6dbaa0ab6a49105243a439458a3a28",
           "rank": 3,
           "score": 1793898000.0,
           "relevance": 0.5443186547957343,
@@ -225,6 +1222,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "7e8f9e7aab9d799b8d59ccddeedfed55b5237cf76797d82ea802e277a5903f4e",
           "rank": 4,
           "score": 1793898000.0,
           "relevance": 0.52,
@@ -262,6 +1260,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "2d36f5993a1279d7e449e59901f777a38335d426db16f301b8f29e7ceb6fbdf6",
           "rank": 5,
           "score": 1793887200.0,
           "relevance": 0.6432121970215398,
@@ -299,6 +1298,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "854e4cc4af680a4a743dcb78e0e42223cc7b3904cc365b7bfeae45aafbe5f1f7",
           "rank": 6,
           "score": 1793887200.0,
           "relevance": 0.52,
@@ -336,6 +1336,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "b35cd472662aac858a210daeafe69713a17cb0f77e0b6c761ebf4040a61b071d",
           "rank": 7,
           "score": 1793876400.0,
           "relevance": 0.5285321495254299,
@@ -373,6 +1374,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "7ee0bee7ee954971127363f98a42bd67774b59191760415b730df90af096f33f",
           "rank": 8,
           "score": 1793865600.0,
           "relevance": 0.52,
@@ -410,6 +1412,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "d71cc9ee33109e30a95beab1bc236ed8377309d423f11c1e908ab53d68618d3d",
           "rank": 9,
           "score": 1793851200.0,
           "relevance": 0.52,
@@ -447,6 +1450,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "72c7baf514cef4deb362640b66c3b042fb6e5eb8699dfdd35c357e0aeb0a8883",
           "rank": 10,
           "score": 1793851200.0,
           "relevance": 0.52,
@@ -484,6 +1488,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "1da7607b6c7676ec9fd40bb335c01344c505d4e01faa096ed56fa59561feb30f",
           "rank": 11,
           "score": 1793840400.0,
           "relevance": 0.52,
@@ -521,6 +1526,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "589ba822922eb8d07ff401b81f49d0ff43e8493c24a17d40d7ed5a8de4fe2952",
           "rank": 12,
           "score": 1793840400.0,
           "relevance": 0.52,
@@ -531,6 +1537,118 @@
             "Ordered by the supplied publication time."
           ]
         }
+      ],
+      "changes": [
+        {
+          "id": "ai_work-10",
+          "before": null,
+          "after": 1
+        },
+        {
+          "id": "digital_privacy-01",
+          "before": null,
+          "after": 2
+        },
+        {
+          "id": "digital_privacy-10",
+          "before": null,
+          "after": 3
+        },
+        {
+          "id": "energy-03",
+          "before": null,
+          "after": 4
+        },
+        {
+          "id": "energy-12",
+          "before": 1,
+          "after": 5
+        },
+        {
+          "id": "housing-05",
+          "before": null,
+          "after": 6
+        },
+        {
+          "id": "urban_mobility-07",
+          "before": null,
+          "after": 7
+        },
+        {
+          "id": "ai_work-09",
+          "before": null,
+          "after": 8
+        },
+        {
+          "id": "digital_privacy-09",
+          "before": null,
+          "after": 9
+        },
+        {
+          "id": "energy-02",
+          "before": null,
+          "after": 10
+        },
+        {
+          "id": "energy-11",
+          "before": 12,
+          "after": 11
+        },
+        {
+          "id": "housing-04",
+          "before": null,
+          "after": 12
+        },
+        {
+          "id": "digital_privacy-06",
+          "before": 2,
+          "after": null
+        },
+        {
+          "id": "urban_mobility-03",
+          "before": 3,
+          "after": null
+        },
+        {
+          "id": "urban_mobility-08",
+          "before": 4,
+          "after": null
+        },
+        {
+          "id": "digital_privacy-11",
+          "before": 5,
+          "after": null
+        },
+        {
+          "id": "urban_mobility-10",
+          "before": 6,
+          "after": null
+        },
+        {
+          "id": "digital_privacy-04",
+          "before": 7,
+          "after": null
+        },
+        {
+          "id": "housing-12",
+          "before": 8,
+          "after": null
+        },
+        {
+          "id": "ai_work-03",
+          "before": 9,
+          "after": null
+        },
+        {
+          "id": "housing-08",
+          "before": 10,
+          "after": null
+        },
+        {
+          "id": "ai_work-08",
+          "before": 11,
+          "after": null
+        }
       ]
     },
     "engagement": {
@@ -538,6 +1656,187 @@
       "metrics": {
         "count": 12,
         "candidate_count": 60,
+        "shortfall": 0,
+        "available_perspectives": 15,
+        "available_sources": 8,
+        "eligible": {
+          "count": 60,
+          "sources": {
+            "Civic Ledger": 5,
+            "Common Ground Review": 5,
+            "Field Notebook": 5,
+            "Local Dispatch": 5,
+            "Method Review": 5,
+            "Open Workshop": 10,
+            "Signal Daily": 15,
+            "Working Notes": 10
+          },
+          "families": {},
+          "perspectives": [
+            {
+              "topic": "ai_work",
+              "viewpoint": "adoption",
+              "count": 4
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "conditional_adoption",
+              "count": 4
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "worker_protection",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "privacy_first",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "useful_personalization",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "user_control",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "firm_supply",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "mixed_grid",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "renewable_first",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "build_more",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "combined_policy",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "tenant_protection",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "car_access",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "mixed_network",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "transit_first",
+              "count": 4
+            }
+          ],
+          "repeated": 0,
+          "duplicates": [],
+          "missing": {
+            "quality": 0,
+            "hostility": 0,
+            "viewpoint": 0,
+            "source_family": 60,
+            "ratings": 0
+          }
+        },
+        "selected": {
+          "count": 12,
+          "sources": {
+            "Signal Daily": 12
+          },
+          "families": {},
+          "perspectives": [
+            {
+              "topic": "ai_work",
+              "viewpoint": "adoption",
+              "count": 1
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "worker_protection",
+              "count": 1
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "privacy_first",
+              "count": 1
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "useful_personalization",
+              "count": 1
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "user_control",
+              "count": 1
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "firm_supply",
+              "count": 1
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "mixed_grid",
+              "count": 1
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "renewable_first",
+              "count": 1
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "build_more",
+              "count": 1
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "tenant_protection",
+              "count": 1
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "car_access",
+              "count": 1
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "transit_first",
+              "count": 1
+            }
+          ],
+          "repeated": 0,
+          "duplicates": [],
+          "missing": {
+            "quality": 0,
+            "hostility": 0,
+            "viewpoint": 0,
+            "source_family": 12,
+            "ratings": 0
+          }
+        },
         "mean_relevance": 0.5305998876853774,
         "unique_sources": 1,
         "source_hhi": 1.0,
@@ -605,6 +1904,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "f4b3e8623ed86703c3aff90ce495bb5e32828fcf113facc446a328a00b69ea1b",
           "rank": 1,
           "score": 0.988,
           "relevance": 0.5447017770647115,
@@ -642,6 +1942,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "a7b9800d8f1982710cb5535f000338be2d06c340922d5a04267ebdf708623346",
           "rank": 2,
           "score": 0.986,
           "relevance": 0.5277143822018863,
@@ -679,6 +1980,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "854e4cc4af680a4a743dcb78e0e42223cc7b3904cc365b7bfeae45aafbe5f1f7",
           "rank": 3,
           "score": 0.984,
           "relevance": 0.52,
@@ -716,6 +2018,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "01a54e9426966408a3b68ae3a1bca89fac59088693637179c2fae118172513d3",
           "rank": 4,
           "score": 0.982,
           "relevance": 0.52,
@@ -753,6 +2056,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "372210f3cf95f1d17b9da89899d4b7f796304a7fe0d5f5793cb2a9137cc2585c",
           "rank": 5,
           "score": 0.98,
           "relevance": 0.52,
@@ -790,6 +2094,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "b410446a52e74bc0bbdbea7efc71bd3af5ae41e8425678848c550d6df8133c39",
           "rank": 6,
           "score": 0.968,
           "relevance": 0.5481756710742051,
@@ -827,6 +2132,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "19cd99e0633dfbcc1e2cd918890b54c74560c9fc436fea0a608d2659e478c56f",
           "rank": 7,
           "score": 0.966,
           "relevance": 0.5339352547439261,
@@ -864,6 +2170,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "4a0d48339837932ba244f50117b57adf4156e68a0191da82cafed32b58b0e30f",
           "rank": 8,
           "score": 0.964,
           "relevance": 0.52,
@@ -901,6 +2208,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "f2b549cb3de8c765d669abb3d9d62d09741339d6da595229e8fac97d106ea0b0",
           "rank": 9,
           "score": 0.962,
           "relevance": 0.528378367496236,
@@ -938,6 +2246,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "c63fdc5ac1f89efb3dec014595e0b4ba9abc28765ea2a5c19d5f331f90f39fc8",
           "rank": 10,
           "score": 0.96,
           "relevance": 0.52,
@@ -975,6 +2284,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "d71cc9ee33109e30a95beab1bc236ed8377309d423f11c1e908ab53d68618d3d",
           "rank": 11,
           "score": 0.948,
           "relevance": 0.52,
@@ -1012,6 +2322,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "4203fd1156ad0af3649486ac986d49a2956cf61de354989e05918de5b7cc69fc",
           "rank": 12,
           "score": 0.946,
           "relevance": 0.564293199643564,
@@ -1022,6 +2333,128 @@
             "Ordered by supplied engagement proxy; this is not a production platform model."
           ]
         }
+      ],
+      "changes": [
+        {
+          "id": "digital_privacy-05",
+          "before": null,
+          "after": 1
+        },
+        {
+          "id": "energy-05",
+          "before": null,
+          "after": 2
+        },
+        {
+          "id": "housing-05",
+          "before": null,
+          "after": 3
+        },
+        {
+          "id": "urban_mobility-05",
+          "before": null,
+          "after": 4
+        },
+        {
+          "id": "ai_work-05",
+          "before": null,
+          "after": 5
+        },
+        {
+          "id": "digital_privacy-01",
+          "before": null,
+          "after": 6
+        },
+        {
+          "id": "energy-01",
+          "before": null,
+          "after": 7
+        },
+        {
+          "id": "housing-01",
+          "before": null,
+          "after": 8
+        },
+        {
+          "id": "urban_mobility-01",
+          "before": null,
+          "after": 9
+        },
+        {
+          "id": "ai_work-01",
+          "before": null,
+          "after": 10
+        },
+        {
+          "id": "digital_privacy-09",
+          "before": null,
+          "after": 11
+        },
+        {
+          "id": "energy-09",
+          "before": null,
+          "after": 12
+        },
+        {
+          "id": "energy-12",
+          "before": 1,
+          "after": null
+        },
+        {
+          "id": "digital_privacy-06",
+          "before": 2,
+          "after": null
+        },
+        {
+          "id": "urban_mobility-03",
+          "before": 3,
+          "after": null
+        },
+        {
+          "id": "urban_mobility-08",
+          "before": 4,
+          "after": null
+        },
+        {
+          "id": "digital_privacy-11",
+          "before": 5,
+          "after": null
+        },
+        {
+          "id": "urban_mobility-10",
+          "before": 6,
+          "after": null
+        },
+        {
+          "id": "digital_privacy-04",
+          "before": 7,
+          "after": null
+        },
+        {
+          "id": "housing-12",
+          "before": 8,
+          "after": null
+        },
+        {
+          "id": "ai_work-03",
+          "before": 9,
+          "after": null
+        },
+        {
+          "id": "housing-08",
+          "before": 10,
+          "after": null
+        },
+        {
+          "id": "ai_work-08",
+          "before": 11,
+          "after": null
+        },
+        {
+          "id": "energy-11",
+          "before": 12,
+          "after": null
+        }
       ]
     },
     "relevance": {
@@ -1029,6 +2462,171 @@
       "metrics": {
         "count": 12,
         "candidate_count": 60,
+        "shortfall": 0,
+        "available_perspectives": 15,
+        "available_sources": 8,
+        "eligible": {
+          "count": 60,
+          "sources": {
+            "Civic Ledger": 5,
+            "Common Ground Review": 5,
+            "Field Notebook": 5,
+            "Local Dispatch": 5,
+            "Method Review": 5,
+            "Open Workshop": 10,
+            "Signal Daily": 15,
+            "Working Notes": 10
+          },
+          "families": {},
+          "perspectives": [
+            {
+              "topic": "ai_work",
+              "viewpoint": "adoption",
+              "count": 4
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "conditional_adoption",
+              "count": 4
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "worker_protection",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "privacy_first",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "useful_personalization",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "user_control",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "firm_supply",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "mixed_grid",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "renewable_first",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "build_more",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "combined_policy",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "tenant_protection",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "car_access",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "mixed_network",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "transit_first",
+              "count": 4
+            }
+          ],
+          "repeated": 0,
+          "duplicates": [],
+          "missing": {
+            "quality": 0,
+            "hostility": 0,
+            "viewpoint": 0,
+            "source_family": 60,
+            "ratings": 0
+          }
+        },
+        "selected": {
+          "count": 12,
+          "sources": {
+            "Civic Ledger": 2,
+            "Common Ground Review": 2,
+            "Local Dispatch": 2,
+            "Open Workshop": 2,
+            "Signal Daily": 4
+          },
+          "families": {},
+          "perspectives": [
+            {
+              "topic": "ai_work",
+              "viewpoint": "adoption",
+              "count": 1
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "privacy_first",
+              "count": 3
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "useful_personalization",
+              "count": 1
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "user_control",
+              "count": 1
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "mixed_grid",
+              "count": 2
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "combined_policy",
+              "count": 2
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "mixed_network",
+              "count": 1
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "transit_first",
+              "count": 1
+            }
+          ],
+          "repeated": 0,
+          "duplicates": [],
+          "missing": {
+            "quality": 0,
+            "hostility": 0,
+            "viewpoint": 0,
+            "source_family": 12,
+            "ratings": 0
+          }
+        },
         "mean_relevance": 0.5571633503229048,
         "unique_sources": 5,
         "source_hhi": 0.2222222222222222,
@@ -1096,6 +2694,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "2d36f5993a1279d7e449e59901f777a38335d426db16f301b8f29e7ceb6fbdf6",
           "rank": 1,
           "score": 0.6432121970215398,
           "relevance": 0.6432121970215398,
@@ -1133,6 +2732,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "4203fd1156ad0af3649486ac986d49a2956cf61de354989e05918de5b7cc69fc",
           "rank": 2,
           "score": 0.564293199643564,
           "relevance": 0.564293199643564,
@@ -1170,6 +2770,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "8a445f9a7d565963a2de267c7cec36b2801c99cc74c530736a3dc66c3064404e",
           "rank": 3,
           "score": 0.5593216039541503,
           "relevance": 0.5593216039541503,
@@ -1207,6 +2808,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "262861789fd488a8a83e1c089ad42c96bd9986932b5862a340ce53a6b8a50887",
           "rank": 4,
           "score": 0.5512444524483865,
           "relevance": 0.5512444524483865,
@@ -1244,6 +2846,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "8cde38d0a5658c45e8eb1e54ddc77b1eeaf24633aec8d38e5b12c48c0f8c11da",
           "rank": 5,
           "score": 0.5494412554987665,
           "relevance": 0.5494412554987665,
@@ -1281,6 +2884,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "b410446a52e74bc0bbdbea7efc71bd3af5ae41e8425678848c550d6df8133c39",
           "rank": 6,
           "score": 0.5481756710742051,
           "relevance": 0.5481756710742051,
@@ -1318,6 +2922,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "65218c59ce6d3e55d1e5c659bbeb6208e2fc1e6f0ea148e197a929340f92e2c9",
           "rank": 7,
           "score": 0.5473885014392128,
           "relevance": 0.5473885014392128,
@@ -1355,6 +2960,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "a00f57c1061feff03cd50eb00f16e1d99caccc6d059d7a7fdcf661e116886f76",
           "rank": 8,
           "score": 0.5464301783262165,
           "relevance": 0.5464301783262165,
@@ -1392,6 +2998,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "9a55bd9123d61825ea9a76dbedc68581ce4ba8c9eb8fc26aee0cda224cb55999",
           "rank": 9,
           "score": 0.5459539290496757,
           "relevance": 0.5459539290496757,
@@ -1429,6 +3036,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "f4b3e8623ed86703c3aff90ce495bb5e32828fcf113facc446a328a00b69ea1b",
           "rank": 10,
           "score": 0.5447017770647115,
           "relevance": 0.5447017770647115,
@@ -1466,6 +3074,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "8a247553a4d314b5d8ae308f8e78d241dd6dbaa0ab6a49105243a439458a3a28",
           "rank": 11,
           "score": 0.5443186547957343,
           "relevance": 0.5443186547957343,
@@ -1503,6 +3112,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "c4e813001747b368ea8270e65b2045ec44bc419832ce97c59891c45829df1107",
           "rank": 12,
           "score": 0.5414787835586942,
           "relevance": 0.5414787835586942,
@@ -1513,6 +3123,98 @@
             "0.65 × declared topic interest + 0.35 × query text similarity."
           ]
         }
+      ],
+      "changes": [
+        {
+          "id": "energy-09",
+          "before": null,
+          "after": 2
+        },
+        {
+          "id": "housing-09",
+          "before": null,
+          "after": 3
+        },
+        {
+          "id": "digital_privacy-04",
+          "before": 7,
+          "after": 4
+        },
+        {
+          "id": "urban_mobility-06",
+          "before": null,
+          "after": 5
+        },
+        {
+          "id": "digital_privacy-01",
+          "before": null,
+          "after": 6
+        },
+        {
+          "id": "digital_privacy-06",
+          "before": 2,
+          "after": 7
+        },
+        {
+          "id": "urban_mobility-10",
+          "before": 6,
+          "after": 8
+        },
+        {
+          "id": "ai_work-07",
+          "before": null,
+          "after": 9
+        },
+        {
+          "id": "digital_privacy-05",
+          "before": null,
+          "after": 10
+        },
+        {
+          "id": "digital_privacy-10",
+          "before": null,
+          "after": 11
+        },
+        {
+          "id": "housing-12",
+          "before": 8,
+          "after": 12
+        },
+        {
+          "id": "urban_mobility-03",
+          "before": 3,
+          "after": null
+        },
+        {
+          "id": "urban_mobility-08",
+          "before": 4,
+          "after": null
+        },
+        {
+          "id": "digital_privacy-11",
+          "before": 5,
+          "after": null
+        },
+        {
+          "id": "ai_work-03",
+          "before": 9,
+          "after": null
+        },
+        {
+          "id": "housing-08",
+          "before": 10,
+          "after": null
+        },
+        {
+          "id": "ai_work-08",
+          "before": 11,
+          "after": null
+        },
+        {
+          "id": "energy-11",
+          "before": 12,
+          "after": null
+        }
       ]
     },
     "diversity": {
@@ -1520,6 +3222,189 @@
       "metrics": {
         "count": 12,
         "candidate_count": 60,
+        "shortfall": 0,
+        "available_perspectives": 15,
+        "available_sources": 8,
+        "eligible": {
+          "count": 60,
+          "sources": {
+            "Civic Ledger": 5,
+            "Common Ground Review": 5,
+            "Field Notebook": 5,
+            "Local Dispatch": 5,
+            "Method Review": 5,
+            "Open Workshop": 10,
+            "Signal Daily": 15,
+            "Working Notes": 10
+          },
+          "families": {},
+          "perspectives": [
+            {
+              "topic": "ai_work",
+              "viewpoint": "adoption",
+              "count": 4
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "conditional_adoption",
+              "count": 4
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "worker_protection",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "privacy_first",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "useful_personalization",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "user_control",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "firm_supply",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "mixed_grid",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "renewable_first",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "build_more",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "combined_policy",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "tenant_protection",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "car_access",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "mixed_network",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "transit_first",
+              "count": 4
+            }
+          ],
+          "repeated": 0,
+          "duplicates": [],
+          "missing": {
+            "quality": 0,
+            "hostility": 0,
+            "viewpoint": 0,
+            "source_family": 60,
+            "ratings": 0
+          }
+        },
+        "selected": {
+          "count": 12,
+          "sources": {
+            "Civic Ledger": 2,
+            "Common Ground Review": 1,
+            "Field Notebook": 3,
+            "Local Dispatch": 1,
+            "Method Review": 1,
+            "Open Workshop": 2,
+            "Signal Daily": 1,
+            "Working Notes": 1
+          },
+          "families": {},
+          "perspectives": [
+            {
+              "topic": "ai_work",
+              "viewpoint": "adoption",
+              "count": 1
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "worker_protection",
+              "count": 1
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "privacy_first",
+              "count": 1
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "useful_personalization",
+              "count": 1
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "user_control",
+              "count": 1
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "mixed_grid",
+              "count": 1
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "combined_policy",
+              "count": 1
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "tenant_protection",
+              "count": 1
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "car_access",
+              "count": 1
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "mixed_network",
+              "count": 2
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "transit_first",
+              "count": 1
+            }
+          ],
+          "repeated": 0,
+          "duplicates": [],
+          "missing": {
+            "quality": 0,
+            "hostility": 0,
+            "viewpoint": 0,
+            "source_family": 12,
+            "ratings": 0
+          }
+        },
         "mean_relevance": 0.5515029394785866,
         "unique_sources": 8,
         "source_hhi": 0.15277777777777776,
@@ -1593,6 +3478,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "2d36f5993a1279d7e449e59901f777a38335d426db16f301b8f29e7ceb6fbdf6",
           "rank": 1,
           "score": 0.7680879280640008,
           "relevance": 0.6432121970215398,
@@ -1631,6 +3517,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "8a445f9a7d565963a2de267c7cec36b2801c99cc74c530736a3dc66c3064404e",
           "rank": 2,
           "score": 0.7135590425701976,
           "relevance": 0.5593216039541503,
@@ -1669,6 +3556,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "262861789fd488a8a83e1c089ad42c96bd9986932b5862a340ce53a6b8a50887",
           "rank": 3,
           "score": 0.70131964804966,
           "relevance": 0.5512444524483865,
@@ -1707,6 +3595,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "9a55bd9123d61825ea9a76dbedc68581ce4ba8c9eb8fc26aee0cda224cb55999",
           "rank": 4,
           "score": 0.6998365454281394,
           "relevance": 0.5459539290496757,
@@ -1745,6 +3634,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "acb0a2be0626f44343740b20cf056be15e3f862fa165a52e085697ca78bc31f8",
           "rank": 5,
           "score": 0.6892879879927728,
           "relevance": 0.5275384993907647,
@@ -1783,6 +3673,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "65218c59ce6d3e55d1e5c659bbeb6208e2fc1e6f0ea148e197a929340f92e2c9",
           "rank": 6,
           "score": 0.6884523101306601,
           "relevance": 0.5473885014392128,
@@ -1821,6 +3712,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "9b2b9cf32a7e8964c22c2c188592adbf66923a8d1970fdcdc964b25d9210a3fa",
           "rank": 7,
           "score": 0.6833540172251596,
           "relevance": 0.5412869660356013,
@@ -1859,6 +3751,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "ceabf3da365f4289b11deb7a7e0935f834c95761faa18880d8f80ba068eb0382",
           "rank": 8,
           "score": 0.6827113882243687,
           "relevance": 0.5360934908551365,
@@ -1897,6 +3790,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "a00f57c1061feff03cd50eb00f16e1d99caccc6d059d7a7fdcf661e116886f76",
           "rank": 9,
           "score": 0.6819532508266555,
           "relevance": 0.5464301783262165,
@@ -1935,6 +3829,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "4a376297bd355ccf0995d20a535c4651154196a5cb40a28a0f0cf041ad5a9216",
           "rank": 10,
           "score": 0.680172737366516,
           "relevance": 0.5339662631612041,
@@ -1973,6 +3868,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "8cde38d0a5658c45e8eb1e54ddc77b1eeaf24633aec8d38e5b12c48c0f8c11da",
           "rank": 11,
           "score": 0.6800591462548309,
           "relevance": 0.5494412554987665,
@@ -2011,6 +3907,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "2606b0e7dccb621915e7df92ee270c065fe612a4903595753243c3b282cf99c0",
           "rank": 12,
           "score": 0.6791460933384701,
           "relevance": 0.5361579365623853,
@@ -2022,6 +3919,83 @@
             "Balances declared relevance with TF-IDF novelty relative to earlier selections."
           ]
         }
+      ],
+      "changes": [
+        {
+          "id": "housing-09",
+          "before": null,
+          "after": 2
+        },
+        {
+          "id": "digital_privacy-04",
+          "before": 7,
+          "after": 3
+        },
+        {
+          "id": "ai_work-07",
+          "before": null,
+          "after": 4
+        },
+        {
+          "id": "urban_mobility-03",
+          "before": 3,
+          "after": 5
+        },
+        {
+          "id": "digital_privacy-06",
+          "before": 2,
+          "after": 6
+        },
+        {
+          "id": "urban_mobility-08",
+          "before": 4,
+          "after": 7
+        },
+        {
+          "id": "digital_privacy-08",
+          "before": null,
+          "after": 8
+        },
+        {
+          "id": "urban_mobility-10",
+          "before": 6,
+          "after": 9
+        },
+        {
+          "id": "urban_mobility-06",
+          "before": null,
+          "after": 11
+        },
+        {
+          "id": "ai_work-02",
+          "before": null,
+          "after": 12
+        },
+        {
+          "id": "digital_privacy-11",
+          "before": 5,
+          "after": null
+        },
+        {
+          "id": "housing-12",
+          "before": 8,
+          "after": null
+        },
+        {
+          "id": "ai_work-03",
+          "before": 9,
+          "after": null
+        },
+        {
+          "id": "ai_work-08",
+          "before": 11,
+          "after": null
+        },
+        {
+          "id": "energy-11",
+          "before": 12,
+          "after": null
+        }
       ]
     },
     "commonlens": {
@@ -2029,6 +4003,193 @@
       "metrics": {
         "count": 12,
         "candidate_count": 60,
+        "shortfall": 0,
+        "available_perspectives": 15,
+        "available_sources": 8,
+        "eligible": {
+          "count": 60,
+          "sources": {
+            "Civic Ledger": 5,
+            "Common Ground Review": 5,
+            "Field Notebook": 5,
+            "Local Dispatch": 5,
+            "Method Review": 5,
+            "Open Workshop": 10,
+            "Signal Daily": 15,
+            "Working Notes": 10
+          },
+          "families": {},
+          "perspectives": [
+            {
+              "topic": "ai_work",
+              "viewpoint": "adoption",
+              "count": 4
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "conditional_adoption",
+              "count": 4
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "worker_protection",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "privacy_first",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "useful_personalization",
+              "count": 4
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "user_control",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "firm_supply",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "mixed_grid",
+              "count": 4
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "renewable_first",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "build_more",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "combined_policy",
+              "count": 4
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "tenant_protection",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "car_access",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "mixed_network",
+              "count": 4
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "transit_first",
+              "count": 4
+            }
+          ],
+          "repeated": 0,
+          "duplicates": [],
+          "missing": {
+            "quality": 0,
+            "hostility": 0,
+            "viewpoint": 0,
+            "source_family": 60,
+            "ratings": 0
+          }
+        },
+        "selected": {
+          "count": 12,
+          "sources": {
+            "Civic Ledger": 1,
+            "Common Ground Review": 2,
+            "Field Notebook": 3,
+            "Local Dispatch": 1,
+            "Method Review": 2,
+            "Open Workshop": 1,
+            "Working Notes": 2
+          },
+          "families": {},
+          "perspectives": [
+            {
+              "topic": "ai_work",
+              "viewpoint": "conditional_adoption",
+              "count": 1
+            },
+            {
+              "topic": "ai_work",
+              "viewpoint": "worker_protection",
+              "count": 1
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "privacy_first",
+              "count": 1
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "useful_personalization",
+              "count": 1
+            },
+            {
+              "topic": "digital_privacy",
+              "viewpoint": "user_control",
+              "count": 1
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "firm_supply",
+              "count": 1
+            },
+            {
+              "topic": "energy",
+              "viewpoint": "mixed_grid",
+              "count": 1
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "combined_policy",
+              "count": 1
+            },
+            {
+              "topic": "housing",
+              "viewpoint": "tenant_protection",
+              "count": 1
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "car_access",
+              "count": 1
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "mixed_network",
+              "count": 1
+            },
+            {
+              "topic": "urban_mobility",
+              "viewpoint": "transit_first",
+              "count": 1
+            }
+          ],
+          "repeated": 0,
+          "duplicates": [],
+          "missing": {
+            "quality": 0,
+            "hostility": 0,
+            "viewpoint": 0,
+            "source_family": 12,
+            "ratings": 0
+          }
+        },
         "mean_relevance": 0.5447307011454307,
         "unique_sources": 7,
         "source_hhi": 0.16666666666666666,
@@ -2102,6 +4263,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "2d36f5993a1279d7e449e59901f777a38335d426db16f301b8f29e7ceb6fbdf6",
           "rank": 1,
           "score": 0.9720879280640008,
           "relevance": 0.6432121970215398,
@@ -2149,6 +4311,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "65218c59ce6d3e55d1e5c659bbeb6208e2fc1e6f0ea148e197a929340f92e2c9",
           "rank": 2,
           "score": 0.9013116517632094,
           "relevance": 0.5473885014392128,
@@ -2196,6 +4359,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "acb0a2be0626f44343740b20cf056be15e3f862fa165a52e085697ca78bc31f8",
           "rank": 3,
           "score": 0.8934162566151559,
           "relevance": 0.5275384993907647,
@@ -2243,6 +4407,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "9b2b9cf32a7e8964c22c2c188592adbf66923a8d1970fdcdc964b25d9210a3fa",
           "rank": 4,
           "score": 0.8777843738622135,
           "relevance": 0.5412869660356013,
@@ -2290,6 +4455,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "8c04dfc5cc7f03770a05dae2dbd58f429fb11cf8fa9bce4062afc3e497b51830",
           "rank": 5,
           "score": 0.8643950877407881,
           "relevance": 0.5360638517236056,
@@ -2337,6 +4503,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "a00f57c1061feff03cd50eb00f16e1d99caccc6d059d7a7fdcf661e116886f76",
           "rank": 6,
           "score": 0.8205664333693481,
           "relevance": 0.5464301783262165,
@@ -2384,6 +4551,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "262861789fd488a8a83e1c089ad42c96bd9986932b5862a340ce53a6b8a50887",
           "rank": 7,
           "score": 0.8175676387424606,
           "relevance": 0.5512444524483865,
@@ -2431,6 +4599,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "c4e813001747b368ea8270e65b2045ec44bc419832ce97c59891c45829df1107",
           "rank": 8,
           "score": 0.799694899715396,
           "relevance": 0.5414787835586942,
@@ -2477,6 +4646,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "7d62bde01535299d5c2ee489e9aacf8e564c9a8f90d42989771f715d26ce79df",
           "rank": 9,
           "score": 0.7970077822685576,
           "relevance": 0.52,
@@ -2523,6 +4693,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "4a376297bd355ccf0995d20a535c4651154196a5cb40a28a0f0cf041ad5a9216",
           "rank": 10,
           "score": 0.7796847245837097,
           "relevance": 0.5339662631612041,
@@ -2569,6 +4740,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "3075919c080aa7f95e4a816380b970a525b5e6c7531f2c9b05e60c771b529ccc",
           "rank": 11,
           "score": 0.7747876274988713,
           "relevance": 0.5281587206399416,
@@ -2615,6 +4787,7 @@
           },
           "annotation_note": "Synthetic fixture. Evidence, hostility, engagement and panel ratings were authored for demonstration; no people were surveyed.",
           "url": "",
+          "text_fingerprint": "1da7607b6c7676ec9fd40bb335c01344c505d4e01faa096ed56fa59561feb30f",
           "rank": 12,
           "score": 0.7687901372828086,
           "relevance": 0.52,
@@ -2634,7 +4807,8 @@
             "Evidence and hostility terms use supplied annotations, not automated fact checks."
           ]
         }
-      ]
+      ],
+      "changes": []
     }
   }
 }

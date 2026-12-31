@@ -363,4 +363,188 @@ print("Saved reproducible recipes in", output.name)"""),
 CommonLens is a tool for asking better questions about recommendation. Favor a clear negative result over a positive result that only reflects the assumptions built into the simulator."""),
     ],
 )
-print("Created three Jupyter walkthroughs.")
+write(
+    "04_feed_and_inspection.ipynb",
+    [
+        markdown(r"""# 04 · Who gets a seat?
+
+**Can a feed draw on more sources and still repeat one proposal?** Start with the original demo, then follow a fictional debate over a reading room's opening hours. You will trace a change in rank, examine the labels behind it, and inspect a passage the offline scanner misses.
+
+Run the cells in order from the project checkout. The examples and reference interpretations were written for this exercise. No account, downloaded model, or external request is involved."""),
+        code(BOOT),
+        markdown(r"""## 1. Count what a reader could see
+
+A source is an exact publisher label. A perspective here is a supplied position on one topic. Two items with different wording can make the same recommendation. The eligible pool supplies the denominator for perspective coverage.
+
+Try predicting which policy concentrates exposure most. HHI squares each source's fraction of the selected posts, then adds the squares. A single source gets 1. Four equally represented sources get 0.25."""),
+        code("""demo = compare(dataset, profile_id=profile.id, k=12)
+show_bars({run["label"]: run["metrics"]["source_hhi"] for run in demo["runs"].values()},
+          "Source concentration across 12 selected posts")
+for run in demo["runs"].values():
+    m = run["metrics"]
+    print(run["label"], "covers", m["unique_perspectives"], "of",
+          m["available_perspectives"], "eligible positions")"""),
+        markdown(r"""## 2. Look inside a smaller corpus
+
+The reader declares interest in opening hours. The orchard post has a high engagement label but no relevant topic or query terms. A shortage will leave a slot empty before admitting an ineligible post.
+
+All sources, scores and panel counts are fictional. Even the register and payroll sheet exist only in these examples."""),
+        code("""from commonlens.data import load_dataset
+
+examples = root / "examples"
+room = load_dataset(examples / "reading_room.json")
+by_id = {item.id: item for item in room.items}
+experiment = compare(room, k=4, options=Options(exploration=0.90))
+baseline = experiment["baseline"]
+eligible = baseline["metrics"]["eligible"]
+selected = baseline["metrics"]["selected"]
+print(room.metadata["description"])
+print(len(room.items), "items,", eligible["count"], "eligible,", selected["count"], "selected")
+print("Source counts in pool", eligible["sources"])
+print("Supplied family counts", eligible["families"], "• missing", eligible["missing"]["source_family"])
+print("Dataset fingerprint", experiment["dataset_fingerprint"])
+show_table(["Position on hours", "Eligible", "Selected by default"],
+           [[p["viewpoint"], p["count"], sum(x["viewpoint"] == p["viewpoint"] for x in baseline["items"])]
+            for p in eligible["perspectives"]])"""),
+        markdown(r"""### How many times did the register appear?
+
+Look at the bodies of three posts from different source labels. Case folding and collapsing whitespace reveal copies. The fourth uses other words for the same supplied position. A source family is shown only where the dataset supplies one. Neither source labels nor repeated wording establish independent corroboration or intent."""),
+        code("""copies = eligible["duplicates"][0]
+show_table(["ID", "Publisher", "Position", "Body"],
+           [[key, by_id[key].source, by_id[key].viewpoint, by_id[key].body] for key in [*copies, "digest"]])
+print(eligible["repeated"], "extra copies across", eligible["count"], "eligible items")
+print(selected["repeated"], "extra copy across", selected["count"], "selected items")"""),
+        markdown(r"""## 3. Turn exploration up
+
+Compare the default CommonLens ranking to 90% exploration on the same candidates. Mean relevance measures the average declared-interest and query proxy in each selection. Text diversity averages TF-IDF distance over the six unordered pairs of four selections. The position count uses known topic and viewpoint labels.
+
+A dash in the rank table means the item falls outside that feed's first four slots."""),
+        code("""exploring = experiment["runs"]["commonlens"]
+assert exploring["metrics"]["eligible"] == eligible
+
+def summary(name, metrics):
+    m = metrics
+    return [name, round(m["mean_relevance"], 3), m["unique_sources"], round(m["source_hhi"], 3),
+            round(m["text_diversity"], 3), f'{m["unique_perspectives"]}/{m["available_perspectives"]}',
+            m["selected"]["repeated"]]
+
+headers = ["Run", "Relevance", "Sources", "HHI", "Text diversity", "Positions", "Extra copies"]
+show_table(headers, [summary(name, run["metrics"]) for name, run in [
+    ("Relevance only", experiment["runs"]["relevance"]), ("Default", baseline), ("90%", exploring)]])
+show_table(["ID", "Default rank", "New rank"],
+           [[c["id"], c["before"] or "—", c["after"] or "—"] for c in exploring["changes"]])"""),
+        markdown(r"""### Read the post that entered
+
+Each contribution is a term at one greedy selection step. Earlier choices determine later novelty. The two realized runs show what changed when we moved the slider. A single term cannot tell us where an item would finish if we removed that term.
+
+The final slot now adds a new supplied position. Read its supporting words before deciding how useful that was."""),
+        code("""last = exploring["items"][-1]
+print(last["id"], "•", last["body"])
+show_table(["Term at rank 4", "Contribution"],
+           [[key, round(value, 4)] for key, value in last["components"].items()])
+assert abs(sum(last["components"].values()) - last["score"]) < 1e-12
+print("Supplied evidence label", last["quality"])"""),
+        markdown(r"""## 4. Change one assumption at a time
+
+The lone proposal for a funded evening trial accepts the morning count. It prioritizes unmet demand. Both fictional panels assign it low approval. Their lowest supported mean contributes to a ranking bonus. This gives no confidence interval or estimate of public opinion.
+
+Find what happens when we raise the approval weight to 1 or remove one supplied label. Compare a missing hostility label on `memo` with a zero penalty on all items."""),
+        code("""from scripts.evaluate_scenarios import feed_scenarios
+
+cases = feed_scenarios(room)
+print(by_id["evening"].body)
+print("Panel inputs", by_id["evening"].ratings)
+show_table(["Case", "Ranked IDs", "Known positions", "Selected hostility labels"],
+           [[name, ", ".join(run["order"]), run["metrics"]["available_perspectives"],
+             run["metrics"]["count"] - run["metrics"]["selected"]["missing"]["hostility"]]
+            for name, run in cases.items()])
+narrow = cases["narrow"]["metrics"]
+print("Narrow pool", narrow["candidate_count"], "eligible,", narrow["count"],
+      "selected,", narrow["shortfall"], "unfilled")
+print("Covered", narrow["unique_perspectives"], "of", narrow["available_perspectives"], "positions")"""),
+        markdown(r"""The `no_quality` and `no_view` cases hide the evening proposal's respective labels. Losing its position label also shrinks the coverage denominator. In `narrow` only the morning proposal and the unrelated orchard post remain in the corpus. A cap of one per exact source leaves a vacancy. Full coverage of one known position offers little choice.
+
+## 5. Inspect words separately from ranking
+
+The payroll criticism is angry. The memo asks politely before dehumanizing people. The staffing request ties disagreement to loyalty despite a zero hostility label. The table separates supplied labels from offline observations. External facts remain unassessed."""),
+        code("""from commonlens.inspection import inspect_item, validate_assessment
+from commonlens.models import item_text
+
+for key in ("anger", "memo", "loyalty"):
+    post = by_id[key]
+    report = inspect_item(post)
+    print(key, "• supplied hostility", post.hostility, "•", post.body)
+    print(report["status"], "•", [f["explanation"] for f in report["findings"]])
+print(report["scope"])
+assert compare(room, k=4, options=Options(exploration=0.90)) == experiment"""),
+        markdown(r"""### Inspect a claim across an emoji and a paragraph break
+
+Offsets count Unicode code points in the supplied title, two newline characters, then the body. The start is included and the end excluded. Verify the exact quote. “Supported” refers to this interpretation of the text. The pump's future performance remains an open question.
+
+Compare direct wording with an attributed quotation, a fragment, and a report whose analysis completed without a finding."""),
+        code("""texts = load_dataset(examples / "reasoning.json")
+passages = {x.id: x for x in texts.items}
+pump = passages["support"]
+report = inspect_item(pump)
+finding = report["findings"][0]
+span = finding["spans"][0]
+print(item_text(pump))
+print(span, finding["status"], "• external verification", report["verification"])
+assert item_text(pump)[span["start"]:span["end"]] == span["quote"]
+for key in ("only", "counterspeech", "choice-fragment", "safety"):
+    result = inspect_item(passages[key])
+    print(key, result["status"], [f["status"] for f in result["findings"]], result["limitations"][0])"""),
+        markdown(r"""## 6. Find a miss
+
+Read both notices. What must a singer do to keep a seat? Which sentence determines whether signing up is voluntary? The wording “If you sign, we will keep your seat” occurs in both notices."""),
+        code("""for key in ("roll", "signup"):
+    notice = passages[key]
+    print(item_text(notice))
+    print("Offline findings", inspect_item(notice)["findings"])"""),
+        markdown(
+            r"""One condition reaches across paragraphs. The literal scanner misses it. Import the supplied **authored** interpretation to inspect both spans together. This separate file illustrates how a tentative reading can be preserved and disputed. It does not count as an offline detection or a model result."""
+        ),
+        code("""import json
+from dataclasses import replace
+
+notice = passages["roll"]
+sidecar = json.loads((examples / "roll.assessment.json").read_text(encoding="utf-8"))
+authored = validate_assessment(notice, sidecar)
+finding = authored["findings"][0]
+print(authored["provenance"])
+print(finding["status"], "•", finding["explanation"])
+for span in finding["spans"]:
+    print(span["start"], span["end"], "•", span["quote"])
+print(finding["limitations"])
+
+reviewed = json.loads(json.dumps(authored))
+reviewed["findings"][0].update(review="disputed", note="Could there be another way to renew?")
+validate_assessment(notice, reviewed)
+assert authored["findings"][0]["review"] == "unreviewed"
+try:
+    validate_assessment(replace(notice, body=notice.body + " Appeals are possible."), reviewed)
+except ValueError as exc:
+    print("Changed text rejected", exc)
+else:
+    raise AssertionError("The old finding should be stale")"""),
+        markdown(r"""## 7. Check the denominator
+
+These are authored development examples in English. Abstentions include ambiguous quotations and negations. A benign example can receive no finding because the scanner abstained. Count that separately from completed scans.
+
+A valid span establishes a text match. It cannot establish a correct interpretation. Live model quality and independent reader judgments remain unevaluated."""),
+        code("""from scripts.evaluate_scenarios import inspection_scenarios
+
+evaluation = inspection_scenarios(texts)
+show_table(["Development check", "Count", "Denominator"],
+           [[key, *counts] for key, counts in evaluation["counts"].items()])
+print("Missed examples", evaluation["missed"])"""),
+        markdown(r"""## Try another comparison
+
+1. Keep the candidate filters fixed and compare two smaller exploration changes. Which changed placements survive?
+2. Read `digest` beside `register`. Would you keep those perspective labels? Document and rerun one alternative taxonomy.
+3. Write a paired paraphrase of the choir notices. Keep related templates together in any future held-out split.
+
+Reproduce the tables with `python scripts/evaluate_scenarios.py --output outputs/scenarios.json`. The export records the settings, orders, fingerprints and assessments. No randomness is used. Read `docs/coverage.md` for the measured limits and `docs/research_protocol.md` for how to study reader understanding separately."""),
+    ],
+)
+print("Created four Jupyter walkthroughs.")

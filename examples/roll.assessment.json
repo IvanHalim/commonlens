@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "version": "0.2.0",
+  "item_id": "roll",
+  "text_fingerprint": "5c452e658e33226d9cb1c65c4103e6ea50d90010c358d87558551405a08bba61",
+  "status": "completed",
+  "scope": "Authored example examining one relationship across the complete English title and body.",
+  "language": "en",
+  "limitations": [
+    "This fictional notice gives no evidence of enforcement or motive."
+  ],
+  "verification": "not_assessed",
+  "provenance": {
+    "analyzer": "authored",
+    "analyzer_version": "1",
+    "rubric_version": "1",
+    "model": "",
+    "prompt_version": ""
+  },
+  "findings": [
+    {
+      "id": "renewal",
+      "category": "choice",
+      "spans": [
+        {
+          "start": 78,
+          "end": 160,
+          "quote": "Only singers who withdraw their questions about the missing ticket money may sign."
+        },
+        {
+          "start": 162,
+          "end": 234,
+          "quote": "If you sign, we will keep your seat. Everyone else must leave the choir."
+        }
+      ],
+      "explanation": "Keeping a choir seat appears to depend on signing a sheet reserved for singers who withdraw their questions about missing funds.",
+      "status": "tentative",
+      "limitations": [
+        "The notice gives no context about appeals or other ways to renew."
+      ],
+      "review": "unreviewed",
+      "note": ""
+    }
+  ]
+}

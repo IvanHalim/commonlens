@@ -35,6 +35,8 @@ The data intentionally includes a concentrated source for attention-grabbing pos
 
 ## Licensing
 
+The additional [reading room](../examples/reading_room.json) and [reasoning](../examples/reasoning.json) corpora and [authored assessment](../examples/roll.assessment.json) are original synthetic development fixtures under the same CC0 dedication below. They are separate from the unchanged 60-post demo. The [coverage table](coverage.md) documents their construction, intended contrasts and limitations. No ratings or interpretations were collected from research participants.
+
 To the extent permitted by law, the contributors dedicate the original text and numeric fixtures in `commonlens/data/demo.json`, their text source in `scripts/build_demo.py`, and the derived sample CSV to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). No third-party dataset is included. All other code and documentation are under the MIT license in `LICENSE`.
 
 Imported datasets are not covered by this dedication. Their source rights and terms remain applicable.

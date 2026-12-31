@@ -2,9 +2,16 @@
 
 import http.client
 import json
+import os
+import subprocess
+import sys
 import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from unittest.mock import patch
 
+from commonlens.data import load_demo
+from commonlens.models import fingerprint, item_text
 from commonlens.server import create_server
 
 
@@ -36,7 +43,7 @@ class ServerTests(unittest.TestCase):
         status, _, body = self.request("/api/health")
         self.assertEqual(status, 200)
         self.assertEqual(json.loads(body)["status"], "ok")
-        for path in ("/", "/style.css", "/app.js", "/favicon.svg"):
+        for path in ("/", "/style.css", "/app.js", "/inspection.js", "/favicon.svg"):
             status, headers, body = self.request(path)
             self.assertEqual(status, 200)
             self.assertIn("Content-Security-Policy", headers)
@@ -64,6 +71,90 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(json.loads(raw)["runs"]["commonlens"]["metrics"]["count"], 1)
         _, _, raw = self.request("/api/bootstrap")
         self.assertEqual(len(json.loads(raw)["dataset"]["items"]), 60)
+
+    def test_inspection_import_rechecks_current_custom_text(self):
+        data = load_demo().to_dict()
+        item = data["items"][0]
+        item.update(title="🌴 An objection", body="One request.\n\nDisagreement proves disloyalty.")
+        request = {"item_id": item["id"], "dataset": data}
+        status, _, raw = self.request("/api/inspect", request)
+        self.assertEqual(status, 200)
+        report = json.loads(raw)["assessment"]
+        report["findings"][0].update(review="accepted", note="Agreed")
+        request["assessment"] = report
+        status, _, raw = self.request("/api/inspect", request)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(raw)["assessment"], report)
+        self.assertEqual(self.request("/api/inspect", {**request, "contextual": True})[0], 400)
+        item["body"] += " New context."
+        self.assertEqual(self.request("/api/inspect", request)[0], 400)
+        self.assertEqual(self.request("/api/inspect", {"item_id": "unknown"})[0], 400)
+
+    def test_wire_request_only_after_explicit_enablement_for_cli_and_browser(self):
+        requests = []
+
+        class MockProvider(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                requests.append((self.path, self.headers["Authorization"], body))
+                output = {"status": "completed", "limitations": ["Only this text."], "findings": []}
+                choice = {"finish_reason": "stop", "message": {"content": json.dumps(output)}}
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(json.dumps({"choices": [choice]}).encode())
+
+        with HTTPServer(("127.0.0.1", 0), MockProvider) as mock:
+            thread = threading.Thread(target=mock.serve_forever, daemon=True)
+            thread.start()
+            url = f"http://127.0.0.1:{mock.server_port}/v1/chat/completions"
+            config = {
+                "COMMONLENS_API_KEY": "unit-test-secret",
+                "COMMONLENS_MODEL": "mock",
+                "COMMONLENS_ENDPOINT": url,
+            }
+            try:
+                with patch.dict(os.environ, config):
+                    item = load_demo().item("energy-01")
+                    _, _, raw = self.request("/api/bootstrap")
+                    self.assertNotIn(b"unit-test-secret", raw)
+                    self.assertEqual(json.loads(raw)["provider"]["destination"], url)
+                    args = [sys.executable, "-m", "commonlens", "inspect", item.id, "--contextual"]
+                    preview = subprocess.run(args, capture_output=True, text=True, check=True)
+                    self.assertIn(url, preview.stderr)
+                    self.assertIn("title and body", preview.stderr)
+                    payload = {"item_id": item.id, "text_fingerprint": fingerprint(item), "contextual": True}
+                    for extra in (
+                        {},
+                        {"consent": True},
+                        {"consent": "wrong"},
+                        {"consent": url, "text_fingerprint": "old"},
+                    ):
+                        self.assertEqual(self.request("/api/inspect", {**payload, **extra})[0], 400)
+                    self.assertEqual(requests, [])
+                    status, _, raw = self.request("/api/inspect", {**payload, "consent": url})
+                    self.assertEqual(status, 200)
+                    report = json.loads(raw)["assessment"]
+                    self.assertEqual(report["status"], "completed")
+                    self.assertEqual(report["provenance"]["analyzer"], "contextual")
+                    cli = subprocess.run(
+                        [*args, "--send-to", url], capture_output=True, text=True, check=True
+                    )
+                    self.assertEqual(json.loads(cli.stdout), report)
+                    self.assertNotIn("unit-test-secret", cli.stdout + cli.stderr)
+                    self.assertEqual(len(requests), 2)
+                    for path, authorization, body in requests:
+                        self.assertEqual(
+                            (path, authorization), ("/v1/chat/completions", "Bearer unit-test-secret")
+                        )
+                        self.assertEqual(
+                            json.loads(body["messages"][1]["content"]), {"text": item_text(item)}
+                        )
+            finally:
+                mock.shutdown()
+                thread.join(timeout=2)
 
     def test_input_errors_are_json_and_do_not_crash_server(self):
         for payload in (

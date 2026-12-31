@@ -10,6 +10,8 @@ For a term with count `c` and document frequency `df`, unnormalized weight is `(
 
 Relevance is `0.65 × declared_topic_interest + 0.35 × cosine(query, item)`. Explicit query text replaces the preset query. It does not change the declared topic interests. An empty query yields zero text similarity. This is a designed score, not a predicted click probability.
 
+The floor includes items at the threshold. Exploration never overrides it. Setting the floor to zero can make unrelated posts eligible. At maximum exploration the relevance term in greedy selection vanishes, though filtering still applies. A shortage leaves empty slots. No policy requires an opposing position, ideological balance or agreement with a majority.
+
 ## Baselines
 
 - Chronological sorts by timezone-aware publication timestamp descending.
@@ -55,6 +57,14 @@ Default weights:
 
 These are illustrative defaults, not trained or validated operating points. Weights are not probabilities; the combined score may be below zero or above one. Greedy selection is heuristic and not a global optimum.
 
+## Comparing settings
+
+Each comparison runs default CommonLens with the same corpus, interest profile, effective query, topics, relevance floor and requested length as the selected policy. All other baseline settings use the defaults above. A changed position is a difference between the two actual lists, including entries and exits. A change count can exceed the number of slots. To study a specific weight, move just that control and compare CommonLens with its baseline. A contribution reports the value at one step. Changing that weight may change earlier selections, novelty and later cap constraints.
+
+Source spelling, vocabulary and the position an argument takes can vary independently. The same factual premise can motivate different proposals. A minority position remains eligible even with low audience approval. The panel proxy has no representative sampling assumption or confidence interval. See the [reading room examples](coverage.md) for what happens when a strong proposal receives low approval or a missing annotation.
+
+Hostility is a supplied label for attacks such as contempt directed at people. Neither anger nor criticism of beliefs, policies, institutions or conduct incurs a direct penalty. Rewording can still change TF-IDF scores. Neither the offline scanner nor a model updates any ranking annotation, even when a reader accepts a finding. The [inspection rubric](inspection.md) addresses reasoning and pressure in context. It makes no determination about the author or audience.
+
 ## Missing data
 
 Missing quality and hostility values add zero to their respective terms. This gives no evidence bonus and no hostility penalty. It can advantage unannotated hostile posts relative to annotated ones; inspect missingness and test sensitivity. Missing annotations are excluded from the corresponding reported means, with coverage reported separately. An empty feed has missing (`null`) means rather than fabricated zeros.
@@ -76,6 +86,14 @@ Missing panel approval produces no approval bonus. A zero approval proxy can mea
 | Evidence / hostility means | Means over supplied nonmissing annotations | Depends on rubric, annotators and missingness |
 | Annotation coverage | Fraction with a nonmissing annotation | Coverage does not establish annotation quality |
 | Mean bridge proxy | Mean calculated cross-audience approval | Depends on panel composition and support threshold |
+| Shortfall | Requested length minus selected count | Check eligible count and the exact-source cap separately |
+| Repetition | Number of posts beyond the first per normalized text group in the pool or selection | A repeated text can appear under multiple labels |
+| Family counts | Posts with each supplied source-family label, separately for eligible and selected posts | Unknown families are counted as missing and never merged |
+| Missing labels | Number of posts in each group lacking quality, hostility, viewpoint, source family or any ratings | A supplied panel can still fall below the minimum count |
+
+For repetition only, take the body, falling back to the title when the body is empty. Apply Unicode case folding and collapse runs of whitespace to one space. Preserve punctuation. The resulting groups and source-family labels never change rank or source caps. They establish neither ownership nor independence, corroboration, intent or coordination.
+
+Perspective counts exclude `unspecified`. If no eligible label exists, perspective coverage is undefined. A feed covering one of one available positions has full coverage but offers no labeled alternative. Text distance averages the `n × (n − 1) / 2` unordered selected pairs and is undefined for fewer than two posts. HHI and means are undefined for empty feeds. Counts and missingness in the feed summary distinguish these cases.
 
 Use multiple metrics and inspect examples. No composite "health score" is presented.
 

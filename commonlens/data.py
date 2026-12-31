@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 from dataclasses import dataclass
@@ -38,6 +39,16 @@ class Dataset:
             if profile.id == profile_id:
                 return profile
         raise ValueError(f"unknown profile: {profile_id}")
+
+    def item(self, item_id: str) -> Item:
+        for item in self.items:
+            if item.id == item_id:
+                return item
+        raise ValueError("unknown item ID")
+
+    def fingerprint(self) -> str:
+        canonical = json.dumps(self.to_dict(), sort_keys=True, ensure_ascii=False)
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
     def to_dict(self) -> dict:
         return {
@@ -106,7 +117,8 @@ def load_demo() -> Dataset:
 
 
 def parse_csv(text: str, title: str = "Imported CSV") -> Dataset:
-    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
+    # Match Path.read_text for uploads with CRLF inside quoted multiline fields.
+    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff"), newline=None))
     required = {"id", "title", "body", "source", "topic", "viewpoint", "published_at"}
     if not reader.fieldnames or not required <= set(reader.fieldnames):
         raise ValueError("CSV needs columns: " + ", ".join(sorted(required)))
