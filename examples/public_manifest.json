@@ -1,0 +1,809 @@
+{
+  "schema_version": 2,
+  "origin": "licensed",
+  "review_status": "unreviewed",
+  "selection": "Two disjoint paragraph ranges from each of 16 English GOV.UK documents first published in 2024–25, four per format, four shortlist exclusions. Purposive public information sample fixed before analysis. All reserved, no pilot. See docs/sampling.md.",
+  "dataset_fingerprint": "000897fb44d24b9eb6b66ec0ada5fddac6762fced0b3bcd2809da3252694ef87",
+  "cases": [
+    {
+      "id": "orders-a",
+      "family": "orders",
+      "language": "en",
+      "split": "reserved",
+      "context": "news_story",
+      "document_id": "60d80153-1fb9-4b75-b1c0-01a7bdb0c381",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/serious-crime-laws-to-be-overhauled-to-combat-people-smuggling-gangs",
+        "title": "Serious crime laws to be overhauled to combat people-smuggling gangs",
+        "published": "2025-01-02T00:00:00+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 1-2 of 19",
+        "attribution": "Home Office and Border Security Command (GOV.UK)",
+        "omissions": "Outside this block: 0 earlier and 17 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "921b14bf84243a1e89ed6241e33e338dc15473cb17947e606be548172d1400e9"
+    },
+    {
+      "id": "orders-b",
+      "family": "orders",
+      "language": "en",
+      "split": "reserved",
+      "context": "news_story",
+      "document_id": "60d80153-1fb9-4b75-b1c0-01a7bdb0c381",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/serious-crime-laws-to-be-overhauled-to-combat-people-smuggling-gangs",
+        "title": "Serious crime laws to be overhauled to combat people-smuggling gangs",
+        "published": "2025-01-02T00:00:00+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 3-5 of 19",
+        "attribution": "Home Office and Border Security Command (GOV.UK)",
+        "omissions": "Outside this block: 2 earlier and 14 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "de6d4b27441d51ec7562ec6fc9fd7656a4a4fded014977913d7992ff4fba4cf4"
+    },
+    {
+      "id": "valuations-a",
+      "family": "valuations",
+      "language": "en",
+      "split": "reserved",
+      "context": "news_story",
+      "document_id": "6f675acc-d936-4c03-a1cc-a752100a081c",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/sharing-more-information-on-business-rates-valuations",
+        "title": "Sharing more information on business rates valuations",
+        "published": "2024-11-07T00:00:00+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 8-11 of 25",
+        "attribution": "Valuation Office Agency (GOV.UK)",
+        "omissions": "Outside this block: 7 earlier and 14 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "c323d30c239ba46f7912139f6665b9906561a2acabe79987003ac88cd65ce495"
+    },
+    {
+      "id": "valuations-b",
+      "family": "valuations",
+      "language": "en",
+      "split": "reserved",
+      "context": "news_story",
+      "document_id": "6f675acc-d936-4c03-a1cc-a752100a081c",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/sharing-more-information-on-business-rates-valuations",
+        "title": "Sharing more information on business rates valuations",
+        "published": "2024-11-07T00:00:00+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 21-23 of 25",
+        "attribution": "Valuation Office Agency (GOV.UK)",
+        "omissions": "Outside this block: 20 earlier and 2 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "65c043f88af010809776d4bbc7066454033ad540610adb49ece9a410dc931538"
+    },
+    {
+      "id": "flu-a",
+      "family": "flu",
+      "language": "en",
+      "split": "reserved",
+      "context": "news_story",
+      "document_id": "cbed1136-1fcb-4c63-9469-7b359ce68a5a",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/christmas-saw-anticipated-rise-in-flu-latest-ukhsa-data-shows",
+        "title": "Christmas saw anticipated rise in flu, latest UKHSA data shows",
+        "published": "2025-01-03T14:55:10+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 1-2 of 8",
+        "attribution": "UK Health Security Agency (GOV.UK)",
+        "omissions": "Outside this block: 0 earlier and 6 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "1c2317e9d07a8c5e38793d726f0641636aafdc82a0faf20529ad7b176b810d12"
+    },
+    {
+      "id": "flu-b",
+      "family": "flu",
+      "language": "en",
+      "split": "reserved",
+      "context": "news_story",
+      "document_id": "cbed1136-1fcb-4c63-9469-7b359ce68a5a",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/christmas-saw-anticipated-rise-in-flu-latest-ukhsa-data-shows",
+        "title": "Christmas saw anticipated rise in flu, latest UKHSA data shows",
+        "published": "2025-01-03T14:55:10+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 3-4 of 8",
+        "attribution": "UK Health Security Agency (GOV.UK)",
+        "omissions": "Outside this block: 2 earlier and 4 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "a30704aae17c7425f40b14f56d3c3923e93c2984c01be9ca35b7230752c1a682"
+    },
+    {
+      "id": "broadband-a",
+      "family": "broadband",
+      "language": "en",
+      "split": "reserved",
+      "context": "news_story",
+      "document_id": "838ffcbe-e75c-4e20-8c71-67575c1bc36f",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/uk-government-brings-some-of-the-fastest-broadband-on-the-market-to-37000-rural-homes-in-wales",
+        "title": "UK Government brings some of the fastest broadband on the market to 37,000 rural homes in Wales",
+        "published": "2025-01-08T12:30:24+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 1-2 of 20",
+        "attribution": "Wales Office and Department for Science, Innovation and Technology (GOV.UK)",
+        "omissions": "Outside this block: 0 earlier and 18 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "a8103fc6ff955a0a2507318c2914fa1034c18349eca4ace0c09f29fbdb852239"
+    },
+    {
+      "id": "broadband-b",
+      "family": "broadband",
+      "language": "en",
+      "split": "reserved",
+      "context": "news_story",
+      "document_id": "838ffcbe-e75c-4e20-8c71-67575c1bc36f",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/uk-government-brings-some-of-the-fastest-broadband-on-the-market-to-37000-rural-homes-in-wales",
+        "title": "UK Government brings some of the fastest broadband on the market to 37,000 rural homes in Wales",
+        "published": "2025-01-08T12:30:24+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 3-4 of 20",
+        "attribution": "Wales Office and Department for Science, Innovation and Technology (GOV.UK)",
+        "omissions": "Outside this block: 2 earlier and 16 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "6be463e460fda4a011ebc6ff424ba0875f132acad81addede4645b2b8f1f0156"
+    },
+    {
+      "id": "fuel-a",
+      "family": "fuel",
+      "language": "en",
+      "split": "reserved",
+      "context": "press_release",
+      "document_id": "2cb8322d-5dbf-4df8-a094-f8144fd8c60e",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/greener-flights-ahead-for-uk-aviation",
+        "title": "Greener flights ahead for UK aviation",
+        "published": "2025-01-01T00:01:10+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 1-3 of 28",
+        "attribution": "Department for Transport (GOV.UK)",
+        "omissions": "Outside this block: 0 earlier and 25 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "29f5b250a6713558497ec574a5ac553e2b62441fa046dae3cde0e2d367f93ba5"
+    },
+    {
+      "id": "fuel-b",
+      "family": "fuel",
+      "language": "en",
+      "split": "reserved",
+      "context": "press_release",
+      "document_id": "2cb8322d-5dbf-4df8-a094-f8144fd8c60e",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/greener-flights-ahead-for-uk-aviation",
+        "title": "Greener flights ahead for UK aviation",
+        "published": "2025-01-01T00:01:10+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 4-6 of 28",
+        "attribution": "Department for Transport (GOV.UK)",
+        "omissions": "Outside this block: 3 earlier and 22 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "1033f04fa907072b25ced6e3ecb23069e0ddd85300050f9f2ba1b39fa74e4ce1"
+    },
+    {
+      "id": "fares-a",
+      "family": "fares",
+      "language": "en",
+      "split": "reserved",
+      "context": "press_release",
+      "document_id": "adf932bf-9fdf-4ec3-8f13-f563adc1da2e",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/bus-passengers-to-save-hundreds-as-government-prevents-cliff-edge-fare-hike",
+        "title": "Bus passengers to save hundreds as government prevents cliff-edge fare hike",
+        "published": "2025-01-01T00:01:11+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 1-3 of 20",
+        "attribution": "Department for Transport (GOV.UK)",
+        "omissions": "Outside this block: 0 earlier and 17 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "977c213223c3432906ca4b08e78396ef19ab08d734f63dcaeaa9f16cc6d579f8"
+    },
+    {
+      "id": "fares-b",
+      "family": "fares",
+      "language": "en",
+      "split": "reserved",
+      "context": "press_release",
+      "document_id": "adf932bf-9fdf-4ec3-8f13-f563adc1da2e",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/bus-passengers-to-save-hundreds-as-government-prevents-cliff-edge-fare-hike",
+        "title": "Bus passengers to save hundreds as government prevents cliff-edge fare hike",
+        "published": "2025-01-01T00:01:11+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 4-5 of 20",
+        "attribution": "Department for Transport (GOV.UK)",
+        "omissions": "Outside this block: 3 earlier and 15 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "3af5e6ad91d0453f8a9383a42cc457ba4a92cde7839733c5d4deb6046779144b"
+    },
+    {
+      "id": "care-a",
+      "family": "care",
+      "language": "en",
+      "split": "reserved",
+      "context": "press_release",
+      "document_id": "fa3f607d-7087-40e9-9ea2-cd8ffc36dff0",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/new-reforms-and-independent-commission-to-transform-social-care",
+        "title": "New reforms and independent commission to transform social care",
+        "published": "2025-01-03T00:00:00+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 1-1 of 64",
+        "attribution": "Department of Health and Social Care (GOV.UK)",
+        "omissions": "Outside this block: 0 earlier and 63 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "c0d842448ed49ab4a3cfa89b63c2317ea916b0b2a55c78f8f94bdb8cfc6c6684"
+    },
+    {
+      "id": "care-b",
+      "family": "care",
+      "language": "en",
+      "split": "reserved",
+      "context": "press_release",
+      "document_id": "fa3f607d-7087-40e9-9ea2-cd8ffc36dff0",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/new-reforms-and-independent-commission-to-transform-social-care",
+        "title": "New reforms and independent commission to transform social care",
+        "published": "2025-01-03T00:00:00+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 4-5 of 64",
+        "attribution": "Department of Health and Social Care (GOV.UK)",
+        "omissions": "Outside this block: 3 earlier and 59 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "26855321e3aa2706b53ca85e5a269b88724a1cdeced4742822cb651f214e42b9"
+    },
+    {
+      "id": "filing-a",
+      "family": "filing",
+      "language": "en",
+      "split": "reserved",
+      "context": "press_release",
+      "document_id": "5381d210-2e6f-4a00-9ce7-9907db3a5158",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/54-million-yet-to-file-their-tax-return",
+        "title": "5.4 million yet to file their tax return",
+        "published": "2025-01-06T11:23:53+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 1-2 of 18",
+        "attribution": "HM Revenue & Customs (GOV.UK)",
+        "omissions": "Outside this block: 0 earlier and 16 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "aa4f87f8e7a5bd0da4834aff018d8740792ceaebd10231278be61250390c7bb1"
+    },
+    {
+      "id": "filing-b",
+      "family": "filing",
+      "language": "en",
+      "split": "reserved",
+      "context": "press_release",
+      "document_id": "5381d210-2e6f-4a00-9ce7-9907db3a5158",
+      "provenance": {
+        "url": "https://www.gov.uk/government/news/54-million-yet-to-file-their-tax-return",
+        "title": "5.4 million yet to file their tax return",
+        "published": "2025-01-06T11:23:53+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 3-4 of 18",
+        "attribution": "HM Revenue & Customs (GOV.UK)",
+        "omissions": "Outside this block: 2 earlier and 14 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "bcab89f30c89283808e1ed5353cb64ba5ec3948c2ad279fba52d5c3991160f34"
+    },
+    {
+      "id": "nhs-a",
+      "family": "nhs",
+      "language": "en",
+      "split": "reserved",
+      "context": "speech",
+      "document_id": "73d2cbf8-0e0c-4480-a1c1-0f0f5a93f2da",
+      "provenance": {
+        "url": "https://www.gov.uk/government/speeches/prime-ministers-remarks-on-the-nhs-6-january-2025",
+        "title": "Prime Minister's remarks on the NHS: 6 January 2025",
+        "published": "2025-01-06T12:04:02+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 9-15 of 138",
+        "attribution": "Prime Minister's Office, No 10 (GOV.UK)",
+        "omissions": "Outside this block: 8 earlier and 123 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "8d8e974a5d88e29ad75e110e0ad394e404e06cb0c989d8012ced433c2f0b5d34"
+    },
+    {
+      "id": "nhs-b",
+      "family": "nhs",
+      "language": "en",
+      "split": "reserved",
+      "context": "speech",
+      "document_id": "73d2cbf8-0e0c-4480-a1c1-0f0f5a93f2da",
+      "provenance": {
+        "url": "https://www.gov.uk/government/speeches/prime-ministers-remarks-on-the-nhs-6-january-2025",
+        "title": "Prime Minister's remarks on the NHS: 6 January 2025",
+        "published": "2025-01-06T12:04:02+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 30-38 of 138",
+        "attribution": "Prime Minister's Office, No 10 (GOV.UK)",
+        "omissions": "Outside this block: 29 earlier and 100 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "94632a47c66de2ee4982bb9cf3272c21296f4818ef23f23f961fd35312e46e1a"
+    },
+    {
+      "id": "flight-a",
+      "family": "flight",
+      "language": "en",
+      "split": "reserved",
+      "context": "speech",
+      "document_id": "4a5113ae-c59a-4bb3-acc6-290672e6e020",
+      "provenance": {
+        "url": "https://www.gov.uk/government/speeches/future-of-flight-challenge",
+        "title": "Future of Flight challenge",
+        "published": "2025-01-21T00:00:00+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 2-2 of 7",
+        "attribution": "Department for Transport (GOV.UK)",
+        "omissions": "Outside this block: 1 earlier and 5 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "ebb0c158bcb2e6f075a677dbcae3f4b02fbe601418b688796e5dad7294ffb3b4"
+    },
+    {
+      "id": "flight-b",
+      "family": "flight",
+      "language": "en",
+      "split": "reserved",
+      "context": "speech",
+      "document_id": "4a5113ae-c59a-4bb3-acc6-290672e6e020",
+      "provenance": {
+        "url": "https://www.gov.uk/government/speeches/future-of-flight-challenge",
+        "title": "Future of Flight challenge",
+        "published": "2025-01-21T00:00:00+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 3-4 of 7",
+        "attribution": "Department for Transport (GOV.UK)",
+        "omissions": "Outside this block: 2 earlier and 3 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "c40e476d922e1614b540beeba7b6814149348f27a8633c73ce537d418e61423c"
+    },
+    {
+      "id": "schools-a",
+      "family": "schools",
+      "language": "en",
+      "split": "reserved",
+      "context": "speech",
+      "document_id": "9b37fef7-4b40-48f9-9448-6628d62f47dc",
+      "provenance": {
+        "url": "https://www.gov.uk/government/speeches/education-secretary-gives-bett-show-2025-keynote-address",
+        "title": "Education Secretary gives Bett Show 2025 keynote address",
+        "published": "2025-01-22T14:26:17+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 12-20 of 90",
+        "attribution": "Department for Education (GOV.UK)",
+        "omissions": "Outside this block: 11 earlier and 70 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "2cdd3c6fd304c932afa757fd44a57576a6d75821d1cd0cf7d9905648674f0aef"
+    },
+    {
+      "id": "schools-b",
+      "family": "schools",
+      "language": "en",
+      "split": "reserved",
+      "context": "speech",
+      "document_id": "9b37fef7-4b40-48f9-9448-6628d62f47dc",
+      "provenance": {
+        "url": "https://www.gov.uk/government/speeches/education-secretary-gives-bett-show-2025-keynote-address",
+        "title": "Education Secretary gives Bett Show 2025 keynote address",
+        "published": "2025-01-22T14:26:17+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 23-31 of 90",
+        "attribution": "Department for Education (GOV.UK)",
+        "omissions": "Outside this block: 22 earlier and 59 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "dc36abf1ecba8d0876e812169b9b5009323de6c044bf5f5c501ae194a30233e3"
+    },
+    {
+      "id": "culture-a",
+      "family": "culture",
+      "language": "en",
+      "split": "reserved",
+      "context": "speech",
+      "document_id": "3246ff81-5c64-4c6b-b3b5-7a4d71194f42",
+      "provenance": {
+        "url": "https://www.gov.uk/government/speeches/culture-secretary-speech-at-the-creative-industries-growth-summit",
+        "title": "Culture Secretary speech at the Creative Industries Growth Summit",
+        "published": "2025-01-24T15:53:28+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 7-8 of 54",
+        "attribution": "Department for Culture, Media and Sport (GOV.UK)",
+        "omissions": "Outside this block: 6 earlier and 46 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "b56e29d76ee22ee1c73d8e0ab7debbaf612801dbf4ad52c6a1c4fe473b7a47c1"
+    },
+    {
+      "id": "culture-b",
+      "family": "culture",
+      "language": "en",
+      "split": "reserved",
+      "context": "speech",
+      "document_id": "3246ff81-5c64-4c6b-b3b5-7a4d71194f42",
+      "provenance": {
+        "url": "https://www.gov.uk/government/speeches/culture-secretary-speech-at-the-creative-industries-growth-summit",
+        "title": "Culture Secretary speech at the Creative Industries Growth Summit",
+        "published": "2025-01-24T15:53:28+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 25-27 of 54",
+        "attribution": "Department for Culture, Media and Sport (GOV.UK)",
+        "omissions": "Outside this block: 24 earlier and 27 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "34cfe04390e66c15c2a47fb7d5b8df0f798800c41d19aa5718a0cebcfdfae053"
+    },
+    {
+      "id": "dissolution-a",
+      "family": "dissolution",
+      "language": "en",
+      "split": "reserved",
+      "context": "detailed_guide",
+      "document_id": "e2e57aea-a98f-4280-9525-2f69a08597b3",
+      "provenance": {
+        "url": "https://www.gov.uk/guidance/director-information-hub-dissolved-companies",
+        "title": "Director information hub: Dissolved companies",
+        "published": "2025-01-09T11:24:41+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 5-7 of 11",
+        "attribution": "The Insolvency Service (GOV.UK)",
+        "omissions": "Outside this block: 4 earlier and 4 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "7dd45ad558355605a9b04782f72b1adc89ffdd6e7de1cdc80cad0bb985ca9ccd"
+    },
+    {
+      "id": "dissolution-b",
+      "family": "dissolution",
+      "language": "en",
+      "split": "reserved",
+      "context": "detailed_guide",
+      "document_id": "e2e57aea-a98f-4280-9525-2f69a08597b3",
+      "provenance": {
+        "url": "https://www.gov.uk/guidance/director-information-hub-dissolved-companies",
+        "title": "Director information hub: Dissolved companies",
+        "published": "2025-01-09T11:24:41+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 8-11 of 11",
+        "attribution": "The Insolvency Service (GOV.UK)",
+        "omissions": "Outside this block: 7 earlier and 0 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "efaa154e6f2604d6d8ea4c664d9c3341aa7baaf6f0e20c13d80ae279d0cef297"
+    },
+    {
+      "id": "adoption-a",
+      "family": "adoption",
+      "language": "en",
+      "split": "reserved",
+      "context": "detailed_guide",
+      "document_id": "61700b5a-ac58-454b-ac70-3c98c9fe7829",
+      "provenance": {
+        "url": "https://www.gov.uk/guidance/adoption-and-fostering-support-for-service-personnel",
+        "title": "Adoption and fostering support for Service Personnel",
+        "published": "2025-01-13T10:53:32+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 1-1 of 23",
+        "attribution": "Ministry of Defence (GOV.UK)",
+        "omissions": "Outside this block: 0 earlier and 22 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "7aefd5077e73c65d244416765540ce635d1a4acedfa5f5ea29c3fa94253b5de9"
+    },
+    {
+      "id": "adoption-b",
+      "family": "adoption",
+      "language": "en",
+      "split": "reserved",
+      "context": "detailed_guide",
+      "document_id": "61700b5a-ac58-454b-ac70-3c98c9fe7829",
+      "provenance": {
+        "url": "https://www.gov.uk/guidance/adoption-and-fostering-support-for-service-personnel",
+        "title": "Adoption and fostering support for Service Personnel",
+        "published": "2025-01-13T10:53:32+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 8-9 of 23",
+        "attribution": "Ministry of Defence (GOV.UK)",
+        "omissions": "Outside this block: 7 earlier and 14 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "3b27a9517a052862af3dbf2514a6bcce9fd5c95be0f04924d3e46eda39275345"
+    },
+    {
+      "id": "companies-a",
+      "family": "companies",
+      "language": "en",
+      "split": "reserved",
+      "context": "detailed_guide",
+      "document_id": "1f708065-225c-4fd7-a6e9-7c5286d01a8a",
+      "provenance": {
+        "url": "https://www.gov.uk/guidance/managed-service-companies-spotlight-67",
+        "title": "Managed Service Companies (Spotlight 67)",
+        "published": "2024-11-21T00:00:00+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 3-4 of 38",
+        "attribution": "HM Revenue & Customs (GOV.UK)",
+        "omissions": "Outside this block: 2 earlier and 34 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "6279c9576393c6a38b2101d438588dfd9982e61bab47139e5200b4a6a6635857"
+    },
+    {
+      "id": "companies-b",
+      "family": "companies",
+      "language": "en",
+      "split": "reserved",
+      "context": "detailed_guide",
+      "document_id": "1f708065-225c-4fd7-a6e9-7c5286d01a8a",
+      "provenance": {
+        "url": "https://www.gov.uk/guidance/managed-service-companies-spotlight-67",
+        "title": "Managed Service Companies (Spotlight 67)",
+        "published": "2024-11-21T00:00:00+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 5-6 of 38",
+        "attribution": "HM Revenue & Customs (GOV.UK)",
+        "omissions": "Outside this block: 4 earlier and 32 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "441ce3816d28dec513866b49c83c3bd18272f13b3dd86afa3892a6eac6f32060"
+    },
+    {
+      "id": "relief-a",
+      "family": "relief",
+      "language": "en",
+      "split": "reserved",
+      "context": "detailed_guide",
+      "document_id": "3b808e14-51e4-42cc-90a1-6a465c3f7435",
+      "provenance": {
+        "url": "https://www.gov.uk/guidance/business-rates-relief-202526-retail-hospitality-and-leisure-scheme",
+        "title": "Business Rates Relief: 2025/26 Retail, Hospitality and Leisure Scheme",
+        "published": "2025-01-16T00:00:00+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 4-6 of 99",
+        "attribution": "Ministry of Housing, Communities and Local Government (GOV.UK)",
+        "omissions": "Outside this block: 3 earlier and 93 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "21216438a182439852eb2c34f5309feee21bd0c374e0b6fae5ed0edb748330b3"
+    },
+    {
+      "id": "relief-b",
+      "family": "relief",
+      "language": "en",
+      "split": "reserved",
+      "context": "detailed_guide",
+      "document_id": "3b808e14-51e4-42cc-90a1-6a465c3f7435",
+      "provenance": {
+        "url": "https://www.gov.uk/guidance/business-rates-relief-202526-retail-hospitality-and-leisure-scheme",
+        "title": "Business Rates Relief: 2025/26 Retail, Hospitality and Leisure Scheme",
+        "published": "2025-01-16T00:00:00+00:00",
+        "retrieved": "2026-12-31",
+        "boundaries": "p 7-8 of 99",
+        "attribution": "Ministry of Housing, Communities and Local Government (GOV.UK)",
+        "omissions": "Outside this block: 6 earlier and 91 later paragraphs. Page furniture, headings, lists and media excluded. No internal cuts.",
+        "normalization": "Content API details.body, one-based inclusive HTML p range. Strip markup and link targets, decode entities, collapse whitespace within paragraphs, join paragraphs with two newlines. Title unchanged."
+      },
+      "rights": {
+        "local_storage": true,
+        "public_release": true,
+        "provider_transfer": true,
+        "basis": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ Covered government text only. https://www.gov.uk/help/terms-conditions#using-govuk-content"
+      },
+      "text_fingerprint": "38f6ff7ee53a633975d00ca7e975f5f9a742ddbdc8a8764b43bc89479e02aa0c"
+    }
+  ]
+}

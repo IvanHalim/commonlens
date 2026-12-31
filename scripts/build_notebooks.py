@@ -370,7 +370,7 @@ write(
 
 **Can a feed draw on more sources and still repeat one proposal?** Start with the original demo, then follow a fictional debate over a reading room's opening hours. You will trace a change in rank, examine the labels behind it, and inspect a passage the offline scanner misses. Then reopen a session and examine disagreement on a new collection.
 
-Run the cells in order from the project checkout. The examples and reference interpretations were written for this exercise. No account, downloaded model, or external request is involved."""),
+Run the cells in order from the project checkout. Sections 1–11 use fictional examples. Section 12 replays a separate sample of published writing. If you plan to review it blind, return your first reading before opening this notebook. No account, model download or external request is involved."""),
         code(BOOT),
         markdown(r"""## 1. Count what a reader could see
 
@@ -708,7 +708,46 @@ print("Unassessed letters in the saved session", len(replay["saved"]["excluded"]
 print("The explanation and evidence are available for inspection")
 print(replay["saved"]["assessments"][post.id]["findings"][0]["explanation"])
 print(replay["saved"]["assessments"][post.id]["findings"][0]["spans"])"""),
-        markdown(r"""## Try another comparison
+        markdown(r"""## 12. What did the scanner return on published writing?
+
+The [sampling record](../docs/sampling.md) documents four kinds of English text on GOV.UK. Count publishing organisations separately from documents. All belong to one government source family. Each document contributes two passages. Its title is repeated, so the passages are related.
+
+Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). No human reference answers accompany the [passages](../examples/public_reading.json)."""),
+        code("""from scripts.verify_public import verify
+
+verify(examples)
+public = load_dataset(examples / "public_reading.json")
+archive = examples / "results" / "public_offline.json"
+study = json.loads(archive.read_text(encoding="utf-8"))["evaluation"]
+sample = study["composition"]
+print({key: sample[key] for key in ("passages", "unique_texts", "documents", "sources", "contexts")})
+print(sample["context_counts"])
+print("Source families", sorted({item.source_family for item in public.items}))
+for key in ("filing-b", "nhs-b"):
+    entry = public.item(key)
+    print(entry.id, entry.source, entry.url)
+    print(item_text(entry))"""),
+        markdown(r"""### Compare the original run with an offline replay
+
+Does a filing deadline tell a reader what they may question? Who or what is the target of criticism in the speech? Look for the exact relationship, keeping policy restrictions, disagreement and personal attacks distinct. The scanner only checks a few explicit patterns. An empty completed scan leaves these questions open."""),
+        code("""repeat = evaluate(examples, corpus=examples / "public_reading.json",
+                  manifest=examples / "public_manifest.json", saved=archive,
+                  saved_run="offline", max_requests=len(public.items))
+original = study["offline"]
+assert repeat["saved"]["run_id"] == original["run_id"]
+assert repeat["saved"]["assessments"] == original["assessments"]
+assert repeat["offline"]["counts"] == original["counts"]
+print("Saved run", original["run_id"], original["started_utc"])
+for key, (n, total) in original["counts"].items():
+    print(key, f"{n}/{total}" if total else "unavailable")
+print("Passages with a finding by question", original["by_category"])
+print("Human coverage", study["review_coverage"])
+assert "contextual" not in study and "reviews" not in study
+assert all(study[field] is None for field in ("review_comparison", "reference_metrics", "finding_quality"))
+print("Live comparison, human category matches and explanation quality are unavailable.")"""),
+        markdown(r"""The [saved report](../examples/results/public_offline.json) records a proposed batch separately from observations. The request count in that plan measures no actual calls. There are no explanations to judge from this run. To investigate possible misses, use the [first-reading packets](../docs/review.md) without showing readers these results. Keep the [study handoff](../docs/public_reading.md) with the exact inputs.
+
+## Try another comparison
 
 1. Keep the candidate filters fixed and compare two smaller exploration changes. Which changed placements survive?
 2. Read `digest` beside `register`. Would you keep those perspective labels? Document and rerun one alternative taxonomy.

@@ -53,7 +53,7 @@ The CLI writes JSON to standard output unless `--output` names a file. Choose a 
 | Object | Fields and constraints |
 |---|---|
 | Assessment | Integer `schema_version` 1, software `version` string, `item_id`, `text_fingerprint`, `language`, `scope`, `status`, `verification` fixed to `not_assessed`, `limitations`, `provenance`, `findings` |
-| Provenance | `analyzer` is `offline`, `contextual` or `authored`. CommonLens v0.3 and v0.4 record `analyzer_version` `"2"` and `rubric_version` `"1"`. Imports retain their original versions. Contextual output includes a public `model` ID and `prompt_version` `"1"`. Both fields are empty strings for other paths. Identify authored sources in the scope and version. |
+| Provenance | `analyzer` is `offline`, `contextual` or `authored`. CommonLens v0.3–v0.5 record `analyzer_version` `"2"` and `rubric_version` `"1"`. Imports retain their original versions. Contextual output includes a public `model` ID and `prompt_version` `"1"`. Both fields are empty strings for other paths. Identify authored sources in the scope and version. |
 | Finding | Assessment-local unique string `id`, `category` from the rubric, `status` of `supported` or `tentative`, `explanation`, `limitations`, one to three `spans`, `review` of `unreviewed`, `accepted` or `disputed`, and `note` (empty string allowed). Each inherits the assessment’s item, fingerprint and provenance. |
 | Span | Integer `start` inclusive and `end` exclusive plus the exact `quote`. Multiple spans can connect separate paragraphs. |
 

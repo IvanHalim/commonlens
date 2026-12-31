@@ -1,8 +1,15 @@
-include README.md LICENSE CONTRIBUTING.md CHANGELOG.md pyproject.toml package.json package-lock.json .gitignore
-recursive-include docs *.md
-recursive-include notebooks *.ipynb
-recursive-include examples *.json *.csv
-recursive-include scripts *.py
-recursive-include tests *.py *.cjs
-recursive-include .github *.yml
-global-exclude *.py[cod]
+# Public source distribution and ZIP. List each approved data file explicitly.
+include .gitattributes .gitignore .github/workflows/ci.yml
+include README.md LICENSE CONTRIBUTING.md CHANGELOG.md pyproject.toml MANIFEST.in package.json package-lock.json
+include commonlens/*.py commonlens/data/demo.json
+include commonlens/web/app.js commonlens/web/favicon.svg commonlens/web/index.html commonlens/web/inspection.js commonlens/web/style.css
+include docs/coverage.md docs/data_card.md docs/data_contract.md docs/evaluation.md docs/inspection.md
+include docs/methodology.md docs/public_reading.md docs/research_protocol.md docs/review.md docs/sampling.md docs/validation.md
+include examples/import_example.csv examples/reasoning.json examples/roll.assessment.json examples/reading_room.json
+include examples/inspection_cases.json examples/inspection_manifest.json examples/inspection_v02.json
+include examples/reading_cases.json examples/reading_manifest.json examples/reading_reviews.json examples/reading_v02.json
+include examples/results/comparison.json examples/results/simulation.json examples/results/sweep.csv
+include examples/public_reading.json examples/public_manifest.json examples/results/public_offline.json
+include notebooks/01_data_and_relevance.ipynb notebooks/02_rankers_and_tradeoffs.ipynb
+include notebooks/03_feedback_loops_and_research_design.ipynb notebooks/04_feed_and_inspection.ipynb
+include scripts/*.py tests/test_*.py tests/test_ui.cjs
