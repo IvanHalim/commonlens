@@ -4,7 +4,9 @@
 
 CommonLens helps readers explore relevant perspectives, understand how a feed was selected and examine language that may restrict judgment. You choose your interests and how much to explore. The app never infers a political identity.
 
-**Version 0.4 runs offline with Python 3.10+ and no runtime dependencies.** The demo offers five ranking policies, a shared baseline, optional reasoning inspection, JSON/CSV imports and four executable walkthroughs. All demo posts, sources, annotations and audience ratings are fictional. An optional model connection is off by default.
+**Version 0.5 runs offline with Python 3.10+ and no runtime dependencies.** The demo offers five ranking policies, a shared baseline, optional reasoning inspection, JSON/CSV imports and four executable walkthroughs. All demo posts, sources, annotations and audience ratings are fictional. An optional model connection is off by default.
+
+**New in v0.5** · The [published reading study](docs/public_reading.md) covers 32 English excerpts from 16 GOV.UK documents. All 32 scans finished without findings. Independent readings and live contextual evaluation are pending. Reviewers should receive only their own [first-reading packet](docs/review.md) before seeing results.
 
 ## Run it
 
@@ -79,16 +81,27 @@ python -m commonlens compare --data examples/reading_room.json --k 4 --explorati
 python -m commonlens compare --topic housing --query "tenant access" --output outputs/housing.json
 python -m commonlens sweep --profile curious --output outputs/sweep.csv
 python -m commonlens simulate --rounds 30 --seed 42 --output outputs/simulation.json
-python scripts/evaluate_scenarios.py --output outputs/noticeboard-v04.json
+python scripts/evaluate_scenarios.py --output outputs/noticeboard-v05.json
 ```
 
 Comparison JSON includes the requested runs and a default CommonLens baseline on the **same eligible pool**. Each run includes metrics, selected posts, score terms, text fingerprints and `changes` relative to that baseline. A null rank means the post was absent from that selection. A score term alone cannot tell you how changing its weight would change the order.
 
-Keep the normalized dataset with your results. The dataset fingerprint identifies the input but cannot reconstruct it. The unchanged [v0.3 sample outputs](examples/results/) use the demo defaults. Under the same runtime, v0.4 reproduces those rankings and measurements with its own version stamp. The scenario script reproduces [the fixture measurements](docs/coverage.md) and includes the separate inspection provenance. Ranking is deterministic. Model responses can vary.
+Keep the normalized dataset with your results. The dataset fingerprint identifies the input but cannot reconstruct it. The [v0.3 comparison](examples/results/comparison.json), sweep and simulation use the demo defaults. Under the same runtime, v0.5 reproduces those rankings and measurements with its own version stamp. The scenario script reproduces [the fixture measurements](docs/coverage.md) and includes the separate inspection provenance. Ranking is deterministic. Model responses can vary.
 
 The simulation models reinforcement of topic interests under an explicitly specified click rule. It does not model political beliefs or predict what real people will do. Vary assumptions and seeds before interpreting a simulated difference.
 
-### Compare inspection results
+### Replay the published passages offline
+
+```bash
+python scripts/verify_public.py
+python scripts/evaluate_scenarios.py --corpus examples/public_reading.json \
+  --manifest examples/public_manifest.json --max-requests 32 \
+  --saved examples/results/public_offline.json --saved-run offline --output outputs/public-replay.json
+```
+
+This verifies the frozen inputs and compares a fresh local scan with the [saved assessments](examples/results/public_offline.json). The request cap sizes a preview only. No human answers were inferred from empty scans. See the [study handoff](docs/public_reading.md#reproduce-and-continue) for optional re-acquisition, blinded review, provider approval and replay.
+
+### Compare synthetic inspection results
 
 The scenario command above reproduces the historical 54-passage noticeboard comparison and earlier regression cases. To use supplied material and replay saved assessments offline, try this example with a new output path.
 
@@ -96,12 +109,12 @@ The scenario command above reproduces the historical 54-passage noticeboard comp
 python scripts/evaluate_scenarios.py \
   --corpus examples/reading_cases.json --manifest examples/reading_manifest.json \
   --saved examples/reading_v02.json --reviews examples/reading_reviews.json \
-  --output outputs/reading-v04.json
+  --output outputs/reading-v05.json
 ```
 
 The 20 Workshop letters and their references are machine-authored. The nine reviewer judgments are **fabricated test cases**. The unchanged v0.3 scanner found 6/6 explicit concerns but abstained on 5/6 benign counterparts. It missed all four broader contextual concerns. [Coverage](docs/coverage.md#workshop-letters) explains the difference.
 
-For your own collection, pair the exported dataset with an [evaluation manifest](docs/evaluation.md#supplied-material). You can omit both `--saved` and `--reviews`. To replay assessments without spending more model requests, point `--saved` at a session, report or checkpoint. The [evaluation guide](docs/evaluation.md) explains the comparison rules and independent review requirements.
+For your own collection, pair the exported dataset with an [evaluation manifest](docs/evaluation.md#unlabelled-manifests). You can omit both `--saved` and `--reviews`. To replay assessments without spending more model requests, point `--saved` at a session, report or checkpoint. The [evaluation guide](docs/evaluation.md) explains the comparison rules and independent review requirements.
 
 With a [provider configured](docs/inspection.md#optional-contextual-adapter), preview an eight-item batch without transmitting passages.
 
@@ -171,7 +184,7 @@ Installing the package may download build tooling; the direct `python -m commonl
 | [01 — Data and relevance](notebooks/01_data_and_relevance.ipynb) | Provenance, topic-specific perspectives, TF-IDF, explicit interests, missing labels and imports |
 | [02 — Rankers and trade-offs](notebooks/02_rankers_and_tradeoffs.ipynb) | MMR, marginal score explanations, panel approval, exposure metrics, parameter sweeps and ablations |
 | [03 — Feedback loops and research design](notebooks/03_feedback_loops_and_research_design.ipynb) | Toy feedback dynamics, sensitivity to assumptions and seeds, invariants and the boundary between simulations and human evidence |
-| [04 — Feed and inspection](notebooks/04_feed_and_inspection.ipynb) | Feed sensitivity, exact spans, saved sessions, paired scanner comparisons and conflicting review judgments |
+| [04 — Feed and inspection](notebooks/04_feed_and_inspection.ipynb) | Feed sensitivity, exact spans, saved sessions, synthetic comparisons and offline replay of published passages |
 
 To run them interactively in the virtual environment:
 
@@ -254,5 +267,5 @@ Collect independent relevance and interpretation judgments on held-out examples.
 
 Contributions should include falsifiable questions and reproducible comparisons. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Code and documentation use the MIT license. See [data licensing](docs/data_card.md) for the CC0 dedication of original synthetic fixtures. Imported material retains its own rights.
+Code and original documentation use the MIT license. See [data licensing](docs/data_card.md#licensing) for the CC0 dedication of original synthetic fixtures. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). See the [GOV.UK credits](examples/public_manifest.json). Other imported material retains its own rights.
 

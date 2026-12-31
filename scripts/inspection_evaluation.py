@@ -6,16 +6,18 @@ import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import monotonic
+from uuid import UUID, uuid4
 
 from commonlens import __version__
 from commonlens.cli import write_json
 from commonlens.data import MAX_BYTES, Dataset, json_loads, load_dataset
 from commonlens.inspection import ANALYZER_VERSION, inspect_item, validate_assessment
 from commonlens.models import fingerprint, item_text, string
+from commonlens.provider import _FIELDS as PROVIDER_FIELDS
 from commonlens.provider import GENERATION_SETTINGS, PROMPT_VERSION, RUBRIC_VERSION, provider_info
 from commonlens.session import decode_session, validate_session
 from scripts.review_comparison import compare_reviews
@@ -25,6 +27,7 @@ RUNS = ("baseline", "offline", "contextual", "saved")
 SPLITS = ("development", "reserved")
 CATEGORIES = ("support", "choice", "treatment")
 BASE_COMMIT = "125e36268f090bde5ba97fdb38ba5e5101bde4c5"
+INSPECTION_COMMIT = "62f9c3d3b2c56b91254ee28dd774a65679c81991"
 
 
 def _read(path: Path, limit=MAX_BYTES) -> dict:
@@ -52,30 +55,81 @@ def _check_judgment(row: dict, text: str):
         raise ValueError("Reference evidence must quote the current item exactly")
 
 
-def check_manifest(dataset: Dataset, manifest: dict):
+def _check_passage(item, case, origin):
+    """Validate declarations and binding. A manifest cannot establish the rights it declares."""
+    if case["text_fingerprint"] != fingerprint(item):
+        raise ValueError("Stale passage text fingerprint")
+    string(case["context"], "context", 100)
+    provenance = case["provenance"]
+    if not isinstance(provenance, dict) or provenance.keys() != {
+        "url",
+        "title",
+        "published",
+        "retrieved",
+        "boundaries",
+        "attribution",
+        "omissions",
+        "normalization",
+    }:
+        raise ValueError("Expected passage provenance and editing history")
+    for name, value in provenance.items():
+        string(value, name, 2000)
     if (
-        type(manifest.get("schema_version")) is not int
-        or manifest["schema_version"] != 1
-        or manifest.keys() != {"schema_version", "origin", "review_status", "cases"}
-        or manifest.get("origin")
-        not in (
-            "machine_authored_synthetic",
-            "human_authored_synthetic",
-            "user_supplied",
-            "licensed",
-            "author_permitted",
-        )
+        provenance["title"] != item.title
+        or provenance["published"] != item.published_at
+        or ((item.url or origin != "user_supplied") and provenance["url"] != item.url)
+    ):
+        raise ValueError("Passage provenance differs from the associated item")
+    if date.fromisoformat(provenance["retrieved"]).isoformat() != provenance["retrieved"]:
+        raise ValueError("Use YYYY-MM-DD for retrieval dates")
+    rights = case["rights"]
+    permissions = {"local_storage", "public_release", "provider_transfer"}
+    if (
+        not isinstance(rights, dict)
+        or rights.keys() != permissions | {"basis"}
+        or not all(type(rights[key]) is bool for key in permissions)
+        or not rights["local_storage"]
+    ):
+        raise ValueError("Declare each use separately and exclude items without local storage rights")
+    string(rights["basis"], "rights basis", 2000)
+
+
+def check_manifest(dataset: Dataset, manifest: dict):
+    version = manifest.get("schema_version")
+    unlabelled = version == 2
+    fields = {"schema_version", "origin", "review_status", "cases"}
+    origins = {"user_supplied", "licensed", "author_permitted"}
+    if unlabelled:
+        fields.update(("selection", "dataset_fingerprint"))
+        string(manifest.get("selection"), "selection", 6000)
+        if manifest.get("dataset_fingerprint") != dataset.fingerprint():
+            raise ValueError("Stale dataset fingerprint")
+    else:
+        origins.update(("machine_authored_synthetic", "human_authored_synthetic"))
+    if (
+        type(version) is not int
+        or version not in (1, 2)
+        or manifest.keys() != fields
+        or not isinstance(manifest.get("origin"), str)
+        or manifest["origin"] not in origins
         or manifest.get("review_status") != "unreviewed"
         or not isinstance(manifest.get("cases"), list)
     ):
-        raise ValueError("Expected a v1 reference manifest with origin and unreviewed status")
-    families, texts, ids = {}, {}, set()
-    grouped = any(isinstance(row, dict) and "group" in row for row in manifest["cases"])
-    required = {"id", "family", "category", "language", "split", "expectation", "rationale", "evidence"}
+        raise ValueError(
+            "Expected a v1 reference or v2 unlabelled manifest with origin and unreviewed status"
+        )
+    families, texts, documents, ids = {}, {}, {}, set()
+    grouped = not unlabelled and any(isinstance(row, dict) and "group" in row for row in manifest["cases"])
+    required = {"id", "family", "language", "split"}
+    if unlabelled:
+        required.update(("document_id", "context", "text_fingerprint", "provenance", "rights"))
+    else:
+        required.update(("category", "expectation", "rationale", "evidence"))
     if grouped:
         required.update(("group", "mechanism"))
+    optional = set() if unlabelled else {"scope"}
     for case in manifest["cases"]:
-        if not isinstance(case, dict) or case.keys() - {"scope"} != required:
+        if not isinstance(case, dict) or case.keys() - optional != required:
             raise ValueError("Unexpected manifest case fields")
         if case.get("scope", "category") not in ("category", "item"):
             raise ValueError("Invalid reference scope")
@@ -92,9 +146,16 @@ def check_manifest(dataset: Dataset, manifest: dict):
         split = case["split"]
         if split not in SPLITS or families.setdefault(family, split) != split:
             raise ValueError("Invalid split or family spans multiple splits")
-        if texts.setdefault(fingerprint(item), split) != split:
-            raise ValueError("Identical text spans multiple splits")
-        _check_judgment(case, item_text(item))
+        group = family if unlabelled else split
+        if texts.setdefault(fingerprint(item), group) != group:
+            raise ValueError("Identical text spans multiple splits or passage families")
+        if unlabelled:
+            document = string(case["document_id"], "document_id", 100)
+            if documents.setdefault(document, family) != family:
+                raise ValueError("Passages from one document must stay in one family")
+            _check_passage(item, case, manifest["origin"])
+        else:
+            _check_judgment(case, item_text(item))
     if len(ids) != len(dataset.items):
         raise ValueError("Manifest must cover the full corpus")
 
@@ -102,6 +163,10 @@ def check_manifest(dataset: Dataset, manifest: dict):
 def load_reviews(dataset: Dataset, path: Path) -> dict:
     """Import separate, attributed judgments. Never certify the source or replace expectations."""
     data = _read(path)
+    if data.get("format") == "commonlens-first-pass":
+        from scripts.review_packets import load_frozen_reviews
+
+        return load_frozen_reviews(dataset, data)
     if (
         data.keys() != {"source", "method", "rubric_version", "judgments"}
         or data["rubric_version"] != RUBRIC_VERSION
@@ -134,11 +199,53 @@ def load_reviews(dataset: Dataset, path: Path) -> dict:
     return {"status": "external_unverified", **data}
 
 
+def _span_counts(cases, assessments, texts):
+    valid = spans = 0
+    for case in cases:
+        key = case["id"]
+        for finding in assessments[key]["findings"]:
+            for span in finding["spans"]:
+                spans += 1
+                a, b = span["start"], span["end"]
+                valid += 0 <= a < b <= len(texts[key]) and texts[key][a:b] == span["quote"]
+    return [valid, spans]
+
+
+def _operations(cases, assessments, texts):
+    """Describe attempted passages without assuming any human judgment."""
+    states, flags = Counter(), Counter()
+    flagged, findings, empty = [], 0, 0
+    for case in cases:
+        report = assessments[case["id"]]
+        states[report["status"]] += 1
+        if report["findings"]:
+            flagged.append(case["id"])
+            findings += len(report["findings"])
+            flags.update({finding["category"] for finding in report["findings"]})
+        elif report["status"] == "completed":
+            empty += 1
+    n = len(cases)
+    return {
+        "counts": {
+            "completed": [states["completed"], n],
+            "completed_empty": [empty, n],
+            "flagged": [len(flagged), n],
+            "all_abstentions": [states["insufficient_context"], n],
+            "failed": [states["failed"], n],
+            "partial": [states["partial"], n],
+            "valid_spans": _span_counts(cases, assessments, texts),
+        },
+        "by_category": {category: [flags[category], n] for category in CATEGORIES},
+        "flagged_ids": flagged,
+        "findings": findings,
+    }
+
+
 def _summarize(cases, assessments, texts):
     """Failed attempts stay in denominators. Clear requires completion and no in-scope flag."""
     positive, missed, benign, flagged = [], [], [], []
     states, benign_states = Counter(), Counter()
-    uncertain, uncertain_flags, valid, spans = 0, 0, 0, 0
+    uncertain, uncertain_flags = 0, 0
     for case in cases:
         key = case["id"]
         report = assessments[key]
@@ -159,11 +266,6 @@ def _summarize(cases, assessments, texts):
         else:
             uncertain += 1
             uncertain_flags += flagged_here
-        for finding in report["findings"]:
-            for span in finding["spans"]:
-                spans += 1
-                a, b = span["start"], span["end"]
-                valid += 0 <= a < b <= len(texts[key]) and texts[key][a:b] == span["quote"]
     return {
         "counts": {
             "positive_category_detected": [len(positive) - len(missed), len(positive)],
@@ -175,7 +277,7 @@ def _summarize(cases, assessments, texts):
             "all_abstentions": [states["insufficient_context"], len(cases)],
             "failed": [states["failed"], len(cases)],
             "partial": [states["partial"], len(cases)],
-            "valid_spans": [valid, spans],
+            "valid_spans": _span_counts(cases, assessments, texts),
         },
         "missed": missed,
         "flagged": flagged,
@@ -185,7 +287,7 @@ def _summarize(cases, assessments, texts):
 def _exclusion(case):
     if case["language"] != "en":
         return "unsupported_language"
-    if case["expectation"] == "out_of_scope":
+    if case.get("expectation") == "out_of_scope":
         return "out_of_scope"
     return None
 
@@ -210,16 +312,15 @@ def score(dataset, cases, assessments, *, missing=None):
         else:
             included.append(case)
             texts[key] = item_text(item)
-    result = _summarize(included, assessments, texts)
-    for field in ("category", "family", "split", "group", "mechanism"):
+    summarize = _operations if cases and "expectation" not in cases[0] else _summarize
+    result = summarize(included, assessments, texts)
+    for field in ("category", "family", "split", "group", "mechanism", "context"):
         if cases and field not in cases[0]:
             continue
         groups = defaultdict(list)
         for case in included:
             groups[case[field]].append(case)
-        result[f"by_{field}"] = {
-            name: _summarize(group, assessments, texts) for name, group in groups.items()
-        }
+        result[f"by_{field}"] = {name: summarize(group, assessments, texts) for name, group in groups.items()}
     return {**result, "excluded": excluded, "assessments": assessments}
 
 
@@ -231,18 +332,24 @@ def replace_checkpoint(path: Path, data: dict):
         staged.replace(path)
 
 
-def batch(dataset, cases, split, limit, send_to, *, group=None, checkpoint=None):
-    """Issue at most one request per selected item, without other context or automatic retries."""
+def _plan(dataset, cases, split, group, limit, digest, info=None):
+    """Offline study reports deliberately omit any ambient provider configuration."""
     if type(limit) is not int or not 1 <= limit <= 60:
         raise ValueError("--max-requests must be an integer from 1 to 60")
-    info = provider_info()
-    if not info["ready"]:
-        raise ValueError(info["error"] + " No requests sent.")
-    eligible = [c for c in cases if not _exclusion(c)]
-    selected = eligible[:limit]
+    selected, excluded = [], {}
+    for case in cases:
+        reason = _exclusion(case)
+        if not reason and "rights" in case and not case["rights"]["provider_transfer"]:
+            reason = "provider_transfer_denied"
+        if reason or len(selected) == limit:
+            excluded[case["id"]] = reason or "request_limit"
+        else:
+            selected.append(case)
+    if info is None:
+        info = {"destination": None, "model": None, "fields": list(PROVIDER_FIELDS)}
     plan = {
-        "destination": info["destination"],
-        "model": info["model"],
+        "destination": info["destination"] or None,
+        "model": info["model"] or None,
         "fields": info["fields"],
         "corpus": dataset.metadata["id"],
         "dataset_fingerprint": dataset.fingerprint(),
@@ -257,24 +364,73 @@ def batch(dataset, cases, split, limit, send_to, *, group=None, checkpoint=None)
         "prompt_version": PROMPT_VERSION,
         "rubric_version": RUBRIC_VERSION,
     }
+    if "rights" in cases[0]:
+        plan.update(
+            manifest_fingerprint=digest,
+            code_commit=INSPECTION_COMMIT,
+            excluded=excluded,
+            estimated_cost=None,
+        )
+    return plan, selected, excluded
+
+
+def _run_metadata():
+    return {
+        "code_commit": INSPECTION_COMMIT,
+        "run_id": str(uuid4()),
+        "started_utc": datetime.now(timezone.utc).isoformat(),
+        "attempted_ids": [],
+        "attempt_started_utc": {},
+        "attempt_seconds": {},
+        "completed_ids": [],
+    }
+
+
+def _offline(dataset, cases):
+    run = _run_metadata()
+    reports = {}
+    start = monotonic()
+    for case in cases:
+        key = case["id"]
+        run["attempt_started_utc"][key] = datetime.now(timezone.utc).isoformat()
+        before = monotonic()
+        report = inspect_item(dataset.item(key), language=case["language"])
+        run["attempt_seconds"][key] = round(monotonic() - before, 6)
+        reports[key] = report
+        if report["status"] == "completed":
+            run["completed_ids"].append(key)
+        if report["status"] != "not_analyzed":
+            run["attempted_ids"].append(key)
+    run["seconds"] = round(monotonic() - start, 6)
+    return {**run, **score(dataset, cases, reports)}
+
+
+def batch(dataset, cases, split, limit, send_to, *, group=None, checkpoint=None, digest=None):
+    """Issue at most one request per selected item, without other context or automatic retries."""
+    info = provider_info()
+    unlabelled = "rights" in cases[0]
+    if not info["ready"] and (send_to is not None or not unlabelled):
+        raise ValueError(info["error"] + " No requests sent.")
+    plan, selected, excluded = _plan(dataset, cases, split, group, limit, digest, info)
     print("Contextual evaluation plan", json.dumps(plan, indent=2), file=sys.stderr, flush=True)
     if send_to is None:
-        print("Preview only. Add --send-to with the exact destination to run this batch.", file=sys.stderr)
+        message = (
+            "Add --send-to with the exact destination to run this batch." if info["ready"] else info["error"]
+        )
+        print("Preview only. No requests sent.", message, file=sys.stderr)
         return {"status": "preview", "plan": plan}
     if not isinstance(send_to, str) or send_to != info["destination"]:
         raise ValueError("Consent must match the exact configured destination")
 
     start = monotonic()
-    reports, timings, starts = {}, {}, {}
-    skipped = {c["id"]: _exclusion(c) or "request_limit" for c in cases}
-    skipped.update(dict.fromkeys(plan["ids"], "not_attempted"))
+    reports = {}
+    skipped = {c["id"]: excluded.get(c["id"], "not_attempted") for c in cases}
     live = {
+        **_run_metadata(),
         "status": "in_progress",
         "plan": plan,
-        "started_utc": datetime.now(timezone.utc).isoformat(),
-        "attempted_ids": [],
-        "attempt_started_utc": starts,
-        "attempt_seconds": timings,
+        "usage": None,
+        "billed_cost": None,
         "assessments": reports,
         "excluded": skipped,
     }
@@ -286,7 +442,7 @@ def batch(dataset, cases, split, limit, send_to, *, group=None, checkpoint=None)
             key = case["id"]
             if provider_info() != info:
                 raise ValueError("Provider configuration changed. Stopped before sending another item.")
-            starts[key] = datetime.now(timezone.utc).isoformat()
+            live["attempt_started_utc"][key] = datetime.now(timezone.utc).isoformat()
             live["attempted_ids"].append(key)
             skipped[key] = "unknown_outcome"
             if checkpoint:
@@ -297,7 +453,9 @@ def batch(dataset, cases, split, limit, send_to, *, group=None, checkpoint=None)
                     dataset.item(key), language=case["language"], contextual=True, consent=send_to
                 )
             finally:
-                timings[key] = round(monotonic() - before, 4)
+                live["attempt_seconds"][key] = round(monotonic() - before, 4)
+            if reports[key]["status"] == "completed":
+                live["completed_ids"].append(key)
             del skipped[key]
             if checkpoint:
                 replace_checkpoint(checkpoint, live)
@@ -339,6 +497,8 @@ def _saved(dataset, manifest, digest, cases, path, run):
     """Only validated sidecars are authoritative. Recompute all counts and ignore prior reviews."""
     saved = _read(path, 64_000_000)
     metadata = {}
+    unlabelled = manifest["schema_version"] == 2
+    binding = None
     if "format" in saved:
         saved = validate_session(decode_session(path.read_bytes()))
         source = "session"
@@ -357,16 +517,31 @@ def _saved(dataset, manifest, digest, cases, path, run):
         metadata = {key: string(saved.get(key), key, 100) for key in ("commit", "python_version")}
     elif "assessments" in saved:
         source = "contextual" if "plan" in saved else "assessment_map"
+        binding = saved.get("plan")
     else:
         report = saved.get("evaluation", saved)
         if not isinstance(report, dict):
             raise ValueError("Expected a scenario report")
+        binding = report
         source = run or ("contextual" if "contextual" in report else "offline")
         saved = report.get(source)
     if run is not None and (run not in RUNS or run != source):
         raise ValueError("--saved-run selects a named method in a scenario report")
     if not isinstance(saved, dict) or not isinstance(saved.get("assessments"), dict):
         raise ValueError("Missing saved assessments. Check --saved-run and the input format.")
+    if unlabelled and (binding is not None or source == "contextual"):
+        if (
+            not isinstance(binding, dict)
+            or binding.get("dataset_fingerprint") != dataset.fingerprint()
+            or binding.get("manifest_fingerprint") != digest
+            or binding.get("rubric_version") != RUBRIC_VERSION
+        ):
+            raise ValueError("Saved run must match this dataset, manifest and rubric")
+        if source in ("offline", "contextual") or "run_id" in saved:
+            run_id = string(saved.get("run_id"), "run_id", 36)
+            if str(UUID(run_id)) != run_id:
+                raise ValueError("Invalid saved run ID")
+            metadata["run_id"] = run_id
     languages = {c["id"]: c["language"] for c in manifest["cases"]}
     selected = {c["id"] for c in cases}
     reports, methods = {}, {}
@@ -386,17 +561,37 @@ def _saved(dataset, manifest, digest, cases, path, run):
             )
             details["ids"].append(key)
     skipped = {}
-    if source == "contextual" and isinstance(saved.get("excluded"), dict):
+    if source in ("contextual", "saved") and isinstance(saved.get("excluded"), dict):
         skipped = {
             k: why
             for k, why in saved["excluded"].items()
-            if why in ("unknown_outcome", "not_attempted", "request_limit")
+            if why in ("unknown_outcome", "not_attempted", "request_limit", "provider_transfer_denied")
         }
     return {
         "source": source,
         **metadata,
         "methods": list(methods.values()),
         **score(dataset, cases, reports, missing=skipped),
+    }
+
+
+def _composition(dataset, cases):
+    sources = Counter(dataset.item(c["id"]).source for c in cases)
+    contexts = Counter(c["context"] for c in cases)
+    documents = Counter(c["document_id"] for c in cases)
+    return {
+        "passages": len(cases),
+        "unique_texts": len({c["text_fingerprint"] for c in cases}),
+        "documents": len(documents),
+        "document_counts": dict(documents),
+        "sources": len(sources),
+        "source_counts": dict(sources),
+        "contexts": len(contexts),
+        "context_counts": dict(contexts),
+        "rights_exclusions": {
+            use: [c["id"] for c in cases if not c["rights"][use]]
+            for use in ("public_release", "provider_transfer")
+        },
     }
 
 
@@ -439,7 +634,13 @@ def evaluate(
         raise ValueError("No cases match that split and group. Check the manifest.")
     # The bundled v0.3 benchmark explicitly counted any finding as a benign flag.
     cases = [{**c, "scope": "item"} for c in selected] if historical else selected
-    new = {c["id"]: inspect_item(dataset.item(c["id"]), language=c["language"]) for c in cases}
+    unlabelled = manifest["schema_version"] == 2
+    if unlabelled:
+        offline = _offline(dataset, cases)
+        new = offline["assessments"]
+    else:
+        new = {c["id"]: inspect_item(dataset.item(c["id"]), language=c["language"]) for c in cases}
+        offline = score(dataset, cases, new)
     result = {
         "version": __version__,
         "dataset_fingerprint": dataset.fingerprint(),
@@ -448,13 +649,14 @@ def evaluate(
         "manifest": {**manifest, "cases": selected},
         "split": split,
         "group": group,
-        "default_reference_scope": "item" if historical else "category",
         "seed": None,
         "rubric_version": RUBRIC_VERSION,
         "analyzer_version": ANALYZER_VERSION,
         "prompt_version": PROMPT_VERSION,
-        "offline": score(dataset, cases, new),
+        "offline": offline,
     }
+    if not unlabelled:
+        result["default_reference_scope"] = "item" if historical else "category"
     if historical:
         result["baseline"] = _historical(examples, dataset, digest, cases)
         old = result["baseline"]["assessments"]
@@ -465,41 +667,66 @@ def evaluate(
         ]
     if reviews is not None:
         imported = load_reviews(dataset, Path(reviews))
-        imported["judgments"] = [j for j in imported["judgments"] if j["id"] in new]
+        for field in ("judgments", "separate_judgments"):
+            if field in imported:
+                imported[field] = [j for j in imported[field] if j["id"] in new]
         result["reviews"] = imported
+    if unlabelled:
+        rows = result.get("reviews", {}).get("judgments", [])
+        result.update(
+            composition=_composition(dataset, cases),
+            reference_metrics=None,
+            finding_quality=None,
+            review_comparison=None,
+            review_coverage={
+                "judgments": len(rows),
+                "reviewers": len({j["reviewer"] for j in rows}),
+                "passages": len({j["id"] for j in rows}),
+                "unique_texts": len({j["text_fingerprint"] for j in rows}),
+                "separate_judgments": len(result.get("reviews", {}).get("separate_judgments", [])),
+            },
+        )
+        if not contextual:
+            result["contextual_plan"] = _plan(dataset, cases, split, group, max_requests, digest)[0]
     if saved is not None:
         result["saved"] = _saved(dataset, manifest, digest, cases, Path(saved), saved_run)
     if contextual:
         result["contextual"] = batch(
-            dataset, cases, split, max_requests, send_to, group=group, checkpoint=checkpoint
+            dataset, cases, split, max_requests, send_to, group=group, checkpoint=checkpoint, digest=digest
         )
         if result["contextual"]["status"] == "preview":
             return result
     runs = {key: result[key] for key in RUNS if key in result}
-    if reviews is not None:
-        result["review_comparison"] = compare_reviews(cases, imported["judgments"], runs)
+    questions = CATEGORIES if unlabelled else ()
+    if reviews is not None and (not unlabelled or imported["judgments"]):
+        result["review_comparison"] = compare_reviews(cases, imported["judgments"], runs, questions=questions)
+    paired_key = "paired_operations" if unlabelled else "paired_reference"
+    summarize = _operations if unlabelled else _summarize
     if saved is not None or contextual:
         other = "saved" if saved is not None else "contextual"
         excluded = runs["offline"]["excluded"] | runs[other]["excluded"]
         matched = [c for c in cases if c["id"] not in excluded]
         texts = {c["id"]: item_text(dataset.item(c["id"])) for c in matched}
-        result["paired_reference"] = {
+        result[paired_key] = {
             "ids": list(texts),
             "excluded": excluded,
-            **{name: _summarize(matched, runs[name]["assessments"], texts) for name in ("offline", other)},
+            **{name: summarize(matched, runs[name]["assessments"], texts) for name in ("offline", other)},
         }
     # A reading session may combine manual, offline and different model assessments.
     # Never compare disjoint subsets as if every method had attempted the same texts.
     if saved is not None and len(result["saved"]["methods"]) > 1:
         for method in result["saved"]["methods"]:
             common = [c for c in matched if c["id"] in method["ids"]]
-            method["paired_reference"] = {
-                name: _summarize(common, runs[name]["assessments"], texts) for name in ("offline", "saved")
+            method[paired_key] = {
+                name: summarize(common, runs[name]["assessments"], texts) for name in ("offline", "saved")
             }
-            if reviews is not None:
+            if result.get("review_comparison") is not None:
                 judgments = [j for j in imported["judgments"] if j["id"] in method["ids"]]
                 selected_cases = [c for c in cases if c["id"] in method["ids"]]
                 method["review_comparison"] = compare_reviews(
-                    selected_cases, judgments, {name: runs[name] for name in ("offline", "saved")}
+                    selected_cases,
+                    judgments,
+                    {name: runs[name] for name in ("offline", "saved")},
+                    questions=questions,
                 )
     return result

@@ -43,7 +43,7 @@ print(json.dumps(r))`;
 
 const bootstrap = {
   dataset,
-  version: "0.4.0",
+  version: "0.5.0",
   policies: {
     chronological: "Chronological",
     engagement: "Engagement proxy",

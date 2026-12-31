@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 2026-12-31
+
+- Added 32 licensed English passages from 16 GOV.UK documents, a [sampling record](docs/sampling.md), a source verifier and the [original offline run](examples/results/public_offline.json). All 32 scans completed without findings. Human readings and live model evaluation are pending.
+- Added an unlabelled v2 manifest and operational counts. Kept v1 authored references and synthetic results separate. The five policies, session behaviour, offline rules, rubric and provider prompt remain unchanged.
+- Added [two private review stages](docs/review.md) with blank CSV templates, frozen returns, individual disagreements and shuffled review of exact findings. Replay compares matching passage, reviewer and question rows.
+- Extended the existing provider preview and checkpoint path with per-item transfer permissions, run identifiers and timing. No credentials are needed for offline reproduction.
+- Extended notebook 04 and the test suite. Restricted release data to named public files.
+
 ## 0.4.0 — 2026-12-31
 
 - Added **New collection**, **Add passage**, **Save session** and **Open session** to Explore feeds. Sessions preserve settings, assessments and reader notes. The app validates them before replacement and recalculates rankings locally.

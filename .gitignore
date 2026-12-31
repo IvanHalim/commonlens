@@ -11,6 +11,14 @@ __pycache__/
 build/
 dist/
 outputs/
+private/
+packets/
+responses/
+reviews/
+checkpoints/
+commonlens-session*.json
+commonlens-inspection*.json
+commonlens-feedback*.json
 playwright-report/
 node_modules/
 

@@ -147,6 +147,68 @@ def inspection_scenarios(dataset):
     }
 
 
+def _study_summary(evaluation, stream):
+    def row(label, counts):
+        values = []
+        for key, (n, d) in counts.items():
+            name = "category matches" if key == "positive_category_detected" else key.replace("_", " ")
+            values.append(name + (f" {n}/{d}" if d else " unavailable"))
+        print(label, " · ".join(values), file=stream)
+
+    sample = evaluation["composition"]
+    print(
+        f"{sample['passages']} passages · {sample['unique_texts']} unique texts · "
+        f"{sample['documents']} documents · {sample['sources']} sources · {sample['contexts']} contexts",
+        file=stream,
+    )
+    for name in RUNS:
+        if name not in evaluation:
+            continue
+        run = evaluation[name]
+        row(name, run["counts"])
+        row("  Passages with a finding", run["by_category"])
+        print("  Findings", run["findings"], "· flagged IDs", json.dumps(run["flagged_ids"]), file=stream)
+        if run["excluded"]:
+            print("  Excluded", json.dumps(run["excluded"]), file=stream)
+    if "contextual" not in evaluation:
+        print("No new contextual requests. See contextual_plan for the offline proposal.", file=stream)
+    coverage = evaluation["review_coverage"]
+    print(
+        f"First pass · {coverage['judgments']} judgments · {coverage['reviewers']} reviewers · "
+        f"{coverage['passages']} passages · {coverage['unique_texts']} unique texts · "
+        f"{coverage['separate_judgments']} separate judgments",
+        file=stream,
+    )
+    print("Human finding quality is unavailable here. See the separate second-pass report.", file=stream)
+    review = evaluation["review_comparison"]
+    if not review:
+        print("No eligible judgments. Category matches and benign flags are unavailable.", file=stream)
+        return
+    print(
+        "Unverified readings · category matches only · disagreements",
+        len(review["disagreements"]),
+        file=stream,
+    )
+    for name, run in review["runs"].items():
+        row(name, run["counts"])
+        for field in ("by_category", "by_reviewer"):
+            for label, group in run[field].items():
+                row("  " + json.dumps(label), group["counts"])
+    if "paired" in review:
+        paired = review["paired"]
+        print(
+            "Paired rows",
+            len(paired["rows"]),
+            "· unmatched rows",
+            len(paired["unmatched_rows"]),
+            "· unmatched IDs",
+            json.dumps(paired["unmatched_ids"]),
+            file=stream,
+        )
+        for name, run in paired["runs"].items():
+            row("  Matched " + name, run["counts"])
+
+
 def summary(result, stream):
     def row(name, group):
         counts = group["counts"]
@@ -164,6 +226,9 @@ def summary(result, stream):
         print(f"{name:<18}" + "".join(f"{value:>8}" for value in values), file=stream)
 
     print(result["provenance"], file=stream)
+    if result["evaluation"]["manifest"]["schema_version"] == 2:
+        _study_summary(result["evaluation"], stream)
+        return
     feed = result["feed"]
     ranks = [
         f"{feed[k]['request']['options']['bridge_weight']:.2f} → {feed[k]['evening_rank'] or 'out'}"
@@ -236,7 +301,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="New JSON destination. Required for live checkpoints.")
     parser.add_argument("--corpus", type=Path, help="Supplied dataset JSON or CSV. Pair with --manifest.")
-    parser.add_argument("--manifest", type=Path, help="Reference manifest for --corpus")
+    parser.add_argument(
+        "--manifest", type=Path, help="Reference (v1) or unlabelled (v2) manifest for --corpus"
+    )
     parser.add_argument("--group", choices=GROUPS, help="Select one evaluation group in a grouped manifest")
     parser.add_argument("--saved", type=Path, help="Re-score saved assessments offline")
     parser.add_argument("--saved-run", choices=RUNS, help="Run to extract from a previous scenario report")
@@ -249,7 +316,7 @@ def main(argv=None):
     parser.add_argument(
         "--contextual",
         action="store_true",
-        help="Preview an optional model batch. Requires provider configuration.",
+        help="Preview an optional model batch. Sending requires provider configuration and --send-to.",
     )
     parser.add_argument(
         "--max-requests", type=int, default=5, help="Hard limit for one batch, 1–60 (default 5)"
@@ -287,10 +354,16 @@ def main(argv=None):
                 f"Reference manifest · {evaluation['manifest']['origin']} · unreviewed. "
                 "Category matches and exact spans do not validate interpretations."
             ),
-            "feed": feed_scenarios(load_dataset(ROOT / "examples/reading_room.json")),
-            "inspection": inspection_scenarios(load_dataset(ROOT / "examples/reasoning.json")),
             "evaluation": evaluation,
         }
+        if evaluation["manifest"]["schema_version"] == 2:
+            result["provenance"] = (
+                f"Unlabelled passages · {evaluation['manifest']['origin']} · no authored references. "
+                "Exact spans check quote alignment. Interpretation quality requires human review."
+            )
+        else:
+            result["feed"] = feed_scenarios(load_dataset(ROOT / "examples/reading_room.json"))
+            result["inspection"] = inspection_scenarios(load_dataset(ROOT / "examples/reasoning.json"))
         if live:
             replace_checkpoint(args.output, result)
         elif args.output:

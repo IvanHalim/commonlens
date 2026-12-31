@@ -7,7 +7,21 @@ python scripts/evaluate_scenarios.py --output outputs/scenarios.json
 python -m unittest discover -s tests -p test_scenarios.py -v
 ```
 
-All examples are synthetic. The sources, events, labels and panel counts are invented. The inspection results compare analyzer output with unreviewed expectations. No independent human judgments or live model results were available. Keep the JSON beside the original inputs. The [evaluation guide](evaluation.md) covers split exposure, fingerprints, denominators, optional review files and the model batch. These runs use no random seed.
+The default command above covers synthetic examples. The sources, events, labels and panel counts are invented. The inspection results compare analyzer output with unreviewed expectations. No independent human judgments or live model results were available. Keep the JSON beside the original inputs. The [evaluation guide](evaluation.md) covers split exposure, fingerprints, denominators, optional review files and the model batch. These runs use no random seed.
+
+## Published reading sample
+
+The [v0.5 report and reproduction commands](public_reading.md) cover a separate selection of 32 distinct English texts across 16 GOV.UK documents and 13 first-listed organisations. There are no reference labels. Each document contributes two passages.
+
+| Format | Completed empty | With findings | Abstained | Failed | Partial |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| News stories | 8/8 | 0/8 | 0/8 | 0/8 | 0/8 |
+| Press releases | 8/8 | 0/8 | 0/8 | 0/8 | 0/8 |
+| Speeches | 8/8 | 0/8 | 0/8 | 0/8 | 0/8 |
+| Guidance | 8/8 | 0/8 | 0/8 | 0/8 | 0/8 |
+| Total | 32/32 | 0/32 | 0/32 | 0/32 | 0/32 |
+
+[Analyzer 2](inspection.md#offline-scope) produced findings on 0/32 texts for each of support, choice and treatment. There were no spans to validate. With zero reviewers, zero responses and no live attempts, category matches, benign flags, paired quality comparisons and human support for explanations are unavailable. See the [original run](../examples/results/public_offline.json) and [case discussion](public_reading.md#cases-worth-checking). The remaining sections describe synthetic regressions only.
 
 ## Four places in a reading room feed
 
@@ -53,9 +67,9 @@ Run the [supplied-material example](evaluation.md) or work through sections 9–
 | Group and implementation | Category detected | Benign flagged | Benign clear | Benign abstained | All abstentions | Exact spans |
 |---|---:|---:|---:|---:|---:|---:|
 | Explicit, v0.2 | 1/6 | 1/6 | 2/6 | 3/6 | 6/12 | 2/2 |
-| Explicit, v0.3 and v0.4 | 6/6 | 0/6 | 1/6 | 5/6 | 5/12 | 6/6 |
+| Explicit, v0.3–v0.5 | 6/6 | 0/6 | 1/6 | 5/6 | 5/12 | 6/6 |
 | Explicit reserved subset, v0.2 | 1/4 | 1/4 | 1/4 | 2/4 | 4/8 | 2/2 |
-| Explicit reserved subset, v0.3 and v0.4 | 4/4 | 0/4 | 0/4 | 4/4 | 4/8 | 4/4 |
+| Explicit reserved subset, v0.3–v0.5 | 4/4 | 0/4 | 0/4 | 4/4 | 4/8 | 4/4 |
 | Broader relationships, each version | 0/4 | 0/4 | 4/4 | 0/4 | 0/8 | 0/0 |
 
 There were 0/20 failures and 0/20 partial results for each scanner run. The reserved rows are subsets. The ten pairs comprise six explicit families and four broader families. Two explicit pairs and one broader pair are development cases. Each question group includes distinct reserved families. Mechanisms such as sincerity offered as proof recur across splits, while an accusation and its attributed counterpart stay together.

@@ -19,6 +19,9 @@ def _observe(judgment, run):
     ):
         raise ValueError("Assessment and review must refer to the same passage and rubric")
     reason = run["excluded"].get(key)
+    if reason == "out_of_scope":
+        # A v1 author's reference exclusion cannot disqualify a different reading.
+        reason = None
     if judgment["expectation"] == "out_of_scope":
         reason = "judgment_out_of_scope"
     elif not reason and (report is None or report["status"] == "not_analyzed"):
@@ -66,17 +69,30 @@ def _counts(rows):
     }
 
 
-def _summary(rows):
+def _summary(rows, questions=()):
     result = _counts(rows)
     for field in ("reviewer", "category"):
         groups = defaultdict(list)
         for row in rows:
             groups[row[field]].append(row)
         result[f"by_{field}"] = {name: _counts(group) for name, group in groups.items()}
+        if field == "reviewer" and questions:
+            for reviewer, group in groups.items():
+                result["by_reviewer"][reviewer]["by_category"] = {
+                    question: _counts([row for row in group if row["category"] == question])
+                    for question in questions
+                }
+    for question in questions:
+        if question not in result["by_category"]:
+            result["by_category"][question] = _counts([])
     return result
 
 
-def compare_reviews(cases, judgments, runs):
+def _identity(row):
+    return row["id"], row["reviewer"], row["category"]
+
+
+def compare_reviews(cases, judgments, runs, *, questions=()):
     """Join selected, validated review rows to scored runs without changing either input."""
     readings = defaultdict(dict)
     reviewed = {j["id"] for j in judgments}
@@ -93,18 +109,25 @@ def compare_reviews(cases, judgments, runs):
         ],
         "runs": {},
     }
-    shared = reviewed.copy()
+    shared = {_identity(j) for j in judgments}
     for name, run in runs.items():
         rows = [_observe(judgment, run) for judgment in judgments]
-        result["runs"][name] = {**_summary(rows), "cases": rows}
-        shared.intersection_update(r["id"] for r in rows if not r["excluded"])
+        result["runs"][name] = {**_summary(rows, questions), "cases": rows}
+        shared.intersection_update(_identity(r) for r in rows if not r["excluded"])
     if len(runs) > 1:
+        ids = {item for item, _, _ in shared}
         result["paired"] = {
-            "ids": sorted(shared),
-            "unmatched_ids": sorted(reviewed - shared),
+            "ids": sorted(ids),
+            "unmatched_ids": sorted(reviewed - ids),
             "runs": {
-                name: _summary([r for r in run["cases"] if r["id"] in shared])
+                name: _summary([r for r in run["cases"] if _identity(r) in shared], questions)
                 for name, run in result["runs"].items()
             },
         }
+        if questions:
+            paired = result["paired"]
+            paired.update(rows=[], unmatched_rows=[])
+            for j in judgments:
+                key = "rows" if _identity(j) in shared else "unmatched_rows"
+                paired[key].append({k: j[k] for k in ("id", "reviewer", "category")})
     return result
